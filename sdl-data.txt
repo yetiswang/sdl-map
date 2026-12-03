@@ -1,5 +1,5 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-128 initiatives · 15 countries and the EU · dataset of 2026-11-24
+129 initiatives · 15 countries and the EU · dataset of 2026-12-03
 https://sdl-map.discoverylabs.nl
 MIT — cite the map when reusing (github.com/yetiswang/sdl-map)
 
@@ -498,7 +498,7 @@ GeePS / ExploraMat — University Paris-Saclay, CNRS, PEPR DIADEM
   https://www.geeps.centralesupelec.fr/
 
 ========================================================================
-COMMERCIAL PLATFORMS (37)
+COMMERCIAL PLATFORMS (38)
 ========================================================================
 
 Cusp AI (Cambridge HQ) — Cusp AI (M. Welling co-founder)
@@ -518,6 +518,12 @@ Lila Sciences — Lila.ai
   domain: cross-domain · maturity: operational · ai: strong · since: 2025 · investment: $550M
   Flagship Pioneering venture building Scientific Superintelligence: AI agents coupled to autonomous wet labs across therapeutics, materials, energy, and chemicals.
   https://www.lila.ai/
+
+Amazon Discovery Labs — Amazon + Lila Sciences · AWS
+  Seattle, USA
+  domain: materials · maturity: concept · ai: strong · since: 2026 · investment: Up to $100M (Amazon)
+  Amazon programme of up to $100M in which Amazon scientists set the targets and Lila Sciences' AI and robotic labs run the experiments as one loop; first targets include data-centre cooling, lower-carbon fuels, packaging coatings and material flaws in quantum computers.
+  https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research
 
 Medra AI — Medra, Inc. (Michelle Lee)
   San Francisco, USA

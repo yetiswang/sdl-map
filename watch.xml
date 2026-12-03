@@ -5,7 +5,17 @@
     <link>https://sdl-map.discoverylabs.nl/watch/</link>
     <description>Noteworthy signals from the self-driving-lab and AI-for-materials landscape: talent moves, new labs, funding, and policy. Curated by DiscoveryLabNL.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 04 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Amazon commits up to $100 million to Amazon Discovery Labs, run on Lila Sciences' AI platform and robotic labs</title>
+      <link>https://sdl-map.discoverylabs.nl/watch/#amazon-discovery-labs-lila-2026</link>
+      <guid isPermaLink="true">https://sdl-map.discoverylabs.nl/watch/#amazon-discovery-labs-lila-2026</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+      <category>funding</category>
+      <description>Amazon announced Amazon Discovery Labs at AWS re:Invent on 1 December 2026: a programme of up to $100 million in which Amazon research teams use Lila Sciences' AI platform and robotic labs, running on AWS, to find new materials and molecules. Amazon's scientists choose the problems and set the targets; Lila's AI proposes the next experiment, its robotic labs run it, and each result, failures included, informs what to test next. Amazon names four first targets: lower-energy cooling for AWS data centres, lower-carbon fuels for aviation and heavy transport, heat-sealable coatings for packaging, and material flaws that cause errors in quantum computers; Lila counts nine research programmes across Amazon business units at launch. A material counts as a discovery only when it works in the real world, which for Amazon means data centres, fulfilment centres and packaging lines. AWS and Lila are building a secure environment that keeps each team's data separate and is designed for reuse, so that drugmakers and chemical, energy and materials companies can run Lila's technology in their own AWS accounts; initial availability is planned for the second half of 2027. Lila uses AWS as its primary cloud provider. First Amazon pin on the map.
+
+Sources — Amazon (1 Dec 2026): https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research · Lila Sciences (1 Dec 2026): https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems · Reuters (1 Dec 2026): https://www.reuters.com/business/amazon-taps-ai-startup-lila-sciences-find-new-materials-100-million-deal-2026-12-01</description>
+    </item>
     <item>
       <title>Shanghai Jiao Tong University's AutoDNA runs nucleic acid experiments end to end, published in Nature</title>
       <link>https://sdl-map.discoverylabs.nl/watch/#sjtu-autodna-nature-2026</link>
