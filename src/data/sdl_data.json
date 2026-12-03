@@ -803,9 +803,36 @@
       "https://www.flagshippioneering.com/news/press-release/flagship-pioneering-unveils-lila-sciences-to-build-superintelligence-in-science",
       "https://www.lila.ai/about",
       "https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem",
-      "https://cen.acs.org/business/start-ups/lila-ai-hydrogen-catalyst-electrolyzer/104/web/2026/10"
+      "https://cen.acs.org/business/start-ups/lila-ai-hydrogen-catalyst-electrolyzer/104/web/2026/10",
+      "https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems"
     ],
     "start": 2025
+  },
+  {
+    "id": "amazon_discovery",
+    "name": "Amazon Discovery Labs",
+    "org": "Amazon + Lila Sciences · AWS",
+    "blurb": "Amazon programme of up to $100M in which Amazon scientists set the targets and Lila Sciences' AI and robotic labs run the experiments as one loop; first targets include data-centre cooling, lower-carbon fuels, packaging coatings and material flaws in quantum computers.",
+    "city": "Seattle",
+    "country": "USA",
+    "flag": "🇺🇸",
+    "lat": 47.6223,
+    "lon": -122.3366,
+    "tier": "commercial",
+    "domain": "materials",
+    "maturity": "concept",
+    "charact": "—",
+    "ai": "strong",
+    "scale": "corporate programme · 9 research programmes at launch",
+    "invest": 100,
+    "investLabel": "Up to $100M (Amazon)",
+    "url": "https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research",
+    "sources": [
+      "https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research",
+      "https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems",
+      "https://www.reuters.com/business/amazon-taps-ai-startup-lila-sciences-find-new-materials-100-million-deal-2026-12-01"
+    ],
+    "start": 2026
   },
   {
     "id": "medra",
