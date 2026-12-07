@@ -1,5 +1,5 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-129 initiatives · 15 countries and the EU · dataset of 2026-12-03
+131 initiatives · 15 countries and the EU · dataset of 2026-12-07
 https://sdl-map.discoverylabs.nl
 MIT — cite the map when reusing (github.com/yetiswang/sdl-map)
 
@@ -498,7 +498,7 @@ GeePS / ExploraMat — University Paris-Saclay, CNRS, PEPR DIADEM
   https://www.geeps.centralesupelec.fr/
 
 ========================================================================
-COMMERCIAL PLATFORMS (38)
+COMMERCIAL PLATFORMS (40)
 ========================================================================
 
 Cusp AI (Cambridge HQ) — Cusp AI (M. Welling co-founder)
@@ -728,6 +728,18 @@ ExoMatter — ExoMatter GmbH (German Aerospace Center DLR spin-off)
   domain: materials · maturity: operational · ai: partial · since: 2022 · investment: €1.7M pre-seed (2024)
   DLR spin-off whose cloud platform screens, simulates and ranks inorganic materials by performance, cost and sustainability, giving industrial R&D teams a shortlist of candidates.
   https://www.exomatter.ai/
+
+Danaher Autonomous Lab at Abcam — Danaher · Abcam, with Automata
+  Cambridge, UK
+  domain: biology · maturity: concept · ai: planned · since: 2026 · investment: Internal (Danaher)
+  Danaher's first AI-powered autonomous lab, based at Abcam: AI designs affinity reagents such as antibodies, the lab builds and tests each one and feeds every result back into the model in a design-make-test-learn loop; it combines technology from Beckman Coulter Life Sciences, Cytiva, Genedata, IDT and Molecular Devices with Automata's orchestration and is expected to run at scale in early 2027.
+  https://investors.danaher.com/2026-10-07-Danaher-Accelerates-Life-Sciences-Research-with-New-AI-powered-Autonomous-Lab
+
+Novo Nordisk Lab of the Future (Waltham) — Novo Nordisk
+  Waltham, USA
+  domain: drug-discovery · maturity: concept · ai: planned · since: 2026 · investment: $250M (whole R&D facility, Novo Nordisk)
+  Autonomous lab at Novo Nordisk's new $250M, 200,000-square-foot R&D facility in Waltham (opened 2 December 2026), set to integrate robotics, automation, machine learning and AI and run experiments around the clock; its research areas and how AI chooses experiments are not yet public.
+  https://www.prnewswire.com/news-releases/novo-opens-state-of-the-art-ai-lab-and-launches-global-incubator-program-302954682.html
 
 ========================================================================
 LAB OS / ORCHESTRATION (10)

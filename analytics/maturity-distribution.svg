@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T09:28:32.312185</dc:date>
+    <dc:date>2026-12-07T21:01:55.228724</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -66,11 +66,11 @@ z
    </g>
    <g id="patch_3">
     <path d="M 101.659375 55.262439 
-L 148.035981 55.262439 
-L 148.035981 78.525611 
+L 156.468091 55.262439 
+L 156.468091 78.525611 
 L 101.659375 78.525611 
 z
-" clip-path="url(#p1bd37c5c8c)" style="fill: #c9cdd3"/>
+" clip-path="url(#pe2f620d549)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_4">
     <path d="M 101.659375 92.783685 
@@ -78,7 +78,7 @@ L 169.116256 92.783685
 L 169.116256 116.046857 
 L 101.659375 116.046857 
 z
-" clip-path="url(#p1bd37c5c8c)" style="fill: #c9cdd3"/>
+" clip-path="url(#pe2f620d549)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_5">
     <path d="M 101.659375 130.30493 
@@ -86,7 +86,7 @@ L 523.26488 130.30493
 L 523.26488 153.568103 
 L 101.659375 153.568103 
 z
-" clip-path="url(#p1bd37c5c8c)" style="fill: #c9cdd3"/>
+" clip-path="url(#pe2f620d549)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_6">
     <path d="M 101.659375 167.826176 
@@ -94,10 +94,10 @@ L 110.091485 167.826176
 L 110.091485 191.089348 
 L 101.659375 191.089348 
 z
-" clip-path="url(#p1bd37c5c8c)" style="fill: #c9cdd3"/>
+" clip-path="url(#pe2f620d549)" style="fill: #c9cdd3"/>
    </g>
    <g id="text_5">
-    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="154.360063" y="69.249494" transform="rotate(-0 154.360063 69.249494)">11</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="162.792173" y="69.249494" transform="rotate(-0 162.792173 69.249494)">13</text>
    </g>
    <g id="text_6">
     <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="175.440338" y="106.77074" transform="rotate(-0 175.440338 106.77074)">16</text>
@@ -116,11 +116,11 @@ z
    </g>
   </g>
   <g id="text_11">
-   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a8f96" x="566.249375" y="214.224694" transform="rotate(-0 566.249375 214.224694)">sdl-map.discoverylabs.nl · 129 initiatives · 2026-12-03</text>
+   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a8f96" x="566.249375" y="214.224694" transform="rotate(-0 566.249375 214.224694)">sdl-map.discoverylabs.nl · 131 initiatives · 2026-12-07</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p1bd37c5c8c">
+  <clipPath id="pe2f620d549">
    <rect x="101.659375" y="48.471094" width="459.55" height="149.4096"/>
   </clipPath>
  </defs>
