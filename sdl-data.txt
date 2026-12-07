@@ -521,7 +521,7 @@ Lila Sciences — Lila.ai
 
 Amazon Discovery Labs — Amazon + Lila Sciences · AWS
   Seattle, USA
-  domain: materials · maturity: concept · ai: strong · since: 2026 · investment: Up to $100M (Amazon)
+  domain: materials · maturity: concept · ai: planned · since: 2026 · investment: Up to $100M (Amazon)
   Amazon programme of up to $100M in which Amazon scientists set the targets and Lila Sciences' AI and robotic labs run the experiments as one loop; first targets include data-centre cooling, lower-carbon fuels, packaging coatings and material flaws in quantum computers.
   https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research
 

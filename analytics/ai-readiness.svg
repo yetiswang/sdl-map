@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T21:01:55.282051</dc:date>
+    <dc:date>2026-12-07T21:04:43.678272</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -70,43 +70,43 @@ L 523.660751 55.262439
 L 523.660751 78.525611 
 L 107.009375 78.525611 
 z
-" clip-path="url(#pf4b69516fb)" style="fill: #c9cdd3"/>
+" clip-path="url(#p5bfb600664)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_4">
     <path d="M 107.009375 92.783685 
-L 213.38845 92.783685 
-L 213.38845 116.046857 
+L 214.532311 92.783685 
+L 214.532311 116.046857 
 L 107.009375 116.046857 
 z
-" clip-path="url(#pf4b69516fb)" style="fill: #c9cdd3"/>
+" clip-path="url(#p5bfb600664)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_5">
     <path d="M 107.009375 130.30493 
-L 142.469067 130.30493 
-L 142.469067 153.568103 
+L 147.330476 130.30493 
+L 147.330476 153.568103 
 L 107.009375 153.568103 
 z
-" clip-path="url(#pf4b69516fb)" style="fill: #c9cdd3"/>
+" clip-path="url(#p5bfb600664)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_6">
     <path d="M 107.009375 167.826176 
-L 129.171682 167.826176 
-L 129.171682 191.089348 
+L 129.409987 167.826176 
+L 129.409987 191.089348 
 L 107.009375 191.089348 
 z
-" clip-path="url(#pf4b69516fb)" style="fill: #c9cdd3"/>
+" clip-path="url(#p5bfb600664)" style="fill: #c9cdd3"/>
    </g>
    <g id="text_5">
-    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="529.910522" y="69.249494" transform="rotate(-0 529.910522 69.249494)">94</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="529.910522" y="69.249494" transform="rotate(-0 529.910522 69.249494)">93</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="219.63822" y="106.77074" transform="rotate(-0 219.63822 106.77074)">24</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="220.782081" y="106.77074" transform="rotate(-0 220.782081 106.77074)">24</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="148.718837" y="144.291985" transform="rotate(-0 148.718837 144.291985)">8</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="153.580247" y="144.291985" transform="rotate(-0 153.580247 144.291985)">9</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="135.421453" y="181.813231" transform="rotate(-0 135.421453 181.813231)">5</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="135.659757" y="181.813231" transform="rotate(-0 135.659757 181.813231)">5</text>
    </g>
    <g id="text_9">
     <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="107.009375" y="43.349942" transform="rotate(-0 107.009375 43.349942)">Degree of AI-driven closed-loop operation</text>
@@ -120,7 +120,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pf4b69516fb">
+  <clipPath id="p5bfb600664">
    <rect x="107.009375" y="48.471094" width="454.15" height="149.4096"/>
   </clipPath>
  </defs>
