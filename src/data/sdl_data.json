@@ -3313,5 +3313,55 @@
       "https://www.eu-startups.com/2024/10/munich-based-exomatter-gets-e1-7-million-pre-seed-for-ai-based-materials-rd"
     ],
     "start": 2022
+  },
+  {
+    "id": "danaher_abcam",
+    "name": "Danaher Autonomous Lab at Abcam",
+    "org": "Danaher · Abcam, with Automata",
+    "blurb": "Danaher's first AI-powered autonomous lab, based at Abcam: AI designs affinity reagents such as antibodies, the lab builds and tests each one and feeds every result back into the model in a design-make-test-learn loop; it combines technology from Beckman Coulter Life Sciences, Cytiva, Genedata, IDT and Molecular Devices with Automata's orchestration and is expected to run at scale in early 2027.",
+    "city": "Cambridge",
+    "country": "UK",
+    "flag": "🇬🇧",
+    "lat": 52.18,
+    "lon": 0.14,
+    "tier": "commercial",
+    "domain": "biology",
+    "maturity": "concept",
+    "charact": "—",
+    "ai": "planned",
+    "scale": "corporate lab · target tens to hundreds of reagents a year",
+    "invest": 0,
+    "investLabel": "Internal (Danaher)",
+    "url": "https://investors.danaher.com/2026-10-07-Danaher-Accelerates-Life-Sciences-Research-with-New-AI-powered-Autonomous-Lab",
+    "sources": [
+      "https://investors.danaher.com/2026-10-07-Danaher-Accelerates-Life-Sciences-Research-with-New-AI-powered-Autonomous-Lab",
+      "https://www.biospectrumasia.com/index.php/news/123/28502/danaher-accelerates-life-sciences-research-with-new-ai-powered-autonomous-lab.html"
+    ],
+    "start": 2026
+  },
+  {
+    "id": "novo_waltham",
+    "name": "Novo Nordisk Lab of the Future (Waltham)",
+    "org": "Novo Nordisk",
+    "blurb": "Autonomous lab at Novo Nordisk's new $250M, 200,000-square-foot R&D facility in Waltham (opened 2 December 2026), set to integrate robotics, automation, machine learning and AI and run experiments around the clock; its research areas and how AI chooses experiments are not yet public.",
+    "city": "Waltham",
+    "country": "USA",
+    "flag": "🇺🇸",
+    "lat": 42.38,
+    "lon": -71.24,
+    "tier": "commercial",
+    "domain": "drug-discovery",
+    "maturity": "concept",
+    "charact": "—",
+    "ai": "planned",
+    "scale": "corporate R&D site · 200,000 sq ft",
+    "invest": 250,
+    "investLabel": "$250M (whole R&D facility, Novo Nordisk)",
+    "url": "https://www.prnewswire.com/news-releases/novo-opens-state-of-the-art-ai-lab-and-launches-global-incubator-program-302954682.html",
+    "sources": [
+      "https://www.prnewswire.com/news-releases/novo-opens-state-of-the-art-ai-lab-and-launches-global-incubator-program-302954682.html",
+      "https://healthcare-digital.com/technology-and-ai/articles/novo-invests-us250m-in-ai-powered-research-lab-facility"
+    ],
+    "start": 2026
   }
 ]
