@@ -32,7 +32,7 @@
   </a>
 </div>
 
-> Self-Driving Labs (SDLs) close the loop between AI-driven hypothesis, automated synthesis, and online characterisation. This list catalogues the people, programmes, and platforms doing the work. It captures the landscape as I read it, not as it indexes itself. Entries reflect public information as of November 2026 and are continuously revised through the [interactive map](https://sdl-map.discoverylabs.nl/).
+> Self-Driving Labs (SDLs) close the loop between AI-driven hypothesis, automated synthesis, and online characterisation. This list catalogues the people, programmes, and platforms doing the work. It captures the landscape as I read it, not as it indexes itself. Entries reflect public information as of December 2026 and are continuously revised through the [interactive map](https://sdl-map.discoverylabs.nl/).
 
 ## 📚 Contents
 
@@ -156,7 +156,7 @@ Single-institution or PI-led groups operating SDLs in the lab.
 - [CC FLOW (Graz)](https://goflow.at/) - Flow-chemistry centre whose automated platforms combine Bayesian optimisation with online analysis to choose the next reaction conditions (Graz, Austria · RCPE + University of Graz).
 - [SAMPLE (Romero Lab, Duke)](https://www.romerolab.org/) - Self-driving protein engineering: AI agents design protein variants, a robotic lab builds and tests them, and the results decide the next round (Durham, USA · Duke).
 - [BacterAI (Jensen Lab, Michigan)](http://jensenlab.net/) - Self-driving microbiology lab in which the BacterAI agent designs growth experiments, robots run them and the results shape the next batch (Ann Arbor, USA · U Michigan).
-- [LIAC (Schwaller Group)](https://schwallergroup.github.io/) - EPFL group that makes AI software to plan syntheses and choose reaction experiments; the experiments themselves ran at partners, including Roche and IBM (Lausanne, Switzerland · EPFL).
+- [LIAC (Schwaller Group)](https://schwallergroup.github.io/) - EPFL group that makes AI software to plan syntheses and choose reaction experiments; its reported experiments ran at partners, such as Roche (Lausanne, Switzerland · EPFL).
 
 ---
 
@@ -204,7 +204,7 @@ For-profit SDL companies, pharma in-house programmes, and hardware/instrument ve
 - [FutureHouse / Edison Scientific](https://www.futurehouse.org/) - AI-scientist agent stack (the Robin multi-agent discovery system) coupled to its own robotic wet lab; for-profit spinout Edison (San Francisco, USA · $70M).
 - [SOLVE Chemistry](https://www.solvechemistry.com/) - London SDL flow lab pairing online-UHPLC high-throughput experimentation with Bayesian optimisation for predictive process chemistry and right-first-time scale-up (London, UK · £4M seed).
 - [ABB Robotics](https://new.abb.com/products/robotics) - Industrial robotics arm supplying GoFa and YuMi collaborative arms plus AVR autonomous mobile robots for multi-vendor lab workcells (Zürich, Switzerland · Public).
-- [IBM Research Zurich](https://research.ibm.com/blog/roborxn-automating-chemical-synthesis) - IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported a second self-driving lab in which AI agents choose experiments (Rüschlikon, Switzerland · IBM).
+- [IBM Research Zurich](https://research.ibm.com/blog/roborxn-automating-chemical-synthesis) - IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported, with EPFL, a self-driving lab in which an AI agent helps choose experiments (Rüschlikon, Switzerland · IBM).
 
 ---
 

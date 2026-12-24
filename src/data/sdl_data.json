@@ -3482,7 +3482,7 @@
     "tier": "academic",
     "domain": "materials",
     "maturity": "operational",
-    "charact": "multi-technique",
+    "charact": "—",
     "ai": "strong",
     "scale": "multi-lab",
     "invest": 0,
@@ -3570,18 +3570,19 @@
     "investLabel": "—",
     "url": "https://goflow.at/",
     "sources": [
+      "https://goflow.at/cc-flow/",
       "https://doi.org/10.1016/j.chempr.2026.102952",
       "https://doi.org/10.1039/d5sc04715c",
       "https://goflow.at/",
       "https://www.rcpe.at/forschung/next-generation-flow-synthese/"
     ],
-    "start": 2022
+    "start": 2017
   },
   {
     "id": "ibm_zurich",
     "name": "IBM Research Zurich",
     "org": "IBM Research Europe · built RoboRXN",
-    "blurb": "IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported a second self-driving lab in which AI agents choose experiments.",
+    "blurb": "IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported, with EPFL, a self-driving lab in which an AI agent helps choose experiments.",
     "city": "Rüschlikon",
     "country": "Switzerland",
     "flag": "🇨🇭",
@@ -3744,7 +3745,7 @@
   {
     "id": "sample_duke",
     "name": "SAMPLE (Romero Lab, Duke)",
-    "org": "Duke University",
+    "org": "Duke University · built at UW-Madison (Romero Lab at Duke since August 2024)",
     "blurb": "Self-driving protein engineering: AI agents design protein variants, a robotic lab builds and tests them, and the results decide the next round.",
     "city": "Durham",
     "country": "USA",
@@ -3763,6 +3764,7 @@
     "sources": [
       "https://www.romerolab.org/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926838",
+      "https://pratt.duke.edu/news/philip-romero-using-ai-to-map-and-design-new-proteins/",
       "https://doi.org/10.64898/2026.08.14.744985"
     ],
     "start": 2023
@@ -3824,7 +3826,7 @@
     "id": "epfl_liac",
     "name": "LIAC (Schwaller Group)",
     "org": "EPFL",
-    "blurb": "EPFL group that makes AI software to plan syntheses and choose reaction experiments; the experiments themselves ran at partners, including Roche and IBM.",
+    "blurb": "EPFL group that makes AI software to plan syntheses and choose reaction experiments; its reported experiments ran at partners, such as Roche.",
     "city": "Lausanne",
     "country": "Switzerland",
     "flag": "🇨🇭",

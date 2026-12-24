@@ -83,9 +83,9 @@
         zh: ['韩国 500 自主实验室计划 · 首尔', '国家计划：到 2035 年建成五百个自主实验室，3.2 亿美元。2025 年，美国“创世使命”把自主实验列为基础能力。', 'pubs.rsc.org (Digital Discovery, 2025) · Canty & Abolhasani 2026 on the Genesis Mission'],
         hant: ['韓國 500 自主實驗室計畫 · 首爾', '國家計畫：到 2035 年建成五百個自主實驗室，3.2 億美元。2025 年，美國「創世使命」把自主實驗列為基礎能力。', 'pubs.rsc.org (Digital Discovery, 2025) · Canty & Abolhasani 2026 on the Genesis Mission'] },
       { id: null, year: 2026, k: 1,
-        en: ['The map, 2026', '{n} sites in {c} countries: {a} before 2014, {b} by 2019, {c2} more by 2023, {d} more since. The map is still being drawn.', 'sdl-map dataset, September 2026'],
-        zh: ['图谱，2026', '{c} 个国家，{n} 个站点：2014 年前 {a} 个，2019 年前 {b} 个，2023 年前再加 {c2} 个，此后又 {d} 个。这张图谱仍在绘制中。', 'sdl-map 数据集，2026 年 9 月'],
-        hant: ['圖譜，2026', '{c} 個國家，{n} 個站點：2014 年前 {a} 個，2019 年前 {b} 個，2023 年前再加 {c2} 個，此後又 {d} 個。這張圖譜仍在繪製中。', 'sdl-map 資料集，2026 年 9 月'] },
+        en: ['The map, 2026', '{n} sites in {c} countries: {a} before 2014, {b} by 2019, {c2} more by 2023, {d} more since. The map is still being drawn.', 'sdl-map dataset, December 2026'],
+        zh: ['图谱，2026', '{c} 个国家，{n} 个站点：2014 年前 {a} 个，2019 年前 {b} 个，2023 年前再加 {c2} 个，此后又 {d} 个。这张图谱仍在绘制中。', 'sdl-map 数据集，2026 年 12 月'],
+        hant: ['圖譜，2026', '{c} 個國家，{n} 個站點：2014 年前 {a} 個，2019 年前 {b} 個，2023 年前再加 {c2} 個，此後又 {d} 個。這張圖譜仍在繪製中。', 'sdl-map 資料集，2026 年 12 月'] },
     ];
     var COUNTS = (function () { var all = API.order, a = 0, b = 0, c2 = 0, d = 0, cs = {}; all.forEach(function (x) { cs[x.country] = 1; if (x.start < 2014) a++; else if (x.start <= 2019) b++; else if (x.start <= 2023) c2++; else d++; }); return { n: all.length, c: Object.keys(cs).length, a: a, b: b, c2: c2, d: d }; })();
     var fill = function (str) { return String(str).replace(/\{(n|c2|c|a|b|d)\}/g, function (_, k) { return COUNTS[k]; }); };

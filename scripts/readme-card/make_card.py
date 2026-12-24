@@ -32,9 +32,10 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 data = json.load(open(os.path.join(ROOT, 'src', 'data', 'sdl_data.json')))
 n_entries = len(data)
 n_countries = len(set(e['country'] for e in data) - {'EU'})  # EU-wide entries are not a country
+n_2014 = sum(e['start'] <= 2014 for e in data)  # the timeline chart's first bar
 
 template = open(os.path.join(HERE, 'feature-card.template.html')).read()
-filled = template.replace('{{N_ENTRIES}}', str(n_entries)).replace('{{N_COUNTRIES}}', str(n_countries))
+filled = template.replace('{{N_ENTRIES}}', str(n_entries)).replace('{{N_COUNTRIES}}', str(n_countries)).replace('{{N_2014}}', str(n_2014))
 
 build = os.path.join(HERE, 'build')
 os.makedirs(build, exist_ok=True)

@@ -1,5 +1,6 @@
 {
   "en": {
+    "Austria": "Austria",
     "Canada": "Canada",
     "China": "China",
     "Denmark": "Denmark",
@@ -9,12 +10,15 @@
     "Japan": "Japan",
     "Korea": "Korea",
     "Netherlands": "Netherlands",
+    "Singapore": "Singapore",
+    "Spain": "Spain",
     "Sweden": "Sweden",
     "Switzerland": "Switzerland",
     "UK": "UK",
     "USA": "USA"
   },
   "zh-Hans": {
+    "Austria": "\u5965\u5730\u5229",
     "Canada": "\u52a0\u62ff\u5927",
     "China": "\u4e2d\u56fd",
     "Denmark": "\u4e39\u9ea6",
@@ -24,12 +28,15 @@
     "Japan": "\u65e5\u672c",
     "Korea": "\u97e9\u56fd",
     "Netherlands": "\u8377\u5170",
+    "Singapore": "\u65b0\u52a0\u5761",
+    "Spain": "\u897f\u73ed\u7259",
     "Sweden": "\u745e\u5178",
     "Switzerland": "\u745e\u58eb",
     "UK": "\u82f1\u56fd",
     "USA": "\u7f8e\u56fd"
   },
   "zh-Hant": {
+    "Austria": "\u5967\u5730\u5229",
     "Canada": "\u52a0\u62ff\u5927",
     "China": "\u4e2d\u570b",
     "Denmark": "\u4e39\u9ea5",
@@ -39,12 +46,15 @@
     "Japan": "\u65e5\u672c",
     "Korea": "\u97d3\u570b",
     "Netherlands": "\u8377\u862d",
+    "Singapore": "\u65b0\u52a0\u5761",
+    "Spain": "\u897f\u73ed\u7259",
     "Sweden": "\u745e\u5178",
     "Switzerland": "\u745e\u58eb",
     "UK": "\u82f1\u570b",
     "USA": "\u7f8e\u570b"
   },
   "ja": {
+    "Austria": "\u30aa\u30fc\u30b9\u30c8\u30ea\u30a2",
     "Canada": "\u30ab\u30ca\u30c0",
     "China": "\u4e2d\u56fd",
     "Denmark": "\u30c7\u30f3\u30de\u30fc\u30af",
@@ -54,12 +64,15 @@
     "Japan": "\u65e5\u672c",
     "Korea": "\u97d3\u56fd",
     "Netherlands": "\u30aa\u30e9\u30f3\u30c0",
+    "Singapore": "\u30b7\u30f3\u30ac\u30dd\u30fc\u30eb",
+    "Spain": "\u30b9\u30da\u30a4\u30f3",
     "Sweden": "\u30b9\u30a6\u30a7\u30fc\u30c7\u30f3",
     "Switzerland": "\u30b9\u30a4\u30b9",
     "UK": "\u30a4\u30ae\u30ea\u30b9",
     "USA": "\u30a2\u30e1\u30ea\u30ab"
   },
   "ko": {
+    "Austria": "\uc624\uc2a4\ud2b8\ub9ac\uc544",
     "Canada": "\uce90\ub098\ub2e4",
     "China": "\uc911\uad6d",
     "Denmark": "\ub374\ub9c8\ud06c",
@@ -69,6 +82,8 @@
     "Japan": "\uc77c\ubcf8",
     "Korea": "\ud55c\uad6d",
     "Netherlands": "\ub124\ub35c\ub780\ub4dc",
+    "Singapore": "\uc2f1\uac00\ud3ec\ub974",
+    "Spain": "\uc2a4\ud398\uc778",
     "Sweden": "\uc2a4\uc6e8\ub374",
     "Switzerland": "\uc2a4\uc704\uc2a4",
     "UK": "\uc601\uad6d",
