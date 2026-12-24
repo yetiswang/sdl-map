@@ -325,7 +325,7 @@ AMADAP — FAU Erlangen
 
 NIMS Autonomous AI Network — NIMS + University of Tsukuba
   Tsukuba, Japan
-  domain: materials · maturity: concept · ai: strong · since: 2025 · investment: —
+  domain: materials · maturity: prototype · ai: strong · since: 2025 · investment: —
   Method from NIMS and the University of Tsukuba that lets autonomous AI systems exploring different materials pass on what they have learned, instead of raw data. A study published in December 2025 tested it in simulations with three systems.
   https://www.nims.go.jp/eng/press/2025/12/202512100.html
 
