@@ -3193,7 +3193,7 @@ function redraw(){
         let x = p[0], y = p[1];
         const tr = SDLClusters.tightRoot(n, _spiderKm);
         if (tr !== n) {
-          // Tight group: ring around the group centroid, leg back to it.
+          // Tight group: ring around the group centroid, a small mark at the centre.
           const sib = tr.members, i = sib.indexOf(d.id), cnt = sib.length;
           // Pitch along the ring = one tap target (44 px touch, 30 desktop).
           const pitch = isTouch ? 44 : 30;
@@ -3201,7 +3201,11 @@ function redraw(){
           const rr = (ringCss / _scrScaleR) * (st.mode === 'in' ? e : 1);
           const ang = -Math.PI / 2 + (i / cnt) * Math.PI * 2;
           d._spiderAng = ang;
-          const cx = x, cy = y;
+          // The centre is the group's, not the pin's own spot. While the pin
+          // travels out of (or back into) a disc the centre travels with it.
+          const own = !st.travel || st.mode === 'steady' ? 1 : (st.mode === 'in' ? e : 1 - e);
+          const pc = projection([st.pos[0] + (tr.lon - n.lon) * own, st.pos[1] + (tr.lat - n.lat) * own]) || p;
+          const cx = pc[0], cy = pc[1];
           x = cx + Math.cos(ang) * rr; y = cy + Math.sin(ang) * rr;
           // One ring per group, drawn once per pass (the first member draws it).
           const rk = sib.join('|');

@@ -1,10 +1,10 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-131 initiatives · 15 countries and the EU · dataset of 2026-12-07
+149 initiatives · 15 countries and the EU · dataset of 2026-12-24
 https://sdl-map.discoverylabs.nl
 MIT — cite the map when reusing (github.com/yetiswang/sdl-map)
 
 ========================================================================
-NATIONAL / FLAGSHIP PROGRAMMES (35)
+NATIONAL / FLAGSHIP PROGRAMMES (44)
 ========================================================================
 
 Acceleration Consortium — University of Toronto
@@ -217,8 +217,62 @@ HELIOS — AMOLF (lead) + CWI, DIFFER
   AI-guided materials discovery facility for solar energy materials, funded by NWO-I and run by three Dutch research institutes: AMOLF brings the functional-materials research, CWI leads the AI, and DIFFER the systems engineering, machine learning and data management. The target is a halide perovskite solar cell of about twenty layers, designed as a learning system.
   https://amolf.nl/news/amolf-cwi-and-differ-launch-helios-project-with-nwo-i-funding
 
+AutoBot — Molecular Foundry, Lawrence Berkeley National Laboratory
+  Berkeley, USA
+  domain: materials · maturity: operational · ai: strong · since: 2025 · investment: —
+  Robotic platform at the Molecular Foundry that makes and measures thin films, with machine learning choosing the next synthesis conditions; first shown on metal halide perovskites.
+  https://science.osti.gov/bes/Highlights/2026/11a
+
+NLR Autonomous Experimentation — National Laboratory of the Rockies (formerly NREL)
+  Golden, USA
+  domain: materials · maturity: operational · ai: strong · since: 2023 · investment: —
+  Autonomous synthesis and characterisation of thin films at the former NREL, including sputter deposition steered by Bayesian optimisation of the plasma emission measured during growth.
+  https://www.nlr.gov/materials-science/autonomous-experimentation
+
+Auto-PLD — Center for Nanophase Materials Sciences, Oak Ridge National Laboratory
+  Oak Ridge, USA
+  domain: materials · maturity: operational · ai: strong · since: 2023 · investment: —
+  Automated pulsed laser deposition system at Oak Ridge that grows thin films, reads them by in situ Raman spectroscopy and lets AI set the conditions for the next experiment.
+  https://www.ornl.gov/news/first-ever-autonomous-material-synthesis-pulsed-laser-deposition
+
+Autonomous Formulation Lab (NIST) — NIST (NCNR + Material Measurement Laboratory) with nSoft
+  Gaithersburg, MD, USA
+  domain: materials · maturity: operational · ai: strong · since: 2021 · investment: —
+  Open platform that mixes liquid formulations, measures them with neutron or X-ray scattering and lets a machine-learning agent choose the next sample.
+  https://www.nist.gov/ncnr/research-and-science/recent-upgrades/autonomous-formulation-lab-afl
+
+MIRAL (PNNL) — Pacific Northwest National Laboratory
+  Richland, WA, USA
+  domain: batteries · maturity: operational · ai: strong · since: 2024 · investment: —
+  PNNL's Material Innovation through Robotics & AI Laboratory: two AI-guided high-throughput platforms that make, screen and optimise battery electrolytes.
+  https://www.pnnl.gov/projects/energy-storage-materials-initiative-esmi/capabilities
+
+Rapid Prototyping Lab · MADSci (Argonne) — Argonne National Laboratory
+  Lemont, USA
+  domain: cross-domain · maturity: operational · ai: strong · since: 2023 · investment: —
+  Argonne facility that prototypes modular robotic labs and develops MADSci, open software for building self-driving labs.
+  https://ad-sdl.github.io/MADSci/
+
+gpCAM / CAMERA (Berkeley Lab) — Lawrence Berkeley National Laboratory
+  Berkeley, USA
+  domain: cross-domain · maturity: operational · ai: strong · since: 2021 · investment: —
+  Open-source software that uses Gaussian processes to choose the next measurement, used to steer X-ray scattering experiments at synchrotrons.
+  https://gpcam.lbl.gov/
+
+CHESS autonomous experiments (MSN-C, SARA) — Cornell High Energy Synchrotron Source
+  Ithaca, USA
+  domain: materials · maturity: operational · ai: strong · since: 2021 · investment: —
+  X-ray beamlines where AI agents choose the next measurement or synthesis step, from the SARA thin-film system to stress mapping in metals.
+  https://www.chess.cornell.edu/facilities/msn-c
+
+iBioFAB / NSF iBioFoundry — University of Illinois Urbana-Champaign
+  Urbana, USA
+  domain: biology · maturity: operational · ai: strong · since: 2014 · investment: $18M (NSF, 6 yrs)
+  Automated biofoundry combining robotics, machine learning and synthetic biology, open to outside users; it has run closed-loop enzyme engineering.
+  https://ibiofoundry.illinois.edu/
+
 ========================================================================
-ACADEMIC PLATFORMS (46)
+ACADEMIC PLATFORMS (54)
 ========================================================================
 
 A-Lab — Berkeley / LBNL
@@ -395,10 +449,10 @@ KIER Smart Laboratory — Korea Institute of Energy Research
   24-hour autonomous synthesis, analysis, and XRD for safety-critical energy and catalyst materials.
   https://www.kier.re.kr/eng
 
-AI-Assisted Materials Discovery Institute — Tsinghua University (Omar Yaghi)
+AIMATRY (Tsinghua) — Tsinghua University (Omar Yaghi)
   Beijing, China
   domain: materials · maturity: concept · ai: strong · since: 2026 · investment: —
-  Institute announced in 2026 at Tsinghua University, to be led by Nobel laureate Omar Yaghi, pairing AI with reticular chemistry for materials discovery; at concept stage, with no facility details public yet.
+  Tsinghua's AI Chemistry and Materials Research Institute, led by Nobel laureate Omar Yaghi; it is building a self-driving lab where AI proposes materials and robots make and characterise them.
   https://www.tsinghua.edu.cn/en/info/1244/14984.htm
 
 Matter Lab — University of Toronto / Vector Institute
@@ -497,8 +551,56 @@ GeePS / ExploraMat — University Paris-Saclay, CNRS, PEPR DIADEM
   An SDL dedicated to the optimisation of functional oxides (films and powders) for energy applications: SOFCs, SOECs, photovoltaics, phosphors.
   https://www.geeps.centralesupelec.fr/
 
+Ada (Project Ada) — UBC · Berlinguette group, Blusson QMI
+  Vancouver, Canada
+  domain: energy · maturity: operational · ai: strong · since: 2018 · investment: C$8M (NRCan, 2018)
+  Self-driving laboratory at UBC that makes and tests thin films for clean energy, with software choosing the next experiment from the measured results; later used for coatings and CO₂ electrolysers.
+  http://www.projectada.ca/
+
+HELAO — Caltech High Throughput Experimentation group
+  Pasadena, USA
+  domain: materials · maturity: operational · ai: strong · since: 2021 · investment: —
+  Open software from Caltech and partners in Germany that runs instruments across several labs as one automated experiment, used at Caltech in an active-learning study in electrochemistry.
+  https://github.com/High-Throughput-Experimentation/helao-async
+
+BIDMaP — UC Berkeley · Bakar Institute of Digital Materials for the Planet
+  Berkeley, USA
+  domain: materials · maturity: operational · ai: strong · since: 2022 · investment: —
+  Berkeley institute joining chemistry, AI and robotics to find porous materials such as MOFs and COFs; one platform uses language agents and robotic synthesis with X-ray feedback.
+  https://bidmap.berkeley.edu/
+
+The World Avatar · Digital Lab Framework — University of Cambridge + Cambridge CARES
+  Cambridge, UK
+  domain: chemistry · maturity: operational · ai: strong · since: 2023 · investment: —
+  Knowledge-graph platform whose software agents run lab workflows; it linked robots in Cambridge and Singapore in one closed-loop reaction optimisation.
+  https://como.ceb.cam.ac.uk/research/weblabs/
+
+CC FLOW (Graz) — RCPE + University of Graz
+  Graz, Austria
+  domain: chemistry · maturity: operational · ai: strong · since: 2017 · investment: —
+  Flow-chemistry centre whose automated platforms combine Bayesian optimisation with online analysis to choose the next reaction conditions.
+  https://goflow.at/
+
+SAMPLE (Romero Lab, Duke) — Duke University · built at UW-Madison (Romero Lab at Duke since August 2024)
+  Durham, USA
+  domain: biology · maturity: operational · ai: strong · since: 2023 · investment: —
+  Self-driving protein engineering: AI agents design protein variants, a robotic lab builds and tests them, and the results decide the next round.
+  https://www.romerolab.org/
+
+BacterAI (Jensen Lab, Michigan) — University of Michigan
+  Ann Arbor, USA
+  domain: biology · maturity: operational · ai: strong · since: 2023 · investment: —
+  Self-driving microbiology lab in which the BacterAI agent designs growth experiments, robots run them and the results shape the next batch.
+  http://jensenlab.net/
+
+LIAC (Schwaller Group) — EPFL
+  Lausanne, Switzerland
+  domain: chemistry · maturity: operational · ai: strong · since: 2022 · investment: —
+  EPFL group that makes AI software to plan syntheses and choose reaction experiments; its reported experiments ran at partners, such as Roche.
+  https://schwallergroup.github.io/
+
 ========================================================================
-COMMERCIAL PLATFORMS (40)
+COMMERCIAL PLATFORMS (41)
 ========================================================================
 
 Cusp AI (Cambridge HQ) — Cusp AI (M. Welling co-founder)
@@ -740,6 +842,12 @@ Novo Nordisk Lab of the Future (Waltham) — Novo Nordisk
   domain: drug-discovery · maturity: concept · ai: planned · since: 2026 · investment: $250M (whole R&D facility, Novo Nordisk)
   Autonomous lab at Novo Nordisk's new $250M, 200,000-square-foot R&D facility in Waltham (opened 2 December 2026), set to integrate robotics, automation, machine learning and AI and run experiments around the clock; its research areas and how AI chooses experiments are not yet public.
   https://www.prnewswire.com/news-releases/novo-opens-state-of-the-art-ai-lab-and-launches-global-incubator-program-302954682.html
+
+IBM Research Zurich — IBM Research Europe · built RoboRXN
+  Rüschlikon, Switzerland
+  domain: chemistry · maturity: operational · ai: strong · since: 2020 · investment: —
+  IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported, with EPFL, a self-driving lab in which an AI agent helps choose experiments.
+  https://research.ibm.com/blog/roborxn-automating-chemical-synthesis
 
 ========================================================================
 LAB OS / ORCHESTRATION (10)
