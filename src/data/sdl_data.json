@@ -2336,9 +2336,9 @@
   },
   {
     "id": "tsinghua-yaghi",
-    "name": "AI-Assisted Materials Discovery Institute",
+    "name": "AIMATRY (Tsinghua)",
     "org": "Tsinghua University (Omar Yaghi)",
-    "blurb": "Institute announced in 2026 at Tsinghua University, to be led by Nobel laureate Omar Yaghi, pairing AI with reticular chemistry for materials discovery; at concept stage, with no facility details public yet.",
+    "blurb": "Tsinghua's AI Chemistry and Materials Research Institute, led by Nobel laureate Omar Yaghi; it is building a self-driving lab where AI proposes materials and robots make and characterise them.",
     "city": "Beijing",
     "country": "China",
     "flag": "🇨🇳",
@@ -2356,7 +2356,8 @@
     "sources": [
       "https://www.tsinghua.edu.cn/en/info/1244/14984.htm",
       "https://www.nature.com/articles/d41586-026-02143-x",
-      "https://www.nytimes.com/2026/07/09/science/nobel-winning-us-chemist-will-move-to-china-to-lead-ai-institute.html"
+      "https://www.nytimes.com/2026/07/09/science/nobel-winning-us-chemist-will-move-to-china-to-lead-ai-institute.html",
+      "https://k.sina.cn/article_5953189932_162d6782c0670516cq.html"
     ],
     "start": 2026
   },

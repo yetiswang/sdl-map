@@ -1,4 +1,8 @@
 {
+  "tsinghua-yaghi": {
+    "zh-Hans": { "name": "清华大学 AI 材料化学研究中心（AIMATRY）", "org": "清华大学（Omar Yaghi）" },
+    "zh-Hant": { "name": "清華大學 AI 材料化學研究中心（AIMATRY）", "org": "清華大學（Omar Yaghi）" }
+  },
   "ustc": {
     "zh-Hans": { "name": "江俊团队 / 机器化学家", "org": "中国科学技术大学（江俊）" },
     "zh-Hant": { "name": "江俊團隊 / 機器化學家", "org": "中國科學技術大學（江俊）" }
