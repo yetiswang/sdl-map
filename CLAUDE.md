@@ -11,6 +11,8 @@ Visual canon: `DESIGN.md`. Read it before any UI change.
 - Map QA in Chrome: `node scripts/qa/map-audit.mjs --base http://127.0.0.1:4321 --label <name>` (dev server running;
   output in `scripts/qa/out/<label>/`)
 - Small-phone fit (welcome card and controls between the shell bars): `node scripts/qa/small-phones.mjs` (dev server running)
+- Pin clicks at full zoom, every entry, desktop and phone: `node scripts/qa/pin-clicks.mjs --base http://127.0.0.1:4321`
+  (dev server running; add `--browser webkit` for Safari's engine)
 - Build: `npm run build` (Astro, then Pagefind over `dist/`)
 - Analytics pack: `npm run analytics` (Python 3.13; writes `public/analytics/`)
 - Brand kit (mark, lockups, favicon set): `python3 scripts/brand/make_logo.py` (macOS: Avenir Next, `hb-shape`,
