@@ -3164,6 +3164,19 @@ function redraw(){
     const _strokeW = 2 / _scrScaleR;
     const _toDelete = [];
     const _clusterDraw = [];
+    // Fan-out rings: radius from the member count (pitch along the ring = one
+    // tap target, 44 px touch, 30 desktop), and a shift where two would overlap.
+    const _ringR = (cnt) => (Math.max(isTouch ? 30 : 22, (cnt * (isTouch ? 44 : 30)) / (2 * Math.PI)) + 6) / _scrScaleR;
+    const _rings = new Map();
+    _displayed.forEach(n => {
+      if (n.n !== 1) return;
+      const tr = SDLClusters.tightRoot(n, _spiderKm);
+      if (tr === n || _rings.has(tr.id)) return;
+      const c = projection([tr.lon, tr.lat]);
+      if (c && (isFlat() || gcDist(center, [tr.lon, tr.lat]) < 88)) _rings.set(tr.id, { x: c[0], y: c[1], r: _ringR(tr.n) });
+    });
+    const _ringShift = new Map();
+    SDLClusters.spreadRings([..._rings.values()], (isTouch ? 30 : 22) / _scrScaleR).forEach((s, i) => _ringShift.set([..._rings.keys()][i], s));
     _dispState.forEach((st, id) => {
       const n = st.node;
       let alpha = 1, e = 1;
@@ -3184,7 +3197,8 @@ function redraw(){
       } else st.pos = [n.lon, n.lat];
       const p = projection(st.pos);
       const dist = gcDist(center, st.pos);
-      const inFrame = p && p[0] > -600 && p[0] < 1600 && p[1] > -600 && p[1] < 1160;
+      // A tall phone shows about 1080 units above and below the middle (y 280).
+      const inFrame = p && p[0] > -600 && p[0] < 1600 && p[1] > -920 && p[1] < 1480;
       const onGlobe = (isFlat() || dist < 88) && inFrame && !(st.mode === 'out' && alpha <= 0.02);
       const limbFade = isFlat() ? 1 : (dist >= 89 ? 0 : Math.max(0.55, Math.min(1, (89 - dist) / 7)));
       if (n.n === 1) {
@@ -3195,17 +3209,15 @@ function redraw(){
         if (tr !== n) {
           // Tight group: ring around the group centroid, a small mark at the centre.
           const sib = tr.members, i = sib.indexOf(d.id), cnt = sib.length;
-          // Pitch along the ring = one tap target (44 px touch, 30 desktop).
-          const pitch = isTouch ? 44 : 30;
-          const ringCss = Math.max(isTouch ? 30 : 22, (cnt * pitch) / (2 * Math.PI)) + 6;
-          const rr = (ringCss / _scrScaleR) * (st.mode === 'in' ? e : 1);
+          const rr = _ringR(cnt) * (st.mode === 'in' ? e : 1);
           const ang = -Math.PI / 2 + (i / cnt) * Math.PI * 2;
           d._spiderAng = ang;
           // The centre is the group's, not the pin's own spot. While the pin
           // travels out of (or back into) a disc the centre travels with it.
           const own = !st.travel || st.mode === 'steady' ? 1 : (st.mode === 'in' ? e : 1 - e);
           const pc = projection([st.pos[0] + (tr.lon - n.lon) * own, st.pos[1] + (tr.lat - n.lat) * own]) || p;
-          const cx = pc[0], cy = pc[1];
+          const shift = _ringShift.get(tr.id) || { dx: 0, dy: 0 };
+          const cx = pc[0] + shift.dx * own, cy = pc[1] + shift.dy * own;
           x = cx + Math.cos(ang) * rr; y = cy + Math.sin(ang) * rr;
           // One ring per group, drawn once per pass (the first member draws it).
           const rk = sib.join('|');
@@ -3219,7 +3231,7 @@ function redraw(){
           if (rg.pass !== _ringPass) {
             rg.pass = _ringPass;
             rg.ring.setAttribute('cx', cx); rg.ring.setAttribute('cy', cy); rg.ring.setAttribute('r', rr);
-            rg.core.setAttribute('cx', cx); rg.core.setAttribute('cy', cy); rg.core.setAttribute('r', 1.5 / _scrScaleR);
+            rg.core.setAttribute('cx', pc[0]); rg.core.setAttribute('cy', pc[1]); rg.core.setAttribute('r', 1.5 / _scrScaleR);
             rg.ring.style.display = ''; rg.core.style.display = '';
             rg.ring.style.opacity = limbFade * alpha; rg.core.style.opacity = limbFade * alpha;
           }

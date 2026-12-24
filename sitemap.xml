@@ -2281,46 +2281,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/cmuai/"/>
   </url>
   <url>
-    <loc>https://sdl-map.discoverylabs.nl/entry/strateos/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-  </url>
-  <url>
-    <loc>https://sdl-map.discoverylabs.nl/zh/entry/strateos/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-  </url>
-  <url>
-    <loc>https://sdl-map.discoverylabs.nl/ja/entry/strateos/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-  </url>
-  <url>
-    <loc>https://sdl-map.discoverylabs.nl/ko/entry/strateos/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/strateos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/strateos/"/>
-  </url>
-  <url>
     <loc>https://sdl-map.discoverylabs.nl/entry/kebotix/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
@@ -6159,5 +6119,965 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/epfl_liac/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/epfl_liac/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/epfl_liac/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/gormley_rutgers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/gormley_rutgers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/gormley_rutgers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/gormley_rutgers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/gormley_rutgers/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/intrepid/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/intrepid/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/intrepid/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/intrepid/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/intrepid/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/intrepid/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/bighat/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/bighat/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/bighat/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/bighat/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/bighat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/bighat/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/terray/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/terray/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/terray/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/terray/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/terray/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/terray/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/recursion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/recursion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/recursion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/recursion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/recursion/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/insilico/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/insilico/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/insilico/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/insilico/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insilico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insilico/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/iambic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/iambic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/iambic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/iambic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iambic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iambic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/astellas_hitl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/astellas_hitl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/astellas_hitl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/astellas_hitl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/astellas_hitl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/astellas_hitl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/onepot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/onepot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/onepot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/onepot/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/onepot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/onepot/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/trilobio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/trilobio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/trilobio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/trilobio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/trilobio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/trilobio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/altrove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/altrove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/altrove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/altrove/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/altrove/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/altrove/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/kobe_anl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/kobe_anl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/kobe_anl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/kobe_anl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/kobe_anl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/kobe_anl/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/xaira/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/xaira/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/xaira/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/xaira/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/xaira/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/xaira/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/insitro/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/insitro/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/insitro/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/insitro/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/insitro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/insitro/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/generate_bio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/generate_bio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/generate_bio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/generate_bio/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/generate_bio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/generate_bio/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/cradle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/cradle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/cradle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/cradle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/cradle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/cradle/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/citrine/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/citrine/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/citrine/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/citrine/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/citrine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/citrine/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/microsoft_discovery/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/microsoft_discovery/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/microsoft_discovery/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/microsoft_discovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/microsoft_discovery/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/baybe_merck/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/baybe_merck/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/baybe_merck/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/baybe_merck/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/baybe_merck/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/baybe_merck/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/isomorphic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/isomorphic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/isomorphic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/isomorphic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/isomorphic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/isomorphic/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/iktos/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/iktos/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/iktos/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/iktos/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/iktos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/iktos/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/deepmind_materials/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/deepmind_materials/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/deepmind_materials/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/deepmind_materials/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/deepmind_materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/deepmind_materials/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/lilly_nvidia/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/lilly_nvidia/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/lilly_nvidia/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/lilly_nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/lilly_nvidia/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/entry/owkin/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/zh/entry/owkin/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ja/entry/owkin/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+  </url>
+  <url>
+    <loc>https://sdl-map.discoverylabs.nl/ko/entry/owkin/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://sdl-map.discoverylabs.nl/zh/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sdl-map.discoverylabs.nl/ja/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sdl-map.discoverylabs.nl/ko/entry/owkin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sdl-map.discoverylabs.nl/entry/owkin/"/>
   </url>
 </urlset>

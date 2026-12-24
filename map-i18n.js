@@ -438,9 +438,11 @@
     });
   }
 
-  // Chinese entity name/org overrides — applied to the 11 entries that ARE
-  // Chinese. Mutates SDL_DATA before the main app reads it, so tooltip and
-  // selected-card both show the right name.
+  // Chinese entity name/org overrides, for entries that are Chinese and for
+  // organisations elsewhere with an established Chinese name (org only; the
+  // entry keeps its own name). A new name also goes into
+  // src/i18n/china-names.json. Mutates SDL_DATA before the main app reads it,
+  // so tooltip and selected-card both show the right name.
   var CHINA_NAMES = {
     ustc:      { 'zh-Hans': { name: '江俊团队 / 机器化学家',          org: '中国科学技术大学（江俊）' },
                  'zh-Hant': { name: '江俊團隊 / 機器化學家',          org: '中國科學技術大學（江俊）' } },
@@ -464,6 +466,20 @@
                  'zh-Hant': { name: 'DeepH（段路明團隊）',             org: '清華大學' } },
     surff:     { 'zh-Hans': { name: 'SurFF / Uni-MOF（王笑楠团队）',   org: '清华大学' },
                  'zh-Hant': { name: 'SurFF / Uni-MOF（王笑楠團隊）',   org: '清華大學' } },
+    insilico: { 'zh-Hans': { name: '英矽智能', org: '英矽智能（港交所上市）' },
+                'zh-Hant': { name: '英矽智能', org: '英矽智能（港交所上市）' } },
+    gormley_rutgers: { 'zh-Hans': { org: '罗格斯大学' },
+                       'zh-Hant': { org: '羅格斯大學' } },
+    kobe_anl: { 'zh-Hans': { org: '神户大学 + Shimadzu' },
+                'zh-Hant': { org: '神戶大學 + Shimadzu' } },
+    astellas_hitl: { 'zh-Hans': { org: '安斯泰来' },
+                     'zh-Hant': { org: '安斯泰來' } },
+    baybe_merck: { 'zh-Hans': { org: '默克（Merck KGaA）' },
+                   'zh-Hant': { org: '默克（Merck KGaA）' } },
+    deepmind_materials: { 'zh-Hans': { org: '谷歌DeepMind' },
+                          'zh-Hant': { org: 'Google DeepMind' } },
+    lilly_nvidia: { 'zh-Hans': { org: '礼来与英伟达' },
+                    'zh-Hant': { org: '禮來與輝達' } },
   };
   if (lang === 'zh' && Array.isArray(window.SDL_DATA)) {
     var scriptKey = script === 'Hant' ? 'zh-Hant' : 'zh-Hans';

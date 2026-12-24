@@ -1,5 +1,5 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-149 initiatives · 15 countries and the EU · dataset of 2026-12-24
+172 initiatives · 15 countries and the EU · dataset of 2026-12-24
 https://sdl-map.discoverylabs.nl
 MIT — cite the map when reusing (github.com/yetiswang/sdl-map)
 
@@ -272,7 +272,7 @@ iBioFAB / NSF iBioFoundry — University of Illinois Urbana-Champaign
   https://ibiofoundry.illinois.edu/
 
 ========================================================================
-ACADEMIC PLATFORMS (54)
+ACADEMIC PLATFORMS (56)
 ========================================================================
 
 A-Lab — Berkeley / LBNL
@@ -599,8 +599,20 @@ LIAC (Schwaller Group) — EPFL
   EPFL group that makes AI software to plan syntheses and choose reaction experiments; its reported experiments ran at partners, such as Roche.
   https://schwallergroup.github.io/
 
+Gormley Lab — Rutgers University (Biomedical Engineering)
+  Piscataway, USA
+  domain: biomaterials · maturity: operational · ai: strong · since: 2022 · investment: —
+  Rutgers self-driving lab for polymer biomaterials and drug delivery: robots make and measure polymers and a model picks the next batch. It is building the development site of the COAST cloud lab.
+  https://www.gormleylab.com/
+
+Autonomous Lab (ANL) — Kobe University + Shimadzu
+  Kobe, Japan
+  domain: biology · maturity: prototype · ai: strong · since: 2021 · investment: —
+  Prototype system at Kobe University's biofoundry that cultures microbes, prepares and measures samples, and uses Bayesian optimisation to set the next conditions; shown on E. coli culture media.
+  https://www.kobe-u.ac.jp/en/news/article/feature0006/
+
 ========================================================================
-COMMERCIAL PLATFORMS (41)
+COMMERCIAL PLATFORMS (61)
 ========================================================================
 
 Cusp AI (Cambridge HQ) — Cusp AI (M. Welling co-founder)
@@ -699,12 +711,6 @@ Ginkgo Bioworks — Ginkgo
   Synthetic-biology platform offering autonomous strain-engineering foundries and cloud-lab access for antibody, enzyme, and cell-line programmes.
   https://www.ginkgo.bio/
 
-Strateos — Strateos
-  San Diego, USA
-  domain: drug-discovery · maturity: operational · ai: partial · since: 2013 · investment: $56M Series B (2021)
-  Cloud-lab software and services for remote small-molecule, biologics and synthetic-biology workflows; the robotic San Diego lab it ran for Lilly passed to Arctoris in 2024.
-  https://strateos.com/
-
 Kebotix — Kebotix
   Cambridge MA, USA
   domain: materials · maturity: operational · ai: strong · since: 2017 · investment: $23.7M Series B
@@ -712,9 +718,9 @@ Kebotix — Kebotix
   https://www.kebotix.com/
 
 Arctoris — Arctoris
-  Oxford, UK
-  domain: drug-discovery · maturity: operational · ai: strong · since: 2018 · investment: ~$15M
-  Oxford-based automated drug-discovery CRO running the Ulysses robotic platform for reproducible biochemical, cell, and molecular assay data.
+  Abingdon, UK
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2018 · investment: ~$15M
+  Automated drug-discovery research company in Abingdon, near Oxford, running the Ulysses robotic platform for reproducible biochemical, cell, and molecular assay data.
   https://www.arctoris.com/
 
 Culture Biosciences — Culture Bio
@@ -747,11 +753,11 @@ Tecan Group — Tecan (SIX: TECN)
   Swiss-listed maker of Fluent and Freedom EVO liquid-handling platforms plus OEM components for diagnostics and life-science automation.
   https://www.tecan.com/
 
-Peak Analysis & Automation — PAA (Grenova)
+AventaBio (formerly Peak Analysis & Automation) — AventaBio (sister company of Grenova Robotics)
   Farnborough, UK
   domain: cross-domain · maturity: operational · ai: partial · since: 1992 · investment: Private
-  UK lab-automation integrator building modular robotic workcells with Overlord scheduling software for life-science and pharma throughput.
-  https://paa-automation.com/
+  UK lab-automation integrator, known as Peak Analysis & Automation (PAA) until November 2026, building robotic workcells and mobile carts with Overlord scheduling software for life-science labs.
+  https://aventabio.com/
 
 Radical AI — Radical AI (Gerbrand Ceder, CSO)
   New York, USA
@@ -849,8 +855,134 @@ IBM Research Zurich — IBM Research Europe · built RoboRXN
   IBM's Zurich lab built RoboRXN, a robot that ran AI-planned syntheses, and in 2026 reported, with EPFL, a self-driving lab in which an AI agent helps choose experiments.
   https://research.ibm.com/blog/roborxn-automating-chemical-synthesis
 
+Intrepid Labs — Intrepid Labs (University of Toronto spin-off)
+  Toronto, Canada
+  domain: drug-discovery · maturity: operational · ai: strong · since: 2023 · investment: $11M raised (pre-seed + seed, 2025)
+  Toronto company that develops drug formulations. In a 2026 preprint its AI designed successive batches from the measured results and an automated lab ran them, after a scientist's safety check.
+  https://www.intrepidlabs.tech/platform
+
+BigHat Biosciences — BigHat Biosciences
+  San Mateo, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2019 · investment: $223M raised (incl. $75M Series C, 2026)
+  Antibody company whose Milliner platform pairs a robotic lab with machine learning retrained on each round of measurements.
+  https://www.bighatbio.com/platform
+
+Terray Therapeutics — Terray Therapeutics
+  Monrovia, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2018 · investment: ≥$357M raised (incl. $157M Series C, 2026)
+  Small-molecule drug company with an automated lab near Los Angeles. It says its AI models select which molecules to make and test, and the results refine the models for the next cycle.
+  https://www.terraytx.ai/platform/
+
+Recursion — Recursion Pharmaceuticals (incl. Exscientia)
+  Salt Lake City, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2013 · investment: Public (RXRX)
+  Drug company with automated biology labs in Salt Lake City and an automated chemistry lab from Exscientia at Milton Park, UK. Test results update the models that inform the next design cycle.
+  https://www.recursion.com/platform
+
+Insilico Medicine 英矽智能 — Insilico Medicine (HKEX)
+  Shanghai, China
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2022 · investment: HK$2.28B IPO (Dec 2025)
+  AI drug company with its own robotic labs: Life Star opened in Suzhou in 2022, and LifeStar2 followed in 2025. AI agents plan and run experiments there and people approve at key steps.
+  https://insilico.com/
+
+Iambic Therapeutics — Iambic Therapeutics
+  San Diego, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2019 · investment: $172.5M IPO (Oct 2026)
+  San Diego drug company with automated chemistry and biology labs. It says its models learn from the lab's own weekly data and guide the design and priority of new experiments.
+  https://www.iambic.ai/platform
+
+Astellas Human-in-the-Loop platform — Astellas Pharma, Tsukuba Research Center
+  Tsukuba, Japan
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2019 · investment: Internal (Astellas)
+  Astellas drug-discovery platform: AI designs and predicts compounds, robots synthesise them, and researchers decide what goes on. Its Mahol-A-Ba system adds a robot and AI for cell culture.
+  https://newsroom.astellas.com/2025-04-22-The-Future-of-Drug-Discovery-Integrating-Human,-AI-and-Robotics
+
+onepot — onepot AI
+  South San Francisco, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2025 · investment: $13M (pre-seed + seed, 2025)
+  Synthesis company with an automated lab run with an AI chemist, Phil, that designs, runs and analyses reactions. Clients choose the molecules; the lab makes them.
+  https://www.onepot.ai/
+
+Trilobio — Trilobio
+  San Francisco, USA
+  domain: cross-domain · maturity: operational · ai: partial · since: 2021 · investment: $11M raised (incl. $8M seed, 2025)
+  Maker of the Trilobot lab robot and its software for biology labs, offered as self-driving labs. A 2026 preprint used the robot in a closed loop that mixed dyes to match a target.
+  https://www.trilo.bio/self-driving-labs
+
+Altrove — Altrove Tech
+  Paris, France
+  domain: materials · maturity: operational · ai: partial · since: 2024 · investment: $14M raised (incl. $10M seed, 2025)
+  Paris start-up developing inorganic materials that replace critical ones. It says AI proposes the synthesis recipes, a robotised lab tests them, and the results feed back into the models.
+  https://www.altrove.ai/approach
+
+Xaira Therapeutics (X-Automate) — Xaira Therapeutics
+  South San Francisco, USA
+  domain: drug-discovery · maturity: prototype · ai: partial · since: 2024 · investment: $1B at launch (2024)
+  Drug company whose robotic workcells make and purify candidate proteins in its own lab, alongside its scientists; a loop in which AI proposes the next experiment is still its stated aim.
+  https://www.xaira.com/
+
+insitro — insitro
+  South San Francisco, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2018 · investment: $400M Series C (2021)
+  Drug company that runs its own automated labs; by its own account its models select the most informative experiments and the results refine the models.
+  https://www.insitro.com/
+
+Generate Platform — Generate:Biomedicines
+  Somerville, USA
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2018 · investment: $400M IPO (2026)
+  Protein drug company where generative models propose sequences, its own partly automated lab makes and measures them, and the data improve the models for later rounds.
+  https://generatebiomedicines.com/
+
+Cradle — Cradle
+  Amsterdam, Netherlands
+  domain: biology · maturity: operational · ai: partial · since: 2022 · investment: Over $100M raised (incl. $73M Series B, 2024)
+  Protein engineering software that learns from each round of lab results; scientists decide, customers bring their own test data, and Cradle runs a partly automated wet lab in Amsterdam.
+  https://www.cradle.bio/
+
+Citrine Platform — Citrine Informatics
+  Redwood City, USA
+  domain: materials · maturity: operational · ai: partial · since: 2013 · investment: $16M Series C (2023)
+  Software for materials and chemicals companies that learns from their data and helps them decide which experiments to run next; people run the tests in customers' and partners' labs.
+  https://citrine.io/
+
+BayBE — Merck KGaA, Darmstadt
+  Darmstadt, Germany
+  domain: chemistry · maturity: operational · ai: strong · since: 2023 · investment: Internal (Merck KGaA)
+  Open software from Merck KGaA that recommends the next experiment from the results so far and can steer automated equipment; users run the experiments themselves.
+  https://github.com/emdgroup/baybe
+
+Isomorphic Labs — Isomorphic Labs (Alphabet)
+  London, UK
+  domain: drug-discovery · maturity: operational · ai: partial · since: 2021 · investment: $5B Series C (2026)
+  Alphabet's drug design company: its AI models propose and rank molecules, scientists decide what to make and test, and outside contract labs do all the lab work.
+  https://www.isomorphiclabs.com/
+
+Iktos Robotics — Iktos
+  Villebon-sur-Yvette, France
+  domain: drug-discovery · maturity: prototype · ai: partial · since: 2023 · investment: €15.5M Series A (2023)
+  Drug design company whose AI plans syntheses and drives robots in its own lab near Paris; linking automated testing back to design is a project under way.
+  https://iktos.ai/
+
+DeepMind Materials Lab — Google DeepMind
+  London, UK
+  domain: materials · maturity: concept · ai: planned · since: 2025 · investment: Internal (Google DeepMind)
+  Automated materials science lab that Google DeepMind said it would set up in the UK in 2026, with robots making and testing materials and researchers overseeing; no opening or address is public.
+  https://deepmind.google/blog/strengthening-our-partnership-with-the-uk-government-to-support-prosperity-and-security-in-the-ai-era/
+
+Lilly and NVIDIA lab — Eli Lilly + NVIDIA
+  South San Francisco, USA
+  domain: drug-discovery · maturity: concept · ai: planned · since: 2026 · investment: Up to $1B / 5 yrs (Lilly + NVIDIA)
+  Announced lab in South San Francisco meant to link Lilly's wet labs with AI computing around the clock, with scientists in the loop; no opening or address is public.
+  https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai
+
+Owkin — Owkin
+  Paris, France
+  domain: drug-discovery · maturity: concept · ai: planned · since: 2016 · investment: $180M from Sanofi (2021)
+  Biomedical AI company whose staff run a semi-automated lab in Paris; it is building the link that would let its AI scientist, K Pro, request experiments there.
+  https://www.owkin.com/
+
 ========================================================================
-LAB OS / ORCHESTRATION (10)
+LAB OS / ORCHESTRATION (11)
 ========================================================================
 
 Automata (LINQ) — Automata
@@ -912,3 +1044,9 @@ QPillars — QPillars GmbH
   domain: orchestration · maturity: operational · ai: strong · since: 2024 · investment: —
   Zurich startup making lab instruments agent-ready through MCP servers and SiLA 2 drivers, so AI copilots can turn natural-language requests into validated, reproducible instrument workflows.
   https://qpillars.com/
+
+Microsoft Discovery — Microsoft
+  Redmond, USA
+  domain: orchestration · maturity: operational · ai: partial · since: 2025 · investment: Internal (Microsoft)
+  Software platform whose AI agents plan research and can operate lab equipment under human oversight; the automated labs belong to partners such as PNNL, not to Microsoft.
+  https://azure.microsoft.com/en-us/solutions/discovery

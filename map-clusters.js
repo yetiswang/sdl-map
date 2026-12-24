@@ -115,6 +115,27 @@
     return r;
   }
 
+  // Two groups next to each other can have rings that overlap, which puts a
+  // pin of one on a pin of the other. Push such rings apart along the line
+  // between their centres, half each, until every pair is `gap` clear.
+  // Rings are { x, y, r }; the result is one { dx, dy } per ring.
+  function spreadRings(rings, gap) {
+    var at = rings.map(function (g) { return { x: g.x, y: g.y }; });
+    for (var pass = 0, moved = true; moved && pass < 40; pass++) {
+      moved = false;
+      for (var i = 0; i < rings.length; i++) for (var j = i + 1; j < rings.length; j++) {
+        var dx = at[j].x - at[i].x, dy = at[j].y - at[i].y;
+        var d = Math.hypot(dx, dy), need = rings[i].r + rings[j].r + gap;
+        if (d > need - 0.01) continue;
+        var push = (need - d) / 2, ux = d ? dx / d : 1, uy = d ? dy / d : 0;
+        at[i].x -= ux * push; at[i].y -= uy * push;
+        at[j].x += ux * push; at[j].y += uy * push;
+        moved = true;
+      }
+    }
+    return at.map(function (p, i) { return { dx: p.x - rings[i].x, dy: p.y - rings[i].y }; });
+  }
+
   function thresholdKm(radiusCssPx, pxPerKm) { return radiusCssPx / pxPerKm; }
 
   function deadBand(prev, next, frac) {
@@ -150,7 +171,7 @@
   function easeOutCubic(t) { var u = 1 - t; return 1 - u * u * u; }
 
   root.SDLClusters = {
-    gcKm: gcKm, buildHierarchy: buildHierarchy, cut: cut, tightRoot: tightRoot, thresholdKm: thresholdKm,
+    gcKm: gcKm, buildHierarchy: buildHierarchy, cut: cut, tightRoot: tightRoot, spreadRings: spreadRings, thresholdKm: thresholdKm,
     deadBand: deadBand, discDiameterCss: discDiameterCss, pinRadiusCss: pinRadiusCss,
     labelBudget: labelBudget, easeOutCubic: easeOutCubic
   };
