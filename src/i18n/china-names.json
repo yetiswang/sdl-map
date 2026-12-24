@@ -50,5 +50,33 @@
   "sjtu-autodna": {
     "zh-Hans": { "name": "AutoDNA AI原生科学实验室", "org": "上海交通大学张江高等研究院" },
     "zh-Hant": { "name": "AutoDNA AI原生科學實驗室", "org": "上海交通大學張江高等研究院" }
+  },
+  "insilico": {
+    "zh-Hans": { "name": "英矽智能", "org": "英矽智能（港交所上市）" },
+    "zh-Hant": { "name": "英矽智能", "org": "英矽智能（港交所上市）" }
+  },
+  "gormley_rutgers": {
+    "zh-Hans": { "org": "罗格斯大学" },
+    "zh-Hant": { "org": "羅格斯大學" }
+  },
+  "kobe_anl": {
+    "zh-Hans": { "org": "神户大学 + Shimadzu" },
+    "zh-Hant": { "org": "神戶大學 + Shimadzu" }
+  },
+  "astellas_hitl": {
+    "zh-Hans": { "org": "安斯泰来" },
+    "zh-Hant": { "org": "安斯泰來" }
+  },
+  "baybe_merck": {
+    "zh-Hans": { "org": "默克（Merck KGaA）" },
+    "zh-Hant": { "org": "默克（Merck KGaA）" }
+  },
+  "deepmind_materials": {
+    "zh-Hans": { "org": "谷歌DeepMind" },
+    "zh-Hant": { "org": "Google DeepMind" }
+  },
+  "lilly_nvidia": {
+    "zh-Hans": { "org": "礼来与英伟达" },
+    "zh-Hant": { "org": "禮來與輝達" }
   }
 }

@@ -11,8 +11,9 @@ export function countryName(country: string, lang: string): string {
 }
 
 // Chinese-entity name override. Applies only on /zh/* pages and only for
-// entries that ARE Chinese (listed in china-names.json). Falls back to the
-// data file's `name` / `org` for everything else.
+// entries listed in china-names.json: Chinese ones, and organisations elsewhere
+// with an established Chinese name (org only). Falls back to the data file's
+// `name` / `org` for everything else.
 export function entityName(id: string, fallback: string, lang: string): string {
   if (lang !== 'zh') return fallback;
   const c = (chinaNames as any)[id];
