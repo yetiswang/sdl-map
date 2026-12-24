@@ -24,7 +24,7 @@ const PTS = [
 ];
 
 test('module exposes the documented API', () => {
-  for (const fn of ['buildHierarchy', 'cut', 'tightRoot', 'thresholdKm', 'deadBand', 'discDiameterCss', 'pinRadiusCss', 'labelBudget', 'easeOutCubic', 'gcKm'])
+  for (const fn of ['buildHierarchy', 'cut', 'tightRoot', 'spreadRings', 'thresholdKm', 'deadBand', 'discDiameterCss', 'pinRadiusCss', 'labelBudget', 'easeOutCubic', 'gcKm'])
     assert.equal(typeof C[fn], 'function', fn);
 });
 
@@ -87,6 +87,17 @@ test('thresholdKm and deadBand', () => {
   assert.equal(C.deadBand(100, 110), 110);   // ≥ 6 %: take the new value
   assert.equal(C.deadBand(null, 42), 42);    // first frame
   assert.equal(C.deadBand(100, 104, 0.02), 104);
+});
+
+test('spreadRings: overlapping rings end up clear of each other, others stay put', () => {
+  const rings = [{ x: 0, y: 0, r: 35 }, { x: 0, y: 80, r: 35 }, { x: 500, y: 0, r: 28 }];
+  const s = C.spreadRings(rings, 22);
+  assert.ok(Math.hypot(0 + s[1].dx - s[0].dx, 80 + s[1].dy - s[0].dy) >= 35 + 35 + 22 - 0.02);
+  assert.ok(Math.abs(s[0].dy + s[1].dy) < 1e-9);          // each moves half
+  assert.deepEqual({ ...s[2] }, { dx: 0, dy: 0 });
+  const chain = [0, 50, 100, 150].map((x) => ({ x, y: 0, r: 30 }));
+  const c = C.spreadRings(chain, 20);
+  for (let i = 1; i < 4; i++) assert.ok(chain[i].x + c[i].dx - chain[i - 1].x - c[i - 1].dx > 79);
 });
 
 test('size laws', () => {
