@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the map or its data, please cite it as below."
+type: dataset
+title: "Global Self-Driving Lab Landscape"
+abstract: "A curated, open dataset and interactive map of self-driving lab initiatives worldwide: national programmes, academic groups, commercial platforms and lab operating systems, each with location, domain, maturity, a short summary and public sources."
+authors:
+  - family-names: Wang
+    given-names: Yuyang
+    orcid: "https://orcid.org/0000-0001-5175-8389"
+    affiliation: "Eindhoven University of Technology"
+version: "2026.12"
+date-released: "2026-12-24"
+license: CC-BY-4.0
+url: "https://sdl-map.discoverylabs.nl"
+repository-code: "https://github.com/yetiswang/sdl-map"
+keywords:
+  - self-driving laboratory
+  - autonomous experimentation
+  - laboratory automation
+  - materials discovery
+  - AI for science

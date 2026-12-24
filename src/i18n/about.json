@@ -11,7 +11,7 @@
       "One entry per initiative, placed at its home campus or headquarters; consortia at their coordinating site.",
       "Institutions and programmes, not individuals, and no claims about performance beyond what the sources state."
     ],
-    "cadence": "Entries are added as they are verified; the watch is updated weekly. To suggest a lab or correct an entry, open an issue on GitHub. The dataset is MIT-licensed and downloadable as CSV, Excel and plain text; please cite the map when you reuse it.",
+    "cadence": "Entries are added as they are verified; the watch is updated weekly. To suggest a lab or correct an entry, open an issue on GitHub. The data is free to reuse under CC BY 4.0, with a reference to the map, and can be downloaded as CSV, Excel and plain text.",
     "author": "Curated by Yuyang Wang, research infrastructure manager at the Institute for Complex Molecular Systems, Eindhoven University of Technology.",
     "linkSuggest": "Suggest a lab or a correction",
     "linkData": "Download the dataset",
@@ -29,7 +29,7 @@
       "每个项目一个条目，定位于其主校区或总部；联盟定位于协调机构所在地。",
       "只收录机构与计划，不收录个人；不做超出来源所述的性能判断。"
     ],
-    "cadence": "条目在核实后加入；动态每周更新。如需推荐实验室或更正条目，请在 GitHub 提交 issue。数据集采用 MIT 许可，可下载 CSV、Excel 与纯文本；再利用时请引用本图谱。",
+    "cadence": "条目在核实后加入；动态每周更新。如需推荐实验室或更正条目，请在 GitHub 提交 issue。数据采用 CC BY 4.0 许可，注明引自本图谱即可自由再利用；可下载 CSV、Excel 与纯文本。",
     "author": "编制：王昱扬，埃因霍温理工大学复杂分子系统研究所科研基础设施经理。",
     "linkSuggest": "推荐实验室或提交更正",
     "linkData": "下载数据集",
@@ -47,7 +47,7 @@
       "1 イニシアチブにつき 1 項目。所在地は本拠キャンパスまたは本社、コンソーシアムは調整機関の所在地。",
       "対象は機関とプログラムであり個人ではない。性能について出典以上の主張はしない。"
     ],
-    "cadence": "項目は確認でき次第追加し、ウォッチは毎週更新します。ラボの推薦や修正は GitHub の issue からお寄せください。データセットは MIT ライセンスで、CSV・Excel・テキスト形式でダウンロードできます。再利用の際は本マップを引用してください。",
+    "cadence": "項目は確認でき次第追加し、ウォッチは毎週更新します。ラボの推薦や修正は GitHub の issue からお寄せください。データは CC BY 4.0 ライセンスで、本マップを出典として示せば自由に再利用できます。CSV・Excel・テキスト形式でダウンロードできます。",
     "author": "編纂：王昱揚（アイントホーフェン工科大学 複雑分子システム研究所 研究インフラマネージャー）。",
     "linkSuggest": "ラボの推薦・修正はこちら",
     "linkData": "データセットをダウンロード",
@@ -65,7 +65,7 @@
       "이니셔티브당 하나의 항목. 위치는 본거지 캠퍼스 또는 본사, 컨소시엄은 조정 기관 소재지.",
       "개인이 아닌 기관과 프로그램을 다루며, 출처가 밝힌 것 이상의 성능 주장은 하지 않습니다."
     ],
-    "cadence": "항목은 확인되는 대로 추가되고, 동향은 매주 갱신됩니다. 연구소 제안이나 항목 수정은 GitHub 이슈로 보내 주세요. 데이터셋은 MIT 라이선스이며 CSV, Excel, 텍스트로 내려받을 수 있습니다. 재사용 시 이 지도를 인용해 주세요.",
+    "cadence": "항목은 확인되는 대로 추가되고, 동향은 매주 갱신됩니다. 연구소 제안이나 항목 수정은 GitHub 이슈로 보내 주세요. 데이터는 CC BY 4.0 라이선스로, 이 지도를 출처로 밝히면 자유롭게 재사용할 수 있으며 CSV, Excel, 텍스트로 내려받을 수 있습니다.",
     "author": "큐레이션: 왕욱양, 에인트호번 공과대학 복합분자시스템연구소 연구 인프라 매니저.",
     "linkSuggest": "연구소 제안 또는 수정 요청",
     "linkData": "데이터셋 내려받기",

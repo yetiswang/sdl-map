@@ -14,7 +14,8 @@
   <p align="center">
     <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
     <a href="https://yetiswang.github.io/sdl-map/"><img src="https://img.shields.io/badge/site-live-brightgreen" alt="Live"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
+    <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-blue.svg" alt="Data: CC BY 4.0"></a>
   </p>
 
   <p align="center">
@@ -114,4 +115,8 @@ python3 -m http.server 8000
 
 ## 📜 라이선스
 
-소스는 [MIT](./LICENSE)로 공개됩니다. 콘텐츠(항목 데이터, 설명)는 컴파일 시점의 공개 정보를 반영합니다.
+코드: [MIT](./LICENSE). 데이터, 글, 차트: [CC BY 4.0](./LICENSE-DATA). 이 지도를 출처로 밝히면 자유롭게 재사용할 수 있습니다. 항목은 마지막으로 확인한 시점의 공개 정보를 반영합니다.
+
+인용 형식(사용한 날짜를 함께 적어 주세요):
+
+> Wang, Y. *Global Self-Driving Lab Landscape*. DiscoveryLabNL, Eindhoven University of Technology. https://sdl-map.discoverylabs.nl

@@ -14,7 +14,8 @@
   <p align="center">
     <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
     <a href="https://yetiswang.github.io/sdl-map/"><img src="https://img.shields.io/badge/site-live-brightgreen" alt="Live"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
+    <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-blue.svg" alt="Data: CC BY 4.0"></a>
     <a href="https://github.com/yetiswang/sdl-map"><img src="https://img.shields.io/github/stars/yetiswang/sdl-map.svg?style=social&label=Star" alt="GitHub stars"></a>
     <a href="https://github.com/yetiswang/sdl-map"><img src="https://img.shields.io/github/forks/yetiswang/sdl-map.svg?style=social&label=Fork" alt="GitHub forks"></a>
   </p>
@@ -314,4 +315,8 @@ Things that get flagged for revision: dead URLs, rebrands the entry hasn't caugh
 
 ## 📜 License
 
-Source available under [MIT](./LICENSE). Content (pin entries, descriptions) reflects public information about the listed initiatives as of compile time.
+Code: [MIT](./LICENSE). Data, texts and charts: [CC BY 4.0](./LICENSE-DATA), free to reuse with a reference to the map. The entries reflect public information about the listed initiatives when they were last checked.
+
+To cite the map (or use "Cite this repository" on GitHub), and add the date you used it:
+
+> Wang, Y. *Global Self-Driving Lab Landscape*. DiscoveryLabNL, Eindhoven University of Technology. https://sdl-map.discoverylabs.nl

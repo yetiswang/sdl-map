@@ -209,7 +209,7 @@ finish(fig, ax, "investment-histogram", "Reported investment",
 n_countries = len([c for c in count_by("country") if c != "EU"])  # EU-wide entries are not a country
 readme = f"""SDL LANDSCAPE — ANALYTICS PACK
 {len(DATA)} initiatives · {n_countries} countries and the EU · generated {TODAY}
-https://sdl-map.discoverylabs.nl · data + charts MIT — cite the map when reusing
+https://sdl-map.discoverylabs.nl · data and charts CC BY 4.0, please cite the map
 
 Charts (each as .svg vector + .png raster):
   country-distribution     initiatives per country

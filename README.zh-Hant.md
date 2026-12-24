@@ -14,7 +14,8 @@
   <p align="center">
     <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
     <a href="https://yetiswang.github.io/sdl-map/"><img src="https://img.shields.io/badge/site-live-brightgreen" alt="Live"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code: MIT"></a>
+    <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-blue.svg" alt="Data: CC BY 4.0"></a>
   </p>
 
   <p align="center">
@@ -114,4 +115,8 @@ python3 -m http.server 8000
 
 ## 📜 授權
 
-原始碼開放（[MIT](./LICENSE)）。內容（條目資料、描述）反映編譯時刻的公開資訊。
+程式碼：[MIT](./LICENSE)。資料、文字與圖表：[CC BY 4.0](./LICENSE-DATA)，註明引自本圖譜即可自由再利用。條目反映最近一次核對時的公開資訊。
+
+引用格式（請註明使用日期）：
+
+> Wang, Y. *Global Self-Driving Lab Landscape*. DiscoveryLabNL, Eindhoven University of Technology. https://sdl-map.discoverylabs.nl

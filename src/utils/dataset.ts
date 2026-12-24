@@ -42,7 +42,7 @@ export function datasetMeta() {
   return {
     title: 'SDL Landscape — self-driving lab initiatives worldwide',
     site: 'https://sdl-map.discoverylabs.nl',
-    license: 'MIT — cite the map when reusing (github.com/yetiswang/sdl-map)',
+    license: 'CC BY 4.0. Please cite: Wang, Y., Global Self-Driving Lab Landscape, https://sdl-map.discoverylabs.nl',
     count: data.length,
     countries: new Set(data.map(d => d.country).filter(c => c !== 'EU')).size, // the EU-wide entries are not a country
     date: new Date().toISOString().slice(0, 10),
