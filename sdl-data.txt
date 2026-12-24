@@ -1,7 +1,7 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
 172 initiatives · 15 countries and the EU · dataset of 2026-12-24
 https://sdl-map.discoverylabs.nl
-MIT — cite the map when reusing (github.com/yetiswang/sdl-map)
+CC BY 4.0. Please cite: Wang, Y., Global Self-Driving Lab Landscape, https://sdl-map.discoverylabs.nl
 
 ========================================================================
 NATIONAL / FLAGSHIP PROGRAMMES (44)

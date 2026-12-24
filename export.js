@@ -270,7 +270,7 @@
     });
 
     // Attribution (bottom-right)
-    s.push('<text x="' + (W - 40) + '" y="' + (H - 36) + '" text-anchor="end" font-family="' + MONO + '" font-size="11" fill="' + pal.ink3 + '">sdl-map.discoverylabs.nl · open data (MIT)</text>');
+    s.push('<text x="' + (W - 40) + '" y="' + (H - 36) + '" text-anchor="end" font-family="' + MONO + '" font-size="11" fill="' + pal.ink3 + '">sdl-map.discoverylabs.nl · open data (CC BY 4.0)</text>');
 
     s.push('</svg>');
     return s.join('\n');
