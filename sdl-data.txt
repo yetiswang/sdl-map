@@ -135,9 +135,9 @@ CELEST Autonomous Battery Lab — KIT + Ulm + HIU
 
 RIKEN / IST Maholo SDL — RIKEN BDR + Inst. Science Tokyo (JST)
   Kobe, Japan
-  domain: materials · maturity: operational · ai: strong · since: 2022 · investment: ~¥1.1B (~$7.3M JST)
-  JST-funded national self-driving lab (Maholo robotic-arm platform) for closed-loop materials discovery, with a prototyping lab at RIKEN BDR Kobe and a demonstrator at Institute of Science Tokyo.
-  https://www.riken.jp/en/
+  domain: biology · maturity: operational · ai: strong · since: 2022 · investment: ~¥1.1B (~$7.3M, JST-Mirai, 2018–2025)
+  Robotic cell-biology labs built around the Maholo robot; in a 2022 RIKEN study, AI chose the conditions for turning stem cells into retinal cells and the robot tested them. A JST project selected in 2026 is to link the robot labs in Kobe and at Institute of Science Tokyo.
+  https://www.bdr.riken.jp/en/research/labs/takahashi-k/index.html
 
 AIST AUTOkobo — AIST (Multi-Modal AI project)
   Tsukuba, Japan
@@ -323,11 +323,11 @@ AMADAP — FAU Erlangen
   Brabec group platform spanning high-throughput synthesis, SPINBOT spin-coating, and the AMANDA device line to autonomously discover emerging photovoltaic materials.
   https://www.solar.fau.de/
 
-NIMS Autonomous AI Network — NIMS + Tsukuba
+NIMS Autonomous AI Network — NIMS + University of Tsukuba
   Tsukuba, Japan
-  domain: materials · maturity: prototype · ai: strong · since: 2025 · investment: —
-  NIMS-Tsukuba framework letting multiple autonomous AI labs spontaneously share data and coordinate searches across different material systems.
-  https://www.nims.go.jp/group/autonomous/index_en.html
+  domain: materials · maturity: concept · ai: strong · since: 2025 · investment: —
+  Method from NIMS and the University of Tsukuba that lets autonomous AI systems exploring different materials pass on what they have learned, instead of raw data. A study published in December 2025 tested it in simulations with three systems.
+  https://www.nims.go.jp/eng/press/2025/12/202512100.html
 
 dLab — U Tokyo
   Tokyo, Japan
@@ -335,11 +335,11 @@ dLab — U Tokyo
   Hitosugi-group digital lab chaining thin-film synthesis with XRD, Raman, conductivity, and optics for fully automated standardised materials data.
   https://www.u-tokyo.ac.jp/focus/en/press/z0508_00407.html
 
-KAIST-POSCO Autonomous Lab — KAIST + POSCO
+KAIST Battery Self-Driving Labs — KAIST + POSCO Holdings, LG Energy Solution, Merck
   Daejeon, Korea
   domain: batteries · maturity: operational · ai: strong · since: 2025 · investment: —
-  Dong-Hwa Seo's industry-academia autonomous lab with POSCO N.EX.T Hub cutting battery cathode discovery time by 93 percent.
-  https://www.kaist.ac.kr/en/
+  Three battery-materials labs in one KAIST group: cathodes (with POSCO Holdings), liquid electrolytes (funded by LG Energy Solution) and solid electrolytes (funded by Merck). In the cathode lab, announced in 2025, an AI model uses the results to choose the next experiment.
+  https://www.seocmddlab.com/sdl/
 
 KIST MARK System — KIST
   Seoul, Korea
@@ -810,7 +810,7 @@ NanoForge AI 나노포지에이아이 — NanoForge AI (CEO Kim Dong-hyun 김동
 Samsung SAIT — Samsung Advanced Institute of Technology (Samsung Electronics)
   Suwon, Korea
   domain: chemistry · maturity: operational · ai: strong · since: 2023 · investment: Internal (Samsung Electronics)
-  Samsung Electronics' corporate research institute in Suwon, which uses self-driving labs for chemical research: its Synbot AI-driven robotic chemist (Science Advances, Nov 2023) plans synthesis routes and reaction conditions and refines them from robot feedback across dispensing, reaction, sample-preparation and analysis modules; VP of Technology Youn-Suk Choi discussed SAIT's SDL use in Nature Synthesis (May 2026), a 2026 Global Research Outreach call seeks a multi-agent closed-loop task planner for SDLs, and SAIT told a Seoul symposium (Oct 2026) it aims to cut semiconductor materials development from five years to two with 80% fewer experiments.
+  Samsung Electronics' research institute in Suwon; its Synbot robot (2023) plans syntheses of organic molecules and refines them from its own results. ASTRAL, its robotic lab in Cambridge, Massachusetts, tested precursor choices for inorganic materials in a 2024 study.
   https://semiconductor.samsung.com/sait/
 
 AstraZeneca iLab — AstraZeneca R&D, Gothenburg
