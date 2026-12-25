@@ -204,11 +204,12 @@ export function createPanel(panel, list, { opened }) {
       }
       return option($('h3', article).textContent, explainer(article, $('[data-text]', article)), content, { option: article.dataset.address.slice(id.length + 1) });
     });
-    const { step, question, translated } = section.dataset;
+    const { step, question, translated } = section.dataset, makers = $('[data-makers]', section);
     return {
       name: [step && make('i', { className: `sk-dot is-${step}`, ariaHidden: 'true' }), clone($('[data-title]', section))],
       lead: question ? [asked(question, translated === undefined && 'en')] : clones($('.sk-lead', section).children),
-      blocks: [items.length ? options(...items) : clone($('[data-none]', section)), last(...moreTools(section, shown), ...clones(section.querySelectorAll('[data-worldwide]')))],
+      blocks: [items.length ? options(...items) : clone($('[data-none]', section)), last(...moreTools(section, shown),
+        ...(makers ? fold($('summary', makers).textContent, make('ul', { className: 'sk-papers' }, ...[...makers.querySelectorAll('li')].map((item) => paper(item))), clone($('.sk-checked', makers))) : []), ...clones(section.querySelectorAll('[data-worldwide]')))],
     };
   }
 

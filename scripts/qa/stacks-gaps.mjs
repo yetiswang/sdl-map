@@ -18,6 +18,11 @@ export const extras = { words: { none: NONE, worldwide: 'Worldwide', elsewhere: 
 /** The same, with another view that has everything: `stacks` and the words of the page. */
 export const beside = (stacks, words) => ({ ...extras, other: { stacks, words, href: '/worldwide/' } });
 
+/** What two makers say of their own products, one of them by name only. The entries are two of the map. */
+export const makers = { ...extras, words: { ...extras.words, makers: 'Makers, in their own words' }, makers: { checked: '2026-12-25', parts: {
+  record: [{ entry: 'ecl', name: 'Example Instruments', text: 'says its cabinet writes down what it holds.', url: 'https://www.example.org/cabinet' }, { entry: 'ustc', name: 'Example Machines' }],
+} } };
+
 // Invented tools, one for each origin, in Make for living systems, and an invented lab without an entry.
 const MAKERS = { china: { name: 'Example Instruments', url: 'https://example.org/' }, abroad: { name: 'Example Machines' }, lab: 'authors', unnamed: 'custom' };
 export function labelled(stacks) {

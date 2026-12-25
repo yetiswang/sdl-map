@@ -4,6 +4,7 @@
 // without JavaScript this list is the page.
 // The panel is shorter: the short texts (`question`, `short`), and what it needs to put things in order, stand
 // in data attributes beside the full sentences, in the language of the page where it has them (`data-translated`). Where a short text is missing, the panel shows the full one.
+// What makers say of their own products (`extras.makers`) is a fold of its own, apart from the papers.
 // A part without options says so in the words of the site (`extras`), and where another view of the page has more, a last line names it.
 import StackSource from './StackSource.astro';
 import StackText from './StackText.astro';
@@ -45,7 +46,7 @@ const sections = [
   ...Object.entries(stacks.lab).flatMap(([domain, parts]) => parts.map((p) => { const question = briefly(p.question, p.question_zh, words.questions?.[`${domain}-${p.id}`]); return {
     id: `${domain}-${p.id}`, title: words.parts[p.id], group: words.domains[domain], domain, lead: p.text, own: p.text_zh, question: question.text, translated: question.translated, step: p.step, tools: toolsFor(stacks, p.id, domain), kits: equipmentFor(stacks, p.id, domain),
     items: p.options.map((o) => option(`${domain}-${p.id}`, p.id, o)),
-    others: extras?.other ? worldwide(stacks, extras.other.stacks, domain, p.id) : [],
+    others: extras?.other ? worldwide(stacks, extras.other.stacks, domain, p.id) : [], makers: extras?.makers?.parts[p.id],
   }; })),
   ...stacks.computation.map((d) => ({ id: `${d.id}-computation`, title: words.domains[d.id], group: t.viewComputation, computation: d, tools: [], kits: [], items: [] })),
   {
@@ -114,6 +115,14 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
             {stacks.announced.map((n) => <li><StackText text={n.text} own={n.text_zh} site={site}><b lang={nameOf(site, n).lang}>{nameOf(site, n).text}.</b>{' '}</StackText><StackSource id={n.source} site={site} /></li>)}
           </ul>
           <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={oldest(stacks.announced)}>{day(oldest(stacks.announced))}</time></p>
+        </details>
+      )}{s.makers?.length > 0 && (
+        <details class="sk-fold" data-makers>
+          <summary>{extras.words.makers}</summary>
+          <ul class="sk-items">
+            {s.makers.map((m: any) => <li><p><b>{m.name}</b>{m.text && lang !== 'zh' && ' '}{m.text}</p>{m.url && <span class="sk-source"><a href={m.url} target="_blank" rel="noopener">{new URL(m.url).hostname.replace(/^www\./, '')}</a></span>}<span class="sk-map"><span>{t.seeOnMap}</span>{' '}<a href={site.entry(m.entry)!.href}>{m.name}</a></span></li>)}
+          </ul>
+          <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={extras.makers.checked}>{day(extras.makers.checked)}</time></p>
         </details>
       )}{s.others?.length > 0 && <div class="sk-worldwide" data-worldwide><span>{extras.words.worldwide}</span><ul role="list">{s.others.map(({ id }: any) => <li><a href={`${extras.other.href}#${s.id}-${id}`}>{extras.other.words.options[`${s.id}-${id}`]}</a></li>)}</ul></div>}
     </div>

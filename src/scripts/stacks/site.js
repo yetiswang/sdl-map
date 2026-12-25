@@ -10,7 +10,8 @@ import { worldwide } from './tools.js';
  *   entry: (id: string) => { href: string, name: string, lang?: string } | null,
  *   suggest: string, csv: string, cite?: string, first?: string,
  *   translate?: (english: string) => string | undefined,
- *   extras?: { words: { none?: string, worldwide?: string, elsewhere?: string, origin?: Record<string, string> }, other?: { stacks: object, words: object, href: string } },
+ *   extras?: { words: { none?: string, worldwide?: string, elsewhere?: string, origin?: Record<string, string>, makers?: string }, other?: { stacks: object, words: object, href: string },
+ *     makers?: { checked: string, parts: Record<string, { entry: string, name: string, text?: string, url?: string }[]> } },
  * }} Site
  * `words` are those of `lang`; `head` is what the page puts above the drawing; `entry` gives the page of a lab on the
  * site's map, or null where it has none; `suggest` takes a missing lab or tool; `csv` is the address of the data file;
@@ -20,6 +21,9 @@ import { worldwide } from './tools.js';
  * `none` in a part without options, `elsewhere` over the uses of a tool elsewhere (`elsewhere` in the data), `origin` where its
  * maker is from (`origin`: china, abroad, open, lab or unnamed), and `worldwide` before the options that only `extras.other` has,
  * another view of the page with its data, the words of this language and its address.
+ * `extras.makers` gives, for a part of the lab in every sample form, what makers say of their own products, under the heading
+ * `extras.words.makers`: the `entry` on the map, the name, and a `text` that goes on after it, with the page (`url`) that says so.
+ * It shows no use, so it stands apart from the data: the room, the counts, the search and the file never see it.
  * `words.ui` may have two more: `noRun` for a crossing without a published case, in place of `noPublished`, and `noSourceRow`
  * in the row of an empty layer of computation, in place of `noSource`: the row has one line, and a phone cuts a long one. */
 
@@ -41,12 +45,17 @@ export function makeSite(site) {
   const says = extras?.words ?? {}, unsaid = [
     ['none', !says.none && Object.values(lab).flat().some((p) => !p.options.length)],
     ['worldwide', !says.worldwide && extras?.other],
+    ['makers', !says.makers && extras?.makers],
     ['elsewhere', !says.elsewhere && tools.some((t) => t.elsewhere)],
     ...ORIGINS.map((origin) => [`origin.${origin}`, !says.origin?.[origin] && tools.some((t) => t.origin === origin)]),
   ].filter(([, needed]) => needed).map(([word]) => `extras.words.${word}`);
   if (unsaid.length) throw new Error(`The data of the Stacks page needs: ${unsaid.join(', ')}`);
   const { other } = extras ?? {}, nameless = other && Object.entries(lab).flatMap(([domain, parts]) => parts.flatMap((p) => worldwide(stacks, other.stacks, domain, p.id).map((o) => `${domain}-${p.id}-${o.id}`))).filter((id) => !other.words.options?.[id]);
   if (nameless?.length) throw new Error(`\`extras.other.words.options\` has no name for: ${nameless.join(', ')}`);
+  for (const [part, list] of Object.entries(extras?.makers?.parts ?? {})) {
+    if (!Object.values(lab).flat().some((p) => p.id === part)) throw new Error(`\`extras.makers\` names a part that the lab has not: ${part}`);
+    for (const { entry } of list) if (!site.entry(entry)) throw new Error(`\`extras.makers\` names an entry that the map has not: ${entry}`);
+  }
   return Object.freeze(site);
 }
 
@@ -65,7 +74,7 @@ export function inLanguage(site, english, own, word) {
 
 /** The name before the text of an item, with its language only where the text has another one. */
 export function nameOf(site, item) {
-  const { text, lang } = inLanguage(site, item.name), around = inLanguage(site, item.text, item.text_zh).lang;
+  const { text, lang } = inLanguage(site, item.name, item.name_zh), around = inLanguage(site, item.text, item.text_zh).lang;
   return { text, lang: lang === around ? undefined : lang ?? site.lang };
 }
 

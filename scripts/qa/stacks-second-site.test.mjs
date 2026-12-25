@@ -110,6 +110,38 @@ test('one line names what only the other view has, in an empty part too, and lin
   assert.equal(count(extended, 'data-worldwide'), 2);
 });
 
+test('what makers say of themselves is a list of its own in that part of every sample form, and changes nothing else', async () => {
+  const site = sdlSite('en'), plain = await render({ stacks: data, extras: gaps.extras }), html = await render({ stacks: data, extras: gaps.makers });
+  const lists = html.match(/<details[^>]* data-makers[^]*?<\/details>/g);
+  assert.equal(lists.length, Object.keys(stacks.lab).length);
+  for (const domain of Object.keys(stacks.lab)) assert.ok(partOf(html, 'section', `${domain}-record`).includes(lists[0]), domain);
+  assert.match(lists[0], /^<details(?![^>]* open)[^>]*><summary>Makers, in their own words<\/summary>/);
+  const [first, second] = lists[0].match(/<li>[^]*?<\/li>/g);
+  assert.match(first, /<p><b>Example Instruments<\/b> says its cabinet writes down what it holds\.<\/p>/);
+  assert.match(first, /<a href="https:\/\/www\.example\.org\/cabinet"[^>]*>example\.org<\/a>/);
+  assert.ok(first.includes(`<a href="${site.entry('ecl').href}">Example Instruments</a>`));
+  assert.match(second, /<p><b>Example Machines<\/b><\/p>/);
+  assert.equal(count(second, '<a '), 1, 'by name only: the link to the map');
+  assert.ok(partOf(html, 'section', 'living-record').includes(gaps.extras.words.none), 'an empty part stays empty');
+  assert.equal(html.replaceAll(lists[0], ''), plain);
+});
+
+test('a list of makers is refused without its heading, in an unknown part, or with an entry that the site has not', () => {
+  const entry = (id) => id === 'lost-lab' ? null : { href: `/${id}`, name: id };
+  const site = (change) => () => { const extras = structuredClone(gaps.makers); change(extras); return makeSite({ ...sdlSite('en'), stacks: data, extras, entry }); };
+  assert.doesNotThrow(site(() => {}));
+  assert.throws(site((e) => { delete e.words.makers; }), /extras\.words\.makers/);
+  assert.throws(site((e) => { e.makers.parts.nonsense = []; }), /nonsense/);
+  assert.throws(site((e) => { e.makers.parts.record[0].entry = 'lost-lab'; }), /lost-lab/);
+});
+
+test('a name with a Chinese one beside it is shown in Chinese on a page in Chinese only', async () => {
+  const own = structuredClone(stacks), item = own.crossings[0].today.find((n) => !n.tool);
+  Object.assign(item, { name_zh: '\u540d\u5b57', text_zh: '\u8bd1\u6587' });
+  assert.ok((await render({ stacks: own }, 'zh')).includes('<b>\u540d\u5b57</b>'));
+  assert.doesNotMatch(await render({ stacks: own }, 'ja'), /\u540d\u5b57/);
+});
+
 test('a crossing leaves out the list of what works today, and says once that nothing is published', async () => {
   const { noPublished, usableToday } = en.ui, page = await render(), built = await render({ stacks: gaps.quiet(stacks) });
   // The day of the check follows the sources that are left.
@@ -136,13 +168,13 @@ test('a site may have words of its own for a crossing without a case and for the
 });
 
 test('without extras the page shows none of this', async () => {
-  const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-says-more="/];
+  const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-makers[ >]/, / data-says-more="/];
   const folded = (html) => html.match(/<article id="tool-[^]*?<\/article>/g).filter((card) => card.includes('<details'));
   const html = await render();
   assert.deepEqual(marks.filter((mark) => mark.test(html)), []);
   assert.deepEqual(folded(html), []);
   // The same patterns find each of them where the site asks for it.
-  const asked = await render({ stacks: cutWhole, extras: gaps.beside(whole, sdlSite('zh').words), translate: () => '\u8bd1' }, 'zh');
+  const asked = await render({ stacks: cutWhole, extras: { ...gaps.makers, ...gaps.beside(whole, sdlSite('zh').words), words: gaps.makers.words }, translate: () => '\u8bd1' }, 'zh');
   assert.deepEqual(marks.filter((mark) => !mark.test(asked)), []);
   assert.equal(folded(asked).length, 5);
 });
