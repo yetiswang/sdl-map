@@ -303,7 +303,7 @@ Sartorius | https://www.sartorius.com/
 Shimadzu | https://www.shimadzu.com/about/
 Siemens | https://www.siemens.com/global/en/company.html
 Signatone | https://www.signatone.com/
-Solartron Analytical | https://www.ameteksi.com/about-us/ametek-scientific-instruments
+Solartron Analytical | https://www.ameteksi.com/About-Scientific-Instruments
 StellarNet | https://www.stellarnet.us/
 Tecan | https://www.tecan.com/
 Tektronix | https://www.tek.com/en/about-us
