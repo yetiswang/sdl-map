@@ -1,0 +1,17 @@
+---
+// The flat sign of a sample form, in the same shape as the small sample that the 3D room draws over it
+// (scripts/stacks/room/samples.js). It stays where there is no room.
+interface Props { form: string }
+const { form } = Astro.props;
+---
+<span class="sk-sign" data-sign={form} aria-hidden="true">
+  <svg viewBox="0 0 36 36">
+    {form === 'films' && <Fragment><path d="M3 20L18 12L33 20L18 28Z" /><path d="M3 20V23L18 31L33 23V20" /><path class="is-sample" d="M7.5 18.6L18 13L28.5 18.6L18 24.2Z" /></Fragment>}
+    {form === 'solution' && <Fragment><path class="is-sample" stroke="none" d="M12 20H24L29 29.5Q29.5 31.5 27.5 31.5H8.5Q6.5 31.5 7 29.5Z" /><path d="M15 5V14L7 29Q6 31.5 8.5 31.5H27.5Q30 31.5 29 29L21 14V5M13 5H23" /></Fragment>}
+    {form === 'formulations' && <Fragment><path class="is-sample" stroke="none" d="M8 20H28V28Q28 31.5 25 31.5H11Q8 31.5 8 28Z" /><path d="M8 6V28Q8 31.5 11 31.5H25Q28 31.5 28 28V6M6.5 6H29.5M8 20H28" /><circle class="is-sample" cx="14" cy="14" r="2.6" /><circle class="is-sample" cx="22" cy="12" r="1.8" /></Fragment>}
+    {form === 'solids' && <Fragment><path class="is-sample" d="M6.5 17Q10 9 18 7Q26 9 29.5 17Z" /><path d="M5 17H31L26 31H10Z" /></Fragment>}
+    {form === 'devices' && <Fragment><path d="M5 25H31V30H5Z" /><path class="is-sample" d="M8 19H28V25H8Z" /><path d="M11 14H25V19H11ZM14 14V6M22 14V6" /><circle class="is-ink" cx="14" cy="5.5" r="1.5" /><circle class="is-ink" cx="22" cy="5.5" r="1.5" /></Fragment>}
+    {form === 'living' && <Fragment><path class="is-sample" d="M8 20C7 11 12 6 18 6S29 11 28 20C26 25 10 25 8 20Z" /><circle class="is-core" stroke="none" cx="19.5" cy="15" r="4" /><path d="M3.5 20.5C5 26 31 26 32.5 20.5V25C31 31.5 5 31.5 3.5 25Z" /></Fragment>}
+    {form === 'drug' && <Fragment><path d="M12.5 11C11 5 17 2.5 20 5.5C25 3 31 7 29.5 12.5C34 16 32.5 23 28 24.5C28 30 22 32.5 18 30.5C13 33 6.5 30 7.5 25" /><path d="M9.5 18.5L18.5 17L22.5 11M18.5 17L22 23.5" /><circle class="is-sample" cx="8.5" cy="18.5" r="3" /><circle class="is-sample" cx="18" cy="17" r="3.2" /><circle class="is-sample" cx="22.5" cy="11" r="2.8" /><circle class="is-sample" cx="21.5" cy="24" r="2.8" /></Fragment>}
+  </svg>
+</span>

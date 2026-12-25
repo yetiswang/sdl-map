@@ -4,6 +4,7 @@
 //
 //   node scripts/qa/map-audit.mjs --base http://127.0.0.1:4321 --label baseline
 //   node scripts/qa/map-audit.mjs --base https://sdl-map.discoverylabs.nl --label live
+//   Add --browser webkit for Safari's engine.
 //
 // Drives the installed Google Chrome through playwright-core (devDependency;
 // no browser download). Two devices (phone 390×844 touch, desktop 1440×900),
@@ -14,10 +15,10 @@
 //               label-over-other-pin overlaps, pin/pin overlaps, core sizes
 // and saves a JPEG. Output: scripts/qa/out/<label>/{audit.json, *.jpg}.
 //
-// The numbers are the acceptance gates in the 2026-09-20 redesign plan
-// (vault: 30-Projects/SDL-Map/2026-09-20-mobile-map-redesign-plan.md).
+// The gates (DESIGN.md): zero control overlaps, zero pin overlaps, at most
+// 5 persistent phone controls, no labels at world zoom on touch.
 
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -136,7 +137,7 @@ const VIEWS = {
   deep: async (f, p) => { await f.evaluate(() => document.getElementById('r-eu')?.click()); await p.waitForTimeout(1600); for (let i = 0; i < 4; i++) { await f.evaluate(() => document.getElementById('z-in').click()); await p.waitForTimeout(450); } await p.waitForTimeout(1500); },
 };
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = args.browser === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome', headless: true });
 const report = { base: BASE, label: LABEL, at: new Date().toISOString(), devices: {} };
 try {
   for (const [dev, opts] of Object.entries(DEVICES)) {

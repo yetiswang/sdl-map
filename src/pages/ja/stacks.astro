@@ -1,0 +1,12 @@
+---
+import UnifiedLayout from '../../layouts/UnifiedLayout.astro';
+import StacksBody from '../../components/StacksBody.astro';
+import uiAll from '../../i18n/ui.json';
+
+const lang = 'ja';
+const ui = uiAll[lang];
+---
+
+<UnifiedLayout title={`${ui.stacks} · ${ui.brandH1} ${ui.brandDim}`} description={ui.stacksDesc} lang={lang} activeView="stacks">
+  <StacksBody lang={lang} />
+</UnifiedLayout>

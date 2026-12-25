@@ -66,6 +66,8 @@
 
 ---
 
+[Stacks 页面](https://sdl-map.discoverylabs.nl/zh/stacks/)列出自主实验室各部分的可选方案，并附有报道这些方案的论文；页面所用数据见 [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv)。
+
 ## 📐 数据结构
 
 条目数据内联在 [`index.html`](./index.html) 中（查找 `window.SDL_DATA = [...]`）。每个条目字段说明：
@@ -115,7 +117,7 @@ python3 -m http.server 8000
 
 ## 📜 许可证
 
-代码：[MIT](./LICENSE)。数据、文字与图表：[CC BY 4.0](./LICENSE-DATA)，注明引自本图谱即可自由再利用。条目反映最近一次核对时的公开信息。
+代码：[MIT](./LICENSE)。数据、文字与图表：[CC BY 4.0](./LICENSE-DATA)，注明引自本图谱即可自由再利用。条目反映最近一次核对时的公开信息。Stacks 页面的 3D 场景使用 three.js 和 N8AO，许可证见 [`third-party-notices.txt`](./public/third-party-notices.txt)。
 
 引用格式（请注明使用日期）：
 

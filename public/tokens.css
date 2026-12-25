@@ -28,6 +28,16 @@
   --c-commercial: oklch(0.72 0.18 25);
   --c-labos:      oklch(0.78 0.14 300);
 
+  /* Steps of the loop on the Stacks page: decide, make, measure and analyse (DESIGN.md § Stacks page) */
+  --step-decide:  oklch(0.69 0.15 345);
+  --step-make:    oklch(0.69 0.15 145);
+  --step-measure: oklch(0.69 0.15 255);
+
+  /* What the pointer is on, on the Stacks page: fill, edge, and an outline where there is no edge */
+  --mark-bg:   var(--bg-3);
+  --mark-edge: var(--ink-3);
+  --mark-ring: transparent;
+
   /* DiscoveryLabNL logo red (the core of the orbit mark in the footer and on About) */
   --dlnl-red: #F0525A;
 
@@ -45,6 +55,12 @@
      (DESIGN.md § Glass). Solid fallbacks are the --surface-* tokens above. */
   --glass-bg:        oklch(0.30 0.012 240 / 0.56);  /* ONE material for all chrome over the map (2026-09-21): smoke, lighter than the map */
   --glass-bg-strong: oklch(0.14 0.01 240 / 0.90);
+  --glass-bg-open:  oklch(0.27 0.012 240 / 0.62);  /* a menu open over the 3D room: what is behind it still shimmers through, dimmed */
+  --glass-dim:      0.45;
+  --glass-bg-read:  oklch(0.21 0.012 240 / 0.68);  /* a panel of reading text over the 3D room */
+  --glass-dim-read: 0.6;
+  --glass-soft:     oklch(1 0 0 / 0.07);           /* the open option on it, and what the pointer is on */
+  --glass-rule:     oklch(1 0 0 / 0.12);
   --glass-bg-mid:    oklch(0.30 0.012 240 / 0.56);  /* bars + sheet: smoke, lighter than the map so it reads as glass over it */
   --glass-blur:      16px;
   --glass-sat:       1.25;
@@ -89,6 +105,15 @@
   --c-commercial: oklch(0.55 0.22 25);
   --c-labos:      oklch(0.55 0.18 300);
 
+  --step-decide:  oklch(0.52 0.17 345);
+  --step-make:    oklch(0.52 0.17 145);
+  --step-measure: oklch(0.52 0.17 255);
+
+  /* On paper a slightly darker fill is not seen, so an outline in ink carries it */
+  --mark-bg:   oklch(0.89 0.012 240);
+  --mark-edge: var(--ink);
+  --mark-ring: var(--ink);
+
   --surface-overlay:    oklch(0.985 0.005 85 / 0.96);
   --surface-deep:       oklch(0.96 0.005 85);
   --surface-hover:      oklch(0.93 0.006 85);
@@ -98,6 +123,12 @@
   /* Vitrine on paper: a wet highlight on white — stronger sheen, lighter shadow */
   --glass-bg:        oklch(0.97 0.006 85 / 0.60);
   --glass-bg-strong: oklch(0.985 0.005 85 / 0.92);
+  --glass-bg-open:  oklch(0.975 0.006 85 / 0.72);
+  --glass-dim:      1.15;
+  --glass-bg-read:  oklch(0.975 0.006 85 / 0.66);
+  --glass-dim-read: 1.1;
+  --glass-soft:     oklch(0.2 0.01 240 / 0.065);
+  --glass-rule:     oklch(0.2 0.01 240 / 0.13);
   --glass-bg-mid:    oklch(0.97 0.006 85 / 0.60);
   --glass-blur:      16px;
   --glass-sat:       1.15;

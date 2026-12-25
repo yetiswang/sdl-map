@@ -25,7 +25,7 @@ const locale = lang === 'en' ? 'en-GB' : lang === 'zh' ? 'zh-CN' : lang;
 const since = entry.claimed?.since && /^\d{4}-\d{2}$/.test(entry.claimed.since)
   ? new Date(entry.claimed.since + '-01T00:00:00Z').toLocaleDateString(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' })
   : '';
-const lbl = 'font-size:11px;color:var(--ink-3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.1em;margin:14px 0 6px;';
+const lbl = 'font-size:12px;color:var(--ink-3);margin:14px 0 6px;';
 ---
 {groups.length > 0 && (
   <div style="margin-top:20px;">
@@ -43,5 +43,5 @@ const lbl = 'font-size:11px;color:var(--ink-3);font-family:var(--font-mono);text
 <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);line-height:1.7;">
   <a href={issue('update')} target="_blank" rel="noopener" style="color:var(--ink-2);border-bottom:1px dotted var(--ink-3);">{ui.ccUpdate}</a>
   {!entry.claimed && <><span style="margin:0 6px;color:var(--ink-4);">·</span><a href={issue('claim')} target="_blank" rel="noopener" style="color:var(--ink-2);border-bottom:1px dotted var(--ink-3);">{ui.ccClaim}</a></>}
-  {entry.claimed && <div style="margin-top:6px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);">{ui.ccMaintained}{since && ` · ${since}`}</div>}
+  {entry.claimed && <div style="margin-top:6px;font-size:12px;color:var(--ink-3);">{ui.ccMaintained}{since && ` · ${since}`}</div>}
 </div>

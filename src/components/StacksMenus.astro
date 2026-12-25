@@ -1,0 +1,128 @@
+---
+// The two filters of the Stacks page, in the frame of the drawing: the view at the top left, the sample form
+// along the bottom. Closed, each says what is chosen; scripts/stacks/menus.js opens them. Where the frame is
+// wide enough the sample forms stand open in one row.
+import StackSign from './StackSign.astro';
+
+interface Props { words: any; cat: any; views: string[][] }
+const { words, cat, views } = Astro.props;
+const t = words.ui;
+---
+<div class="sk-slot is-top">
+  <div class="sk-menu sk-views">
+    <span class="sk-pane glass" aria-hidden="true"></span>
+    <button type="button" class="sk-head" aria-expanded="false" aria-controls="stacks-views">
+      <span id="stacks-views-label" class="sk-quiet">{t.viewsLabel}</span>
+      <span data-chosen>{views[0][1]}</span>
+      <svg class="sk-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" /></svg>
+    </button>
+    <div id="stacks-views" class="sk-choices" role="group" aria-labelledby="stacks-views-label">
+      {views.map(([id, name]) => <button type="button" class="sk-choice" data-view={id} aria-pressed={id === 'lab' ? 'true' : 'false'}><span data-name>{name}</span></button>)}
+    </div>
+  </div>
+</div>
+<div class="sk-slot is-bottom">
+  <div class="sk-menu sk-forms">
+    <span class="sk-pane glass" aria-hidden="true"></span>
+    <button type="button" class="sk-head" aria-expanded="false" aria-controls="stacks-forms">
+      <StackSign form={cat.domains[0]} />
+      <span id="stacks-forms-label" class="sk-quiet">{t.formsLabel}</span>
+      <span data-chosen>{words.domains[cat.domains[0]]}</span>
+      <svg class="sk-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5L6 4L9.5 7.5" /></svg>
+    </button>
+    <div id="stacks-forms" class="sk-choices" role="group" aria-labelledby="stacks-forms-label">
+      <span class="sk-title sk-quiet" aria-hidden="true">{t.formsLabel}</span>
+      {cat.domains.map((d: string, i: number) => (
+        <button type="button" class="sk-choice" data-domain={d} aria-pressed={i ? 'false' : 'true'}><StackSign form={d} /><span data-name>{words.domains[d]}</span></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* A slot keeps the place of a closed filter, so that opening one moves nothing. The room keeps clear of both (room/index.js). */
+  .sk-frame { --row: 62px; }
+  .sk-slot { position: absolute; left: 0; right: 0; z-index: 2; height: var(--row); pointer-events: none; }
+  .sk-slot.is-top { top: 0; } .sk-slot.is-bottom { bottom: 0; }
+  [data-showing="between"] .sk-slot.is-bottom { display: none; }
+  .sk-menu { position: absolute; left: 10px; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; max-width: calc(100% - 20px); pointer-events: auto; }
+  .is-top .sk-menu { top: 10px; } .is-bottom .sk-menu { bottom: 10px; flex-direction: column-reverse; }
+  /* The glass is a layer of its own: a clip on the menu itself would take away what the glass blurs. */
+  .sk-pane { position: absolute; inset: 0; border: 1px solid; border-radius: 12px; }
+  /* Open, the room behind it is dimmed instead of covered, so that it stays glass and can be read. */
+  @media not (prefers-reduced-transparency: reduce) {
+    @supports ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+      .sk-pane.glass.is-read { --surface: var(--glass-bg-open); --surface-blur: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(var(--glass-dim)); }
+    }
+  }
+  .sk-head, .sk-choice { position: relative; display: flex; align-items: center; box-sizing: border-box; font: inherit; font-size: 13.5px; line-height: 1.2; color: var(--ink); background: none; border: 0; border-radius: 9px; cursor: pointer; }
+  .sk-head { gap: 8px; min-height: 44px; padding: 3px 12px; font-weight: 600; white-space: nowrap; border-radius: 12px; }
+  .sk-head .sk-quiet { font-weight: 400; }
+  .sk-arrow { width: 12px; height: 12px; fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-base) var(--ease-standard); }
+  .sk-menu.is-open .sk-arrow { transform: rotate(180deg); }
+  /* Open, button and choices are one sheet. */
+  .sk-menu.is-open .sk-head { width: 100%; background: none; box-shadow: none; }
+  /* With a part open the names of the parts stand in a row just there, and make way. */
+  .sk-frame:has(.sk-forms.is-open) .is-near #stacks-labels { visibility: hidden; }
+  .sk-choices { position: relative; display: none; box-sizing: border-box; max-width: 100%; padding: 4px; gap: 4px; }
+  .sk-menu.is-open .sk-choices { display: flex; }
+  .sk-views .sk-choices { flex-direction: column; align-items: stretch; width: 100%; padding-top: 0; }
+  .sk-views .sk-choice { min-height: 44px; padding: 4px 14px; white-space: nowrap; }
+  .sk-choice:hover, .sk-head:hover { background: var(--mark-bg); box-shadow: inset 0 0 0 1px var(--mark-ring); }
+  .sk-choice[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .sk-title { display: none; }
+
+  /* The sample forms: a sign over its name, in one row that may scroll sideways. */
+  .sk-forms .sk-choices { --above: 28px; margin-top: calc(-1 * var(--above)); padding-top: calc(4px + var(--above)); /* room for a grown sample */ pointer-events: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .sk-forms .sk-choice { flex: 0 0 auto; flex-direction: column; justify-content: flex-start; gap: 3px; width: 78px; min-height: 80px; padding: 6px 1px; font-size: 12.5px; text-align: center; }
+  .sk-forms .sk-head { padding-left: 6px; }
+  /* Room for all of them: open in one row, each name beside its sign. */
+  .sk-menu.is-standing .sk-head { display: none; }
+  .sk-forms .sk-choice { pointer-events: auto; }
+  .sk-menu.is-standing .sk-choices { --above: 0px; overflow: visible; display: flex; align-items: center; height: 46px; /* 4 px round a choice, for the ring of the focus */ padding: 0 4px 0 12px; }
+  .sk-menu.is-standing .sk-title { display: block; margin-right: 4px; white-space: nowrap; }
+  .sk-menu.is-standing .sk-choice { flex-direction: row; gap: 5px; width: auto; min-height: 38px; padding: 0 11px 0 3px; font-size: 13.5px; white-space: nowrap; }
+  @media (pointer: coarse) {
+    .sk-menu.is-standing .sk-choices { height: 52px; }
+    .sk-menu.is-standing .sk-choice { min-height: 44px; }
+  }
+
+  .sk-menu.is-standing.is-tight .sk-choices { gap: 2px; padding-right: 8px; } /* the last name makes way for its sample */
+  .sk-menu.is-standing.is-tight .sk-choice { gap: 3px; padding-right: 7px; font-size: 13px; }
+  .sk-menu.is-standing.is-tight .sk-sign { width: 32px; height: 32px; }
+  .sk-menu.is-measured { width: max-content; max-width: none; }
+  .sk-menu.is-measured .sk-choices { max-width: none !important; }
+
+  /* A grown sample (dock.js) stands out above the glass, and takes no click from what lies there. */
+  .sk-sign { flex: none; position: relative; display: block; width: 36px; height: 36px; transform-origin: 50% 100%; pointer-events: none; }
+  .sk-sign svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sk-sign .is-sample { fill: var(--step-make); }
+  .sk-sign .is-ink { fill: var(--ink); }
+  .sk-sign .is-core { fill: var(--bg); }
+  .sk-sample { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sk-sign.has-sample svg { visibility: hidden; }
+
+  /* On a small screen the filters stand above and below the picture, in the same card. */
+  @media (max-width: 980px) {
+    .sk-slot { position: relative; flex: none; }
+    .sk-slot.is-bottom { order: 1; }
+  }
+  /* Without the 3D room the drawing is taller, so with a part open both filters stand above it and the panel stays in view. */
+  @media (max-width: 760px) {
+    /* A phone shows them all at once, in two columns; the names of the parts under them make way. */
+    .sk-menu.sk-forms.is-open { width: calc(100% - 20px); }
+    .sk-forms.is-open .sk-choices { display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }
+    .sk-forms .sk-choice { flex-direction: row; justify-content: flex-start; gap: 6px; width: auto; min-height: 48px; padding: 4px 8px 4px 6px; font-size: 13px; text-align: left; }
+    .sk-frame:has(.sk-forms.is-open) #stacks-labels { visibility: hidden; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) { order: 0; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) .sk-menu { top: 10px; bottom: auto; flex-direction: column; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) .sk-arrow { scale: 1 -1; }
+  }
+  /* No room for both (menus.js): the sign and the arrow say enough, and a screen reader still hears the name. A name that is
+     too long even then is shortened, so that the arrow stays in view. */
+  .sk-menu.is-brief .sk-head .sk-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sk-head { max-width: 100%; }
+  .sk-head [data-chosen] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .sk-head .sk-arrow { flex: none; }
+  @media (prefers-reduced-motion: reduce) { .sk-arrow { transition: none; } }
+</style>

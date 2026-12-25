@@ -1,0 +1,23 @@
+---
+// The equipment of one part, by what it does. What ran inside the automated
+// workflow comes first; the rest stands under a label that says where it was used.
+// The panel builds its own rows from it (panel.js).
+import StackNames from './StackNames.astro';
+
+interface Props { kits: any[]; words: any }
+const { kits, words } = Astro.props;
+const rest = [['unstated', words.ui.placeUnstated], ['apart', words.ui.placeApart]];
+---
+{kits.map((k) => (
+  <div class="sk-kit" data-kit={k.kit}>
+    <h4>{words.kits[k.kit]}</h4>
+    {k.inside.length > 0 && <StackNames tools={k.inside} />}
+    {rest.map(([id, label]) => k[id].length > 0 && <div data-ran={id}><p class="sk-quiet">{label}</p><StackNames tools={k[id]} /></div>)}
+  </div>
+))}
+
+<style is:global>
+  .sk-kit [data-ran] { margin-top: 10px; }
+  .sk-named .sk-kit { margin-top: 8px; }
+  .sk-named .sk-kit h4 { margin-top: 0; font-size: 13.5px; }
+</style>

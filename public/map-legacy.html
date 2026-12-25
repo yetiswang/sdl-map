@@ -97,10 +97,8 @@ header.top, footer{
   color:var(--ink);
   padding: 14px 8px;
   font-family:var(--font-sans);
-  font-size:11px;
+  font-size:12px;
   font-weight:600;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
   cursor:pointer;
   box-shadow: 0 4px 18px rgba(0,0,0,0.18);
   min-width: 32px;
@@ -205,8 +203,7 @@ header.top{
 [data-theme="light"] .theme-toggle .ico-moon{ display:none; }
 [data-theme="light"] .theme-toggle .ico-sun{ display:inline; }
 .brand .eyebrow{
-  font-family:var(--font-mono); font-size:11px; color:var(--ink-3);
-  letter-spacing:0.22em; text-transform:uppercase; margin-bottom:6px;
+  font-family:var(--font-sans); font-size:12.5px; color:var(--ink-3); margin-bottom:6px;
 }
 .brand h1{
   font-family:var(--font-sans); font-weight:600; font-size:28px; letter-spacing:-0.01em;
@@ -215,11 +212,9 @@ header.top{
 .brand h1 .dim{ color:var(--ink-3); font-weight:400; }
 
 .counts{
-  display:flex; gap:28px; font-family:var(--font-mono); font-size:11px; color:var(--ink-3);
-  letter-spacing:0.1em;
+  display:flex; gap:28px; font-family:var(--font-sans); font-size:12px; color:var(--ink-3);
 }
-.counts .n{ color:var(--ink); font-size:22px; font-weight:500; letter-spacing:0; display:block; font-variant-numeric:tabular-nums; }
-.counts .lbl{ text-transform:uppercase; }
+.counts .n{ color:var(--ink); font-family:var(--font-mono); font-size:22px; font-weight:500; display:block; font-variant-numeric:tabular-nums; }
 
 /* Sidebars */
 aside{
@@ -232,8 +227,7 @@ aside.right{ border-right:0; border-left:1px solid var(--rule); grid-area:right;
 aside.left{ grid-area:left; }
 
 .section-h{
-  font-family:var(--font-mono); font-size:10px; color:var(--ink-3);
-  letter-spacing:0.22em; text-transform:uppercase;
+  font-family:var(--font-sans); font-size:12px; font-weight:600; color:var(--ink-3);
   margin:22px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--rule-2);
 }
 .section-h:first-child{ margin-top:0; }
@@ -279,7 +273,7 @@ aside.left{ grid-area:left; }
   width:100%; margin-top:8px;
   padding:8px 10px; background:transparent;
   border:1px solid var(--rule); color:var(--ink-2);
-  font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:var(--font-sans); font-size:12.5px;
   cursor:pointer; border-radius:2px;
 }
 .reset-btn:hover{ background:var(--bg-2); color:var(--ink); }
@@ -371,8 +365,7 @@ aside.left{ grid-area:left; }
 }
 .kbd-hint{
   position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--ink-3);
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-3);
   background: var(--surface-overlay);
   padding: 6px 14px; border-radius: 14px; border: 1px solid var(--rule);
   z-index: 80; pointer-events: none;
@@ -406,31 +399,31 @@ body.is-touch .kbd-hint{ display: none !important; }
 .marker.dim .ring{ opacity:0; }
 /* .marker.dim .core r:2 removed 2026-09-20 — dim pins keep the size law, opacity carries the state */
 
-.marker.hl{
-  /* v34: SVG-native filter for iOS reliability. The CSS drop-shadow path
-     stopped rendering on iOS once .pulse got GPU-promoted by its animation —
-     iOS WebKit detaches the parent <g>'s filter when a descendant becomes
-     a compositing layer. Filter primitives inside an SVG <filter> element
-     survive that. */
-  filter: url(#pinGlow);
-}
-.marker.hl .core{ filter: brightness(1.4); }
-.marker.hl .ring{ opacity:0.8; stroke-width:1.5; }
+/* A highlighted pin (a filter names it) or the chosen one (its card is open): one thin still ring, and one that grows from it.
+   Both are 1.5 px on the screen at every size of the map: --px is one CSS px in units of the SVG (written per frame), and the
+   growing ring gets thinner by as much as it is scaled up. Not with vector-effect, which engines treat differently in an animation. */
+.marker.hl .core, .marker.selected .core{ filter: brightness(1.4); }
+.marker.hl .ring, .marker.selected .ring{ display:inline; opacity:0.8; stroke-width: calc(1.5px * var(--px, 1)); }
+.marker .pulse{ display:none; }
 .marker.hl .pulse,
 .marker.selected .pulse {
+  display: inline;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5px;
-  /* base r set in JS at init (r=6) since not all browsers honour 'r' CSS prop */
   transform-box: fill-box;       /* reference box = circle's own bbox */
   transform-origin: center;      /* radial expansion from circle centre (iOS-strict) */
-  animation: pulse 1.8s ease-out infinite;
-  will-change: transform, opacity;
+  animation: pulse 1.8s linear infinite;   /* the steps below slow down towards the end */
 }
 @keyframes pulse {
-  0%   { transform: scale(1);   opacity: 0.85; }
-  100% { transform: scale(4.7); opacity: 0;    }
+  0%   { transform: scale(1.00); stroke-width: calc(1.5px * var(--px, 1) / 1.00); opacity: 0.85; }
+  12%  { transform: scale(1.41); stroke-width: calc(1.5px * var(--px, 1) / 1.41); opacity: 0.66; }
+  25%  { transform: scale(1.79); stroke-width: calc(1.5px * var(--px, 1) / 1.79); opacity: 0.48; }
+  40%  { transform: scale(2.15); stroke-width: calc(1.5px * var(--px, 1) / 2.15); opacity: 0.31; }
+  60%  { transform: scale(2.51); stroke-width: calc(1.5px * var(--px, 1) / 2.51); opacity: 0.14; }
+  80%  { transform: scale(2.73); stroke-width: calc(1.5px * var(--px, 1) / 2.73); opacity: 0.03; }
+  100% { transform: scale(2.80); stroke-width: calc(1.5px * var(--px, 1) / 2.80); opacity: 0.00; }
 }
+@media (prefers-reduced-motion: reduce) { .marker.hl .pulse, .marker.selected .pulse { display: none; animation: none; } }
 
 .marker-label{
   font-family:var(--font-mono); font-size:9.5px; fill:var(--ink-2);
@@ -457,9 +450,9 @@ body.is-touch .kbd-hint{ display: none !important; }
 .tip .t-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .tip .t-dot{ width:10px; height:10px; border-radius:50%; }
 .tip .t-name{ font-weight:600; font-size:14px; line-height:1.2; }
-.tip .t-meta{ font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; }
+.tip .t-meta{ font-family:var(--font-sans); font-size:12px; color:var(--ink-3); margin-bottom:8px; }
 .tip .t-row{ display:flex; justify-content:space-between; gap:14px; padding:3px 0; color:var(--ink-2); }
-.tip .t-row .k{ color:var(--ink-3); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; }
+.tip .t-row .k{ color:var(--ink-3); font-family:var(--font-sans); font-size:12px; }
 .tip .t-row .v{ text-align:right; }
 
 /* Right rail: active highlight list */
@@ -482,7 +475,6 @@ footer.bot{
   border-top:1px solid var(--rule);
   display:flex; justify-content:space-between; align-items:center;
   font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3);
-  letter-spacing:0.12em; text-transform:uppercase;
 }
 footer .leg{ display:flex; gap:20px; align-items:center; }
 footer .leg .item{ display:flex; gap:6px; align-items:center; }
@@ -533,7 +525,6 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
   border:1px solid var(--rule);
   color:var(--ink-2); cursor:pointer;
   font-family:var(--font-mono); font-size:11px; font-weight:600;
-  letter-spacing:0.08em; text-transform:uppercase;
   border-radius:3px;
   backdrop-filter:blur(4px);
   transition:background .15s, color .15s, border-color .15s;
@@ -557,8 +548,7 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
 
 .zoom-hint{
   position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
-  font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3);
-  letter-spacing:0.14em; text-transform:uppercase;
+  font-family:var(--font-sans); font-size:12px; color:var(--ink-3);
   padding:6px 14px; border:1px solid var(--rule-2); border-radius:2px;
   background:var(--surface-overlay); backdrop-filter:blur(4px);
   pointer-events:none; transition:opacity .5s;
@@ -595,7 +585,7 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
   .brand h1 { font-size: 17px; line-height: 1.2; font-weight: 600;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin: 0; }
   .brand h1 .dim { color: var(--ink-3); }
-  .brand .eyebrow { font-size: 9.5px; letter-spacing: 0.18em; }
+  .brand .eyebrow { font-size: 11.5px; }
   .brand-lockup{ flex-wrap: nowrap; align-items: center; gap: 12px;
     min-width: 0; flex: 1 1 auto; }
   .brand{ min-width: 0; flex: 1 1 auto; }
@@ -613,7 +603,7 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
     flex-wrap: wrap;
   }
   .counts .n { font-size: 22px; font-weight: 600; }
-  .counts .lbl { font-size: 11px; letter-spacing: 0.16em; }
+  .counts .lbl { font-size: 11px; }
   /* Sidebars become full-width overlay sheets */
   aside.left, aside.right {
     position: fixed;
@@ -698,7 +688,7 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
     margin-left: 2px;
   }
   /* Bigger touch targets + readable type in sidebars */
-  .section-h { font-size: 14px; font-weight: 600; margin: 22px 0 12px; letter-spacing: 0.18em; color: var(--ink-2); }
+  .section-h { font-size: 14px; font-weight: 600; margin: 22px 0 12px; color: var(--ink-2); }
   .chip {
     padding: 14px 14px;
     font-size: 16px;
@@ -713,7 +703,6 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
     padding: 14px 14px;
     font-size: 14px;
     min-height: 50px;
-    letter-spacing: 0.14em;
   }
   .list-item { padding: 16px 6px; min-height: 64px; gap: 14px; }
   .list-item .lname { font-size: 16px; line-height: 1.3; font-weight: 600; }
@@ -865,8 +854,7 @@ footer .ident a.author:hover { color: var(--ink); border-bottom-color: var(--ink
     flex: 1;
   }
   .brand .eyebrow {
-    font-size: 9px !important;
-    letter-spacing: 0.28em;
+    font-size: 11px !important;
     color: var(--ink-3);
     margin-bottom: 2px;
   }
@@ -1046,15 +1034,15 @@ body.interacting .land { opacity: 0.92; }
 .sheet-head { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; }
 .sheet-head .s-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
 .sheet-head .s-name { font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--ink); flex: 1; min-width: 0; }
-.sheet-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase; margin: 6px 0 14px; }
+.sheet-meta { font-family: var(--font-sans); font-size: 13px; color: var(--ink-3); margin: 6px 0 14px; }
 .sheet-blurb { margin: -4px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 .sheet-row { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rule-2); }
-.sheet-row .k { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; flex-shrink: 0; }
+.sheet-row .k { color: var(--ink-3); font-family: var(--font-sans); font-size: 12.5px; flex-shrink: 0; }
 .sheet-row .v { color: var(--ink); text-align: right; font-size: 14px; }
 
 /* v35 card links — verifiable source pointers shown below the data rows */
 .sheet-links { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
-.sheet-links .lbl { display: block; color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.sheet-links .lbl { display: block; color: var(--ink-3); font-family: var(--font-sans); font-size: 12px; margin-bottom: 8px; }
 .sheet-links a.homepage {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--bg-2); border: 1px solid var(--rule);
@@ -1088,7 +1076,7 @@ body.interacting .land { opacity: 0.92; }
 .coach[hidden] { display: none; }
 .coach.in { opacity: 1; animation: coach-in var(--t-base, 200ms) var(--ease-enter, ease-out); }
 @keyframes coach-in { from { opacity: 0; margin-top: 4px; } to { opacity: 1; margin-top: 0; } }
-.coach-step { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+.coach-step { font-family: var(--font-sans); font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
 .coach-text { margin: 0 0 11px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
 .coach-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .coach-btn { cursor: pointer; font: 600 12.5px var(--font-sans); color: var(--ink); background: var(--bg-2); border: 1px solid var(--ink-3); border-radius: 6px; padding: 6px 11px; }
@@ -1118,7 +1106,7 @@ body.story-on .coach { display: none; }
 .wm-tour:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .coach.in { animation: none; } }
 .sheet-open { margin-top: 14px; }
-.sheet-open .lbl { display: block; color: var(--ink-3); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin: 10px 0 6px; }
+.sheet-open .lbl { display: block; color: var(--ink-3); font-family: var(--font-sans); font-size: 12px; margin: 10px 0 6px; }
 .sheet-open .lbl:first-child { margin-top: 0; }
 .cc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .cc-chip { font-size: 12px; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 9px; line-height: 1.3; }
@@ -1138,7 +1126,7 @@ body.story-on .coach { display: none; }
 .cc-links a:hover { color: var(--ink); border-bottom-style: solid; }
 .cc-links a.cc-mail { color: var(--ink-3); }
 .cc-links .sep { margin: 0 6px; color: var(--ink-4); }
-.cc-claimed { margin-top: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.cc-claimed { margin-top: 8px; font-family: var(--font-sans); font-size: 12px; color: var(--ink-3); }
 
 /* v35 desktop card: same DOM, repositioned as a right-side card on wide viewports
    instead of bottom sheet. Sits above the legend without crowding it. */
@@ -1175,26 +1163,6 @@ body.story-on .coach { display: none; }
   body.sheet-open .region-nav {
     transform: translateY(-72vh);
     transition: transform 0.32s cubic-bezier(0.4, 0.0, 0.2, 1);
-  }
-  /* Selected pin highlight: brighter ring + glow + pulse (matches desktop .hl) */
-  .marker.selected {
-    filter: url(#pinGlow);
-  }
-  .marker.selected .ring {
-    opacity: 1;
-    stroke-width: 1.8;
-  }
-  .marker.selected .core {
-    filter: brightness(1.5);
-  }
-  .marker.selected .pulse {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pulse 1.8s ease-out infinite;
-    will-change: transform, opacity;
   }
 }
 
@@ -1322,8 +1290,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
     letter-spacing: -0.005em;
   }
   .brand .eyebrow {
-    font-size: var(--t-micro);
-    letter-spacing: 0.18em;
+    font-size: 12px;
   }
 }
 @media (max-width: 480px) {
@@ -1361,7 +1328,6 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
   .section-h {
     font-size: var(--t-small);
     font-weight: var(--w-strong);
-    letter-spacing: 0.16em;
     margin: var(--s-5) 0 var(--s-3);
     color: var(--ink-2);
   }
@@ -1387,10 +1353,8 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
     padding: var(--s-3) var(--s-4);
     font-size: var(--t-small);
     font-weight: var(--w-strong);
-    letter-spacing: 0.16em;
     min-height: 48px;
     border-radius: var(--r-soft);
-    text-transform: uppercase;
   }
   /* Selected list items in right drawer */
   .list-item {
@@ -1445,10 +1409,8 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
     line-height: 1.2;
   }
   .sheet-meta {
-    font-size: var(--t-micro);
+    font-size: var(--t-small);
     color: var(--ink-3);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     margin: var(--s-2) 0 var(--s-4);
   }
   .sheet-row {
@@ -1457,10 +1419,8 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
     border-bottom: 1px solid var(--rule-2);
   }
   .sheet-row .k {
-    font-size: var(--t-micro);
+    font-size: var(--t-small);
     color: var(--ink-3);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
   .sheet-row .v {
     font-size: var(--t-body);
@@ -1507,7 +1467,6 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
     padding: var(--s-2) var(--s-3) !important;
     font-size: var(--t-micro) !important;
     font-weight: var(--w-strong);
-    letter-spacing: 0.12em;
     border-radius: var(--r-tight);
     background: var(--surface-overlay);
     box-shadow: var(--shadow-1);
@@ -1522,7 +1481,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
   box-shadow: var(--shadow-2);
 }
 .tip .t-name { font-size: var(--t-body); font-weight: var(--w-strong); }
-.tip .t-meta { font-size: var(--t-micro); letter-spacing: 0.1em; }
+.tip .t-meta { font-size: var(--t-micro); }
 .tip .t-row .k { font-size: var(--t-micro); }
 .tip .t-row .v { font-size: var(--t-small); }
 
@@ -1686,8 +1645,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
 }
 .wm-logo-pin { fill: var(--dlnl-red); }
 .wm-eyebrow {
-  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
-  letter-spacing: 0.22em; text-transform: uppercase; text-align: center;
+  font-family: var(--font-sans); font-size: 12.5px; color: var(--ink-3); text-align: center;
 }
 .wm-title {
   font-family: var(--font-sans); font-weight: 600; font-size: 26px;
@@ -1700,8 +1658,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
   color: var(--ink-2); margin: 0 0 22px;
 }
 .wm-sec-h {
-  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
-  letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--ink-3);
   margin: 0 0 12px; padding-bottom: 6px;
   border-bottom: 1px solid var(--rule-2);
 }
@@ -1715,8 +1672,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
   padding: 8px 0;
 }
 .wm-ctrl .wm-ctrl-k {
-  font-family: var(--font-mono); font-size: 10px; color: var(--ink-3);
-  letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: 12px; color: var(--ink-3);
 }
 .wm-ctrl .wm-ctrl-v {
   font-family: var(--font-sans); font-size: 13px; color: var(--ink); line-height: 1.45;
@@ -1741,8 +1697,7 @@ aside.left, aside.right, .sheet, .sheet-body, .wm-howto {
   background: var(--surface-overlay);
 }
 .wm-cta {
-  font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
   padding: 11px 22px;
   border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
   cursor: pointer; border-radius: 2px;
@@ -1906,7 +1861,7 @@ window.SDL_CATEGORIES = {
     ]
   },
   charact: {
-    label: "Characterisation in Loop",
+    label: "Characterisation in loop",
     options: [
       { id:"synthesis-only",      label:"Synthesis only" },
       { id:"single-technique",    label:"Single technique" },
@@ -2118,7 +2073,7 @@ window.SDL_CATEGORIES = {
     <aside class="right">
       <div class="section-h">Domain</div>
       <div class="chips" data-group="domain"></div>
-      <div class="section-h">Characterisation in Loop</div>
+      <div class="section-h">Characterisation in loop</div>
       <div class="chips" data-group="charact"></div>
       <div class="section-h cc-open-h" hidden>Open to</div>
       <div class="chips" data-group="open" hidden></div>
@@ -2291,16 +2246,6 @@ window.SDL_CATEGORIES = {
     '</radialGradient>'+
     '<filter id="atmosphere" x="-20%" y="-20%" width="140%" height="140%">'+
     '<feGaussianBlur stdDeviation="6"/>'+
-    '</filter>'+
-    // v34 pin glow — SVG-native filter (iOS-reliable; CSS drop-shadow breaks
-    // on iOS when child <circle class="pulse"> is GPU-promoted by its animation).
-    // v37: stdDeviation tuned to match the original CSS drop-shadow exactly.
-    // CSS `drop-shadow(0 0 Npx color)` ≈ SVG feDropShadow stdDeviation N/2.
-    // Original was `drop-shadow(0 0 6px) drop-shadow(0 0 12px)` at full opacity,
-    // i.e. stdDeviation 3 + 6 stacked opaque — what desktop showed before v34.
-    '<filter id="pinGlow" x="-300%" y="-300%" width="700%" height="700%">'+
-    '<feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="currentColor" flood-opacity="1"/>'+
-    '<feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="currentColor" flood-opacity="1"/>'+
     '</filter>';
   svg.appendChild(defs);
 
@@ -2460,8 +2405,8 @@ window.SDL_CATEGORIES = {
 
     const pulse = document.createElementNS(ns,'circle');
     pulse.setAttribute('class','pulse');
-    pulse.setAttribute('r', '6');   // v31: base radius set as SVG attr (iOS reliable)
-    inner.appendChild(pulse);
+    pulse.setAttribute('r', '6');   // the radius is an attribute (iOS reliable), written per frame like that of the ring
+    inner.appendChild(pulse); d._pulseEl = pulse;
     // 2026-09-20 arrival ring: one sonar ping when the pin lands (map-chrome.css .arrive-ring)
     const arr = document.createElementNS(ns,'circle');
     arr.setAttribute('class','arrive-ring'); arr.setAttribute('r', 8); arr.setAttribute('pointer-events','none');
@@ -3103,6 +3048,7 @@ function redraw(){
     const _pc = projection(center);
     const _pn = projection([center[0], Math.min(89.5, center[1] + 1)]);
     const _svgPerKm = (_pc && _pn) ? Math.hypot(_pn[0] - _pc[0], _pn[1] - _pc[1]) / 111.2 : (view.scale / 6371);
+    svg.style.setProperty('--px', 1 / _scrScaleR);
     const _pxPerKm = Math.max(1e-6, _svgPerKm * _scrScaleR);
     const CL_RADIUS_PX = isTouch ? 36 : 30;
     let _rawThr = SDLClusters.thresholdKm(CL_RADIUS_PX, _pxPerKm);
@@ -3247,7 +3193,7 @@ function redraw(){
         d._coreEl.setAttribute('r', coreR); d._coreEl.setAttribute('stroke-width', _strokeW);
         if (_arrivalT0 && d._arrEl) d._arrEl.setAttribute('r', coreR);
         d._hitEl.setAttribute('r', hitR);
-        d._ringEl.setAttribute('r', coreR + 2.5 / _scrScaleR);
+        d._ringEl.setAttribute('r', coreR + 3 / _scrScaleR); d._pulseEl.setAttribute('r', coreR + 3 / _scrScaleR);
         d._x = x; d._y = y; d._dist = dist;
         d._haloRadius = hitR; d._visualRadius = coreR;
         if (st.mode !== 'out') _visible.push(d);

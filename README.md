@@ -254,6 +254,7 @@ Software platforms, scheduling layers, and instrument-connectivity standards tha
 Everything on the map can be taken with you:
 
 - **Dataset** — [`sdl-data.txt`](https://sdl-map.discoverylabs.nl/sdl-data.txt) (grouped plain text) · [`sdl-data.csv`](https://sdl-map.discoverylabs.nl/sdl-data.csv) · [`sdl-data.xlsx`](https://sdl-map.discoverylabs.nl/sdl-data.xlsx). Regenerated from `src/data/sdl_data.json` at every build, so they always match the live pins. Download buttons also sit on the [list page](https://sdl-map.discoverylabs.nl/list/).
+- **Stacks page**: the [Stacks page](https://sdl-map.discoverylabs.nl/stacks/) shows the options for each part of a self-driving lab with papers that report them; the data behind it is in [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv).
 - **Map export** — the map's *Export map…* dialog renders the current filter selection (type, maturity, domain, characterisation, **country**) to SVG, PNG, JPEG, or a one-page PDF, in light or dark, with legend and attribution. Built for reports and slides.
 - **Analysis charts** — [`sdl-analytics.zip`](https://sdl-map.discoverylabs.nl/analytics/sdl-analytics.zip): seven matplotlib charts (country, tier, domain, maturity, AI-readiness distributions; growth by year; reported investment) as SVG + PNG, regenerated with `npm run analytics` on every dataset update.
 - **View toggle** — the map now offers a flat Natural Earth projection alongside the globe for a one-glance world overview.
@@ -315,7 +316,7 @@ Things that get flagged for revision: dead URLs, rebrands the entry hasn't caugh
 
 ## 📜 License
 
-Code: [MIT](./LICENSE). Data, texts and charts: [CC BY 4.0](./LICENSE-DATA), free to reuse with a reference to the map. The entries reflect public information about the listed initiatives when they were last checked.
+Code: [MIT](./LICENSE). Data, texts and charts: [CC BY 4.0](./LICENSE-DATA), free to reuse with a reference to the map. The entries reflect public information about the listed initiatives when they were last checked. The 3D room of the Stacks page uses three.js and N8AO; their licences are in [`third-party-notices.txt`](./public/third-party-notices.txt).
 
 To cite the map (or use "Cite this repository" on GitHub), and add the date you used it:
 

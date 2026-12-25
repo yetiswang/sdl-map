@@ -1,0 +1,123 @@
+---
+// The computation drawing of the Stacks page: seven plates, one for each layer, beside
+// a small lab. Computation reaches it in two ways: a line from the top plate into
+// Decide, and one from the data plate into Data management.
+// With `kind` it gives the shapes (inside an svg of StacksFlat.astro), with `words` the names over them.
+import StackGlyph from './StackGlyph.astro';
+import stacks from '../data/sdl_stacks.json';
+
+interface Props { kind?: 'wide' | 'tall'; words?: any }
+const { kind, words } = Astro.props;
+
+// Plates: left edge, top of the first, width, height of the front, distance to the next.
+// Lab: frame, centres of the four steps, scale of their shapes. Units of the viewBox.
+const PLACES = {
+  wide: { w: 1000, h: 600, plates: [90, 48, 380, 58, 78], lab: [540, 120, 390, 468], steps: [[640, 190], [830, 190], [830, 360], [640, 360]], scale: 0.8, record: [735, 505], lines: ['M470 77H640V144', 'M470 311H505V505H673'] },
+  tall: { w: 640, h: 760, plates: [22, 72, 316, 74, 94], lab: [376, 222, 248, 468], steps: [[438, 290], [562, 290], [562, 450], [438, 450]], scale: 0.56, record: [500, 600], lines: ['M338 109H438V257', 'M338 391H357V600H438'] },
+} as const;
+const TOP = 15; // depth of a plate, seen from above
+const STEPS = ['decide', 'make', 'measure', 'analyse'];
+const LAYERS = stacks.computation[0].layers.map((l) => l.id).reverse();
+
+const share = (value: number, of: number) => `${(100 * value / of).toFixed(2)}%`;
+const both = (box: (P: (typeof PLACES)[keyof typeof PLACES]) => Record<string, string>) => (['wide', 'tall'] as const)
+  .flatMap((k) => Object.entries(box(PLACES[k])).map(([name, value]) => `--${k}-${name}:${value}`)).join(';');
+const P = PLACES[kind ?? 'wide'];
+const [x, y, w, front, next] = P.plates;
+const [[left, top], , [right, bottom]] = P.steps;
+const middle = (top + bottom) / 2 + 14, centre = (left + right) / 2;
+---
+{kind && (
+  <g>
+    {LAYERS.map((id, i) => (
+      <g data-plate={id} transform={`translate(${x} ${y + i * next})`}>
+        <path class="fl-plate-top" d={`M${TOP} ${-TOP}H${w - TOP}L${w} 0H0Z`} />
+        <rect class="fl-plate-front" width={w} height={front} rx="3" />
+      </g>
+    ))}
+    <rect class="fl-hub" x={P.lab[0]} y={P.lab[1]} width={P.lab[2]} height={P.lab[3]} rx="20" />
+    <path class="fl-loop" d={`M${left} ${top}H${right}V${bottom}H${left}Z`} />
+    {[[centre, top, 0, 'decide'], [right, middle, 90, 'make'], [centre, bottom, 180, 'measure'], [left, middle, 270, 'measure']].map(([ax, ay, turn, step]) => (
+      <path class={`fl-tick is-${step}`} transform={`translate(${ax} ${ay}) rotate(${turn})`} d="M-4 -7L4 0L-4 7" />
+    ))}
+    {STEPS.map((id, i) => <g data-step={id} transform={`translate(${P.steps[i][0]} ${P.steps[i][1]}) scale(${P.scale})`}><StackGlyph part={id} /></g>)}
+    <g data-step="record" transform={`translate(${P.record[0]} ${P.record[1]})`}><StackGlyph part="record" /></g>
+    <marker id={`fl-tip-${kind}`} viewBox="-8 -6 10 12" markerWidth="10" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="fl-tip" d="M-7 -5L0 0L-7 5" /></marker>
+    {P.lines.map((d) => <path class="fl-feed" d={d} marker-end={`url(#fl-tip-${kind})`} />)}
+  </g>
+)}
+{words && (
+  <div id="stacks-layers" role="group" aria-labelledby="stacks-stack-title">
+    <p id="stacks-stack-title" style={both(({ w: W, h: H, plates: [px, py] }) => ({ x: share(px, W), y: share(H - py + TOP, H) }))}>{words.ui.stackTitle}</p>
+    {LAYERS.map((id, i) => (
+      <button type="button" data-layer={id} aria-expanded="false" aria-controls="stacks-panel"
+        style={both(({ w: W, h: H, plates: [px, py, pw, pf, pn] }) => ({ x: share(px, W), y: share(py + i * pn - TOP, H), w: share(pw, W), h: share(pf + TOP, H) }))}><span>{words.layers[id]}</span></button>
+    ))}
+    <svg class="sk-leaders" aria-hidden="true">
+      {LAYERS.map((id) => <path data-leader={id} marker-end="url(#sk-leader-end)" />)}
+      <path class="is-decide" data-line="decide" marker-end="url(#sk-leader-decide)" />
+      <path data-line="record" marker-end="url(#sk-leader-end)" />
+    </svg>
+    {STEPS.map((id, i) => (
+      <span class="sk-step" data-name={id} aria-hidden="true" style={both((Q) => ({ x: share(Q.steps[i][0], Q.w), y: share(Q.steps[i][1] + 55 * Q.scale, Q.h) }))}>{words.parts[id]}</span>
+    ))}
+    <span class="sk-step" data-name="record" aria-hidden="true" style={both((Q) => ({ x: share(Q.record[0], Q.w), y: share(Q.record[1] + 34, Q.h) }))}>{words.parts.record}</span>
+  </div>
+)}
+
+<style is:global>
+  #stacks-layers { display: none; }
+  [data-showing="computation"] #stacks-layers { display: block; }
+  #stacks-stack-title { position: absolute; left: var(--wide-x); bottom: var(--wide-y); margin: 0 0 5px; font-size: 15px; font-weight: 600; line-height: 1.1; white-space: nowrap; color: var(--ink); }
+  #stacks-layers button { position: absolute; left: var(--wide-x); top: var(--wide-y); width: var(--wide-w); height: var(--wide-h); min-height: 36px;
+    display: flex; align-items: center; justify-content: center; padding: 8px 8px 0; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.15;
+    color: var(--ink); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+  #stacks-layers button.is-empty { font-weight: 500; color: var(--ink-2); }
+  .sk-step { position: absolute; left: var(--wide-x); top: var(--wide-y); transform: translate(-50%, 7px); padding: 0 5px; font-size: 13px; line-height: 1.4; white-space: nowrap; color: var(--ink-2); background: var(--bg); }
+  @container scene (max-width: 699.98px) {
+    #stacks-layers button { left: var(--tall-x); top: var(--tall-y); width: var(--tall-w); height: var(--tall-h); }
+    #stacks-stack-title { left: var(--tall-x); bottom: var(--tall-y); }
+    .sk-step { left: var(--tall-x); top: var(--tall-y); }
+  }
+  @container scene (max-width: 330px) { .sk-step { padding: 0 2px; font-size: 12px; } }
+
+  /* With the room (room/index.js) the names stand in a column beside the plates, with a line to each; on a small stage in rows under them. */
+  .sk-leaders { display: none; }
+  .has-room .sk-leaders { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* One way to draw a line from a name to what it names, here and for the names of the lab (StacksFlat.astro). */
+  .sk-leaders path { fill: none; stroke: color-mix(in oklab, var(--ink-2) 75%, var(--bg)); stroke-width: 1.25; transition: opacity var(--t-base); }
+  .sk-leaders .is-decide { stroke: var(--step-decide); } .sk-leaders .is-make { stroke: var(--step-make); } .sk-leaders .is-measure { stroke: var(--step-measure); }
+  .sk-leaders .is-loose { opacity: 0; }
+  .sk-dots circle { fill: var(--ink-2); }
+  .sk-dots .is-decide circle { fill: var(--step-decide); } .sk-dots .is-make circle { fill: var(--step-make); } .sk-dots .is-measure circle { fill: var(--step-measure); }
+  .sk-leaders path.is-over { stroke-width: 1.5; }
+  .sk-leaders path.is-over:not(.is-decide, .is-make, .is-measure) { stroke: var(--ink); }
+  .has-room #stacks-layers { position: absolute; inset: 0; }
+  .has-room #stacks-layers :is(button, p, .sk-step) { left: 0; top: 0; right: auto; bottom: auto; transform: none; translate: var(--at); }
+  .has-room #stacks-stack-title { margin: 0; padding: 0 8px 6px; }
+  .has-room #stacks-layers button { width: auto; height: 36px; padding: 0 8px; font-size: 13.5px; font-weight: 500; white-space: nowrap; pointer-events: auto; }
+  .has-room #stacks-layers button:is(:hover, .is-over) { background: var(--mark-bg); box-shadow: inset 0 0 0 1px var(--mark-ring); }
+  .has-room #stacks-layers button[aria-expanded="true"] { font-weight: 650; }
+  .has-room .sk-step { padding: 2px 0; font-size: 13.5px; font-weight: 500; line-height: 1.2; background: none; }
+  .has-room .sk-step[data-name="record"] { width: min-content; line-height: 1.12; text-align: center; white-space: normal; word-break: keep-all; }
+  .has-room .sk-step[data-name="decide"] { font-size: 16px; font-weight: 650; color: var(--ink); }
+  @container scene (max-width: 480px) { .has-room .sk-step[data-name="record"] { color: var(--ink); } } /* close to a dark plate there */
+  .has-room .sk-step:not([data-name="decide"], [data-name="record"]) { display: none; } /* no line ends there */
+  @container scene (max-width: 479.98px) {
+    .sk-leaders [data-leader] { display: none; }
+    [data-showing="computation"] .has-room #stacks-layers { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 6px; width: 100%; padding: 0 8px 8px; }
+    [data-showing] .has-room #stacks-layers :is(button, p) { position: static; translate: none; }
+    .has-room #stacks-stack-title { grid-column: 1 / -1; padding: 0; }
+    .has-room #stacks-layers button { height: auto; min-height: 36px; padding: 3px 6px; font-size: 13px; line-height: 1.15; white-space: normal; background: var(--bg); border: 1px solid var(--rule); border-radius: 9px; }
+    .has-room #stacks-layers button[aria-expanded="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  }
+
+  .fl-plate-top { fill: var(--bg-2); stroke: var(--ink-4); stroke-width: 1.5; stroke-linejoin: round; }
+  .fl-plate-front { fill: var(--bg-3); stroke: var(--ink-4); stroke-width: 1.5; }
+  .fl-tick { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .fl-feed { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  .fl-tip { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* A layer without a source is an outline; an open one stands out. */
+  [data-plate].is-empty > * { fill: none; stroke-dasharray: 5 5; }
+  [data-plate].is-on > * { stroke: var(--ink); stroke-width: 2.5; }
+</style>

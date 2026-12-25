@@ -1,0 +1,229 @@
+---
+// The flat drawing of the Stacks page: one drawing per view, with the names of
+// the parts as real buttons around it. Visitors without WebGL see only this.
+// Each drawing exists in a wide and a tall arrangement, and the free space
+// decides which one shows, so that names keep their size on a phone.
+import StackGlyph from './StackGlyph.astro';
+import StacksPlates from './StacksPlates.astro';
+import StacksCrossings from './StacksCrossings.astro';
+import stacks from '../data/sdl_stacks.json';
+
+interface Props { words: any }
+const { words } = Astro.props;
+
+type Place = { x: number; y: number };
+const at = (x: number, y: number): Place => ({ x, y });
+const LAYOUTS = {
+  wide: {
+    w: 1000, h: 600,
+    parts: { decide: at(190, 140), make: at(810, 140), measure: at(810, 470), analyse: at(190, 470), run: at(390, 228), record: at(610, 228), connect: at(390, 356), move: at(610, 356) },
+    loop: 'M190 140H810V470H190Z',
+    arrows: [[500, 140, 0, 'decide'], [810, 305, 90, 'make'], [500, 470, 180, 'measure'], [190, 305, 270, 'measure']],
+    hub: [290, 180, 420, 276], spokes: 'M200 240H288M200 370H288M712 240H800M712 370H800',
+    labs: [at(500, 300), at(175, 115), at(825, 115), at(825, 485), at(175, 485)], labScale: 1.12, tokenScale: 1,
+    links: ['M410 262Q330 170 270 138', 'M590 262Q670 170 730 138', 'M590 338Q670 430 730 462', 'M410 338Q330 430 270 462', 'M270 92Q500 10 730 92', 'M270 508Q500 590 730 508'],
+    tokens: [at(333, 185), at(667, 185), at(667, 415), at(333, 415), at(500, 51), at(500, 549)],
+  },
+  tall: {
+    w: 640, h: 760,
+    parts: { decide: at(125, 140), make: at(515, 140), measure: at(515, 617), analyse: at(125, 617), run: at(200, 262), record: at(440, 262), connect: at(200, 415), move: at(440, 415) },
+    loop: 'M42 140H598V617H42Z',
+    arrows: [[320, 140, 0, 'decide'], [598, 375, 90, 'make'], [320, 617, 180, 'measure'], [42, 375, 270, 'measure']],
+    hub: [68, 212, 504, 324], spokes: 'M150 195V212M490 195V212M490 536V562M150 536V562',
+    labs: [at(320, 370), at(135, 120), at(505, 120), at(505, 620), at(135, 620)], labScale: 1.12, tokenScale: 1.6,
+    links: ['M265 312Q190 260 160 178', 'M375 312Q450 260 480 178', 'M375 428Q450 480 480 562', 'M265 428Q190 480 160 562', 'M225 96Q320 40 415 96', 'M225 644Q320 700 415 644'],
+    tokens: [at(196, 250), at(444, 250), at(444, 490), at(196, 490), at(320, 68), at(320, 672)],
+  },
+} as const;
+// Every sample form has the same eight parts.
+const [PARTS] = Object.values(stacks.lab);
+const ORDER = PARTS.map((p) => p.id);
+const STEPS = Object.fromEntries(PARTS.map((p) => [p.id, p.step]));
+
+// Names of the steps stand outside the loop, the others under their drawing.
+const label = (id: string) => {
+  const above = id === 'decide' || id === 'make';
+  const pos = (['wide', 'tall'] as const).map((k) => {
+    const L = LAYOUTS[k], p = (L.parts as Record<string, Place>)[id];
+    const y = p.y + (above ? -55 : STEPS[id] ? 57 : 33);
+    return `--${k}-x:${(100 * p.x / L.w).toFixed(2)}%;--${k}-y:${(100 * y / L.h).toFixed(2)}%`;
+  });
+  return { above, style: pos.join(';') };
+};
+const mini = [[-42, -22, 'decide'], [42, -22, 'make'], [42, 22, 'measure'], [-42, 22, 'measure']] as const;
+---
+<div class="sk-plan">
+  {Object.entries(LAYOUTS).map(([kind, L]) => (
+    <Fragment>
+      <svg class={`fl fl-${kind}`} data-drawing="lab" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true">
+        <rect class="fl-hub" x={L.hub[0]} y={L.hub[1]} width={L.hub[2]} height={L.hub[3]} rx="20" />
+        <path class="fl-loop" d={L.loop} />
+        <path class="fl-spokes" d={L.spokes} />
+        {L.arrows.map(([x, y, turn, step]) => <g class="fl-arrow" transform={`translate(${x} ${y}) rotate(${turn})`}><rect x="-27" y="-10" width="54" height="20" /><path class={`is-${step}`} d="M-20 -7L-12 0L-20 7M-4 -7L4 0L-4 7M12 -7L20 0L12 7" /></g>)}
+        {ORDER.map((id) => <g data-part={id} transform={`translate(${(L.parts as any)[id].x} ${(L.parts as any)[id].y})`}><StackGlyph part={id} /></g>)}
+      </svg>
+      <svg class={`fl fl-${kind}`} data-drawing="computation" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true"><StacksPlates kind={kind as 'wide' | 'tall'} /></svg>
+      <svg class={`fl fl-${kind}`} data-drawing="between" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true">
+        {L.links.map((d) => <path class="fl-link" d={d} />)}
+        {L.labs.map((p) => (
+          <g transform={`translate(${p.x} ${p.y}) scale(${L.labScale})`}>
+            <rect class="fl-foot" x="-85" y="-47" width="170" height="104" rx="12" /><rect class="fl-bench" x="-85" y="-52" width="170" height="104" rx="12" />
+            <path class="fl-loop" d="M-42 -22H42V22H-42Z" />
+            {mini.map(([x, y, step]) => <g transform={`translate(${x} ${y})`}><rect class="fl-body" x="-22" y="-13" width="44" height="26" rx="5" /><circle class={`fl-${step}`} r="5" /></g>)}
+            {[-12, 0, 12].map((x) => <circle class="fl-faint" cx={x} r="3" />)}
+          </g>
+        ))}
+        {L.tokens.map((p) => (
+          <g class="fl-token" transform={`translate(${p.x} ${p.y}) scale(${L.tokenScale})`}>
+            <circle class="fl-token-plain" r="5" />
+            <g data-for="request"><circle r="17" /><path d="M-9 -6H9V6H-9ZM-9 -6L0 1L9 -6" /></g>
+            <g data-for="sample"><circle r="17" /><rect class="fl-make" x="-7" y="-7" width="14" height="14" rx="2" /></g>
+            <g data-for="raw-data"><circle r="17" /><path d="M-10 2H-6L-3 -7L1 8L4 -3L6 2H10" /></g>
+            <g data-for="result"><circle r="17" /><path d="M-10 7Q-3 7 0 -5Q3 7 10 7" /><circle class="fl-measure" cy="-5" r="3" /></g>
+            <g data-for="coordination"><circle r="17" /><path d="M-8 -6H-6M-2 -6H8M-8 0H-6M-2 0H8M-8 6H-6M-2 6H8" /></g>
+            <g data-for="identity-and-words"><circle r="17" /><path d="M-9 -1L-1 -8H8V1L0 9Z" /><circle class="fl-ink" cx="4" cy="-4" r="1.6" /></g>
+            <g data-for="access"><circle r="17" /><path d="M-1 0H10V4M6 0V4" /><circle class="fl-ring" cx="-5" r="4.5" /></g>
+            <g data-for="shared-models"><circle r="17" /><path d="M-7 5L0 -6L7 5Z" /><circle class="fl-ink" cx="-7" cy="5" r="2.8" /><circle class="fl-ink" cy="-6" r="2.8" /><circle class="fl-ink" cx="7" cy="5" r="2.8" /></g>
+          </g>
+        ))}
+      </svg>
+    </Fragment>
+  ))}
+  <svg class="sk-dots" aria-hidden="true">
+    {['end', 'decide', 'make', 'measure'].map((id) => <marker id={`sk-leader-${id}`} class={`is-${id}`} viewBox="-3 -3 6 6" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse"><circle r="2.75" /></marker>)}
+  </svg>
+  <div id="stacks-labels" role="group" aria-labelledby="stacks-parts-label">
+    <span class="sk-bar glass" aria-hidden="true"></span>
+    <svg class="sk-leaders" aria-hidden="true">
+      {ORDER.map((id) => <path class={STEPS[id] && `is-${STEPS[id]}`} data-line={id} pathLength="1" marker-end={`url(#sk-leader-${STEPS[id] ?? 'end'})`} />)}
+    </svg>
+    {ORDER.map((id) => {
+      const { above, style } = label(id);
+      return <button type="button" data-part={id} class:list={['sk-label', { above, 'is-step': STEPS[id] }]} style={style}>{STEPS[id] && <i class={`sk-dot is-${STEPS[id]}`} aria-hidden="true"></i>}<span>{words.parts[id]}</span></button>;
+    })}
+  </div>
+  <StacksPlates words={words} />
+  <StacksCrossings words={words} />
+</div>
+
+<style is:global>
+  .sk-plan { position: relative; aspect-ratio: 1000 / 600; width: min(100cqw, 100cqh * 1000 / 600); }
+  .fl { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sk-label { left: var(--wide-x); top: var(--wide-y); }
+  @container scene (min-width: 700px) {
+    [data-showing="lab"] .fl-wide[data-drawing="lab"],
+    [data-showing="computation"] .fl-wide[data-drawing="computation"],
+    [data-showing="between"] .fl-wide[data-drawing="between"] { display: block; }
+  }
+  @container scene (max-width: 699.98px) {
+    .sk-plan { aspect-ratio: 640 / 760; width: min(100cqw, 100cqh * 640 / 760); }
+    [data-showing="lab"] .fl-tall[data-drawing="lab"],
+    [data-showing="computation"] .fl-tall[data-drawing="computation"],
+    [data-showing="between"] .fl-tall[data-drawing="between"] { display: block; }
+    .sk-label { left: var(--tall-x); top: var(--tall-y); }
+  }
+
+  .sk-label { position: absolute; transform: translate(-50%, 6px); display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+    padding: 4px 10px; font: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 9px; transition: background var(--t-fast), border-color var(--t-fast); }
+  .sk-label.above { transform: translate(-50%, calc(-100% - 6px)); }
+  /* On the narrowest phones two long names stand side by side in the flat drawing (Japanese, English). */
+  @container scene (max-width: 330px) { .sk-scene:not(.has-room) .sk-label:not(.is-step) { padding: 4px 2px; font-size: 12px; } }
+  .sk-label.is-step { font-size: 14.5px; font-weight: 600; }
+  .sk-label:hover, .sk-label[aria-current="true"] { background: var(--mark-bg); border-color: var(--mark-edge); }
+  #stacks-stage:not([data-showing="lab"]) #stacks-labels { display: none; }
+
+  /* With the room (room/index.js) the drawing makes way for the canvas, and the room places the names. */
+  .has-room :is(#stacks-labels, #stacks-layers) { transition: opacity var(--t-slow); }
+  .has-room.is-travelling :is(#stacks-labels, #stacks-layers) { opacity: 0; transition: none; }
+  .has-room .sk-plan { position: absolute; inset: 0 var(--taken) 0 0; box-sizing: border-box; width: auto; aspect-ratio: auto; pointer-events: none; }
+  .has-room .sk-plan .fl { display: none; }
+  .has-room .sk-label { left: 0; top: 0; transform: none; translate: var(--at); pointer-events: auto; }
+  /* No boxes: a name stands at the end of its line (room/names.js), legible through a thin halo. The four steps are larger and
+     their lines have the colour of the step; the helpers break between words, because they stand close together. */
+  .has-room :is(#stacks-labels, #stacks-crossings) .sk-label { gap: 0; padding: 0; font-size: 13.5px; background: none; border: 0; border-radius: 4px; transition: color var(--t-fast); }
+  .has-room .sk-label:not(.is-step) { width: min-content; line-height: 1.12; text-align: left; white-space: normal; word-break: keep-all; }
+  .has-room :is(#stacks-labels, #stacks-crossings) .sk-label:not(.is-step) { color: var(--ink-2); }
+  .has-room #stacks-labels .sk-label.is-step { font-size: 16px; font-weight: 650; }
+  .has-room :is(#stacks-labels, #stacks-crossings) .sk-label:is(:hover, :focus-visible, .is-over) { color: var(--ink); }
+  .has-room .sk-label[data-part="record"] { text-align: center; }
+  .has-room .sk-dot { display: none; }
+  .has-room :is(#stacks-labels .sk-label, #stacks-crossings .sk-label, .sk-step, .sk-scene-note) { --halo: 0 0 2px var(--bg); text-shadow: var(--halo), var(--halo), var(--halo), var(--halo), var(--halo), var(--halo), 0 0 4px var(--bg); }
+  .sk-dots { position: absolute; width: 0; height: 0; }
+  .sk-bar { display: none; border: 1px solid; border-radius: 12px; }
+  /* The first time a line grows from its dot and the name fades in. */
+  .is-arriving .sk-label { animation: sk-name-in 250ms ease-out both; }
+  .is-arriving .sk-leaders path { stroke-dasharray: 1; animation: sk-line-in 250ms ease-out both; }
+  @keyframes sk-name-in { from { opacity: 0; } }
+  @keyframes sk-line-in { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+  @container scene (max-width: 699.98px) {
+    .has-room .sk-plan { width: auto; aspect-ratio: auto; display: flex; align-items: flex-end; }
+    .has-room #stacks-labels { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 8px; }
+    .has-room .sk-label:not(.is-step) { position: relative; width: auto; translate: none; justify-content: center; text-align: center; }
+    .has-room #stacks-labels .sk-label:not(.is-step) { text-shadow: none; }
+    /* One quiet bar under the four, like the filters. */
+    .has-room:not(.is-near) .sk-bar { display: block; grid-area: 1 / 1 / 3 / 3; }
+    .has-room:not(.is-near) .sk-label:is([data-part="run"], [data-part="record"]) { grid-row: 1; }
+    .has-room:not(.is-near) .sk-label:is([data-part="connect"], [data-part="move"]) { grid-row: 2; }
+    .has-room:not(.is-near) .sk-label:is([data-part="run"], [data-part="connect"]) { grid-column: 1; }
+    .has-room:not(.is-near) .sk-label:is([data-part="record"], [data-part="move"]) { grid-column: 2; }
+    .has-room #stacks-labels .sk-leaders path:not([class]) { display: none; }
+  }
+  /* The long Japanese word has no room beside the arrows there. */
+  @container scene (min-width: 700px) and (max-width: 860px) {
+    .has-room:not(.is-near) .sk-label[data-part="run"]:lang(ja) { width: 6em; text-align: right; word-break: normal; line-break: strict; }
+  }
+  @container scene (max-width: 330px) {
+    .has-room:not(.is-near) #stacks-labels { grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+    .has-room:not(.is-near) #stacks-labels .sk-label:not(.is-step) { padding: 0 9px; font-size: 12.5px; }
+  }
+  /* With a part open, all names stand together on one bar under it, so that the visitor can go straight to another part. */
+  .has-room.is-near .sk-plan { padding-bottom: var(--row); width: auto; aspect-ratio: auto; display: flex; align-items: flex-end; justify-content: center; }
+  .has-room.is-near #stacks-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; box-sizing: border-box; width: fit-content; max-width: min(100%, 540px); padding: 4px 22px 12px; position: relative; }
+  .has-room.is-near .sk-bar { display: block; position: absolute; inset: 0 8px 8px; }
+  .has-room.is-near .sk-leaders { display: none; }
+  .has-room.is-near #stacks-labels .sk-label { position: relative; width: auto; translate: none; font-size: 13.5px; white-space: nowrap; color: var(--ink-2); text-shadow: none; }
+  .has-room.is-near #stacks-labels .sk-label:is(:hover, :focus-visible, .is-over, [aria-current="true"]) { color: var(--ink); }
+  .has-room :is(#stacks-labels, #stacks-crossings) .sk-label[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  .fl [data-part] { cursor: pointer; }
+  .fl .fl-foot { fill: var(--rule); }
+  .fl .fl-bench { fill: var(--bg-3); stroke: var(--rule); }
+  .fl-hub { fill: var(--bg); stroke: var(--rule-2); }
+  .fl-loop, .fl-spokes, .fl-link { fill: none; stroke: var(--ink-4); stroke-width: 2; }
+  .fl-spokes { stroke-dasharray: 2 5; stroke-linecap: round; }
+  .fl-arrow rect { fill: var(--bg-2); }
+  .fl-arrow path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .fl .is-decide { stroke: var(--step-decide); } .fl .is-make { stroke: var(--step-make); } .fl .is-measure { stroke: var(--step-measure); }
+  .fl .fl-decide { fill: var(--step-decide); } .fl .fl-make { fill: var(--step-make); } .fl .fl-measure { fill: var(--step-measure); }
+  .fl .fl-faint { fill: var(--ink-4); } .fl .fl-ink { fill: var(--ink-2); }
+  .fl .fl-line { fill: none; stroke: var(--ink-4); stroke-width: 2; }
+  .fl .fl-grid { fill: none; stroke: var(--rule); }
+  .fl .fl-ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .fl .fl-plate { fill: var(--bg); stroke: var(--ink-4); }
+  .fl .fl-body { fill: var(--bg-2); stroke: var(--ink-4); stroke-width: 1.5; }
+  .fl .fl-socket { fill: var(--bg-2); stroke: var(--ink-3); stroke-width: 2; }
+  .fl .fl-beam { fill: var(--step-measure); opacity: 0.22; }
+  .fl .fl-beam-line, .fl .fl-curve { fill: none; stroke: var(--step-measure); stroke-width: 3; stroke-linejoin: round; }
+  .fl .fl-arc { fill: none; stroke: var(--ink-3); stroke-width: 4; stroke-linecap: round; }
+  .fl .fl-point { fill: var(--bg-3); stroke: var(--ink-2); stroke-width: 1.5; }
+  .fl .fl-dial path { fill: none; stroke-width: 6; }
+  .fl .fl-hand.fl-hand { fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .fl-token-plain { fill: var(--ink-2); }
+  .fl-token [data-for] { display: none; }
+  .fl-token [data-for] > circle:first-child { fill: var(--bg); stroke: var(--ink-3); stroke-width: 1.5; }
+  .fl-token path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* What is chosen (flat.js). An unknown choice leaves the drawing as it is. */
+  .fl.has-part [data-part]:not(.is-on) > :not(.fl-bench, .fl-foot) { opacity: 0.3; }
+  .fl.has-choice .fl-token .is-on { display: block; }
+  .fl.has-choice .fl-token-plain { display: none; }
+  @media (prefers-reduced-motion: reduce) { .sk-label, .has-room :is(#stacks-labels, #stacks-crossings) .sk-label { transition: none; } }
+  /* For a finger the names in the room answer on 44 px and look as before; the rows under the room stand that far apart. */
+  @media (pointer: coarse) {
+    .has-room .sk-label::after { content: ""; position: absolute; inset: min(0px, calc((100% - 45px) / 2)); }
+    .has-room #stacks-labels { row-gap: 8px; }
+    .has-room.is-near #stacks-labels { gap: 8px 23px; }
+  }
+</style>

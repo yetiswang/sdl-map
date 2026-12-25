@@ -1,0 +1,71 @@
+---
+// The card of one tool or standard: what it is, the published uses with their
+// sample form, and its official page. The panel shows a clone of it (page.js),
+// which also uncovers the line for the chosen sample form that has no use here. That none is listed is said in the
+// same words on every card, so these stand once on the page (`#stacks-words`).
+// A use from a paper by the makers says so, and what only their own page says stands apart from the uses (`claim`).
+// "General purpose" leads to the page whose words it rests on (`general` in the data).
+// Equipment has a maker in place of an official page, says for each use whether it ran
+// in the automated workflow, and that a name here is no recommendation.
+import StackSource from './StackSource.astro';
+import StackLoop from './StackLoop.astro';
+import stacks from '../data/sdl_stacks.json';
+import { emptyUse } from '../scripts/stacks/tools.js';
+
+interface Props { tool: any; words: any; prefix: string; domains: string[]; day: (iso: string) => string }
+const { tool, words, prefix, domains, day } = Astro.props;
+const t = words.ui;
+const kinds = { standard: t.kindStandard, format: t.kindFormat, software: t.kindSoftware, platform: t.kindPlatform, equipment: t.kindEquipment } as Record<string, string>;
+const places = { inside: t.placeInside, apart: t.placeApart, unstated: t.placeUnstated } as Record<string, string>;
+const pages = { product: t.pageProduct, manual: t.pageManual, brochure: t.pageBrochure } as Record<string, string>;
+const { maker } = tool;
+const labs = tool.searched?.find((r: any) => r.scope === 'sdl');
+const empty = labs ? [] : domains.flatMap((d) => { const says = emptyUse(tool, d); return says ? [{ d, ...says }] : []; });
+const found = empty.filter((e) => e.says === 'none-in-form'), unlisted = empty.filter((e) => e.says === 'not-listed').map((e) => e.d);
+const years = (search: any) => t.searchYears.replace('{years}', `${search.from}\u2013${search.to}`);
+// Who makes it, or what it is: beside its name in the lists of the panel.
+const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : maker === 'custom' ? t.customShort : maker.name;
+---
+<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-maker={maker?.name ? '' : undefined} class="sk-tool">
+  <h3><span data-title lang="en">{tool.name}</span></h3>
+  <div class="sk-lead"><p lang="en">{tool.what}</p></div>
+  <div class="sk-card">
+    <p class="sk-tool-links"><span class="sk-tag">{kinds[tool.kind]}</span>{tool.official && <a href={tool.official} target="_blank" rel="noopener">{t.officialPage}</a>}{tool.general && <a class="sk-general" href={tool.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}{maker && (
+      <span class="sk-maker">{maker === 'authors' ? <span>{t.builtByAuthors}</span> : maker === 'custom' ? <span>{t.customBuilt}</span> : <Fragment><span>{t.maker}</span>{' '}{maker.url ? <a href={maker.url} target="_blank" rel="noopener" lang="en">{maker.name}</a> : <span lang="en">{maker.name}</span>}</Fragment>}</span>
+    )}{tool.page && <a href={tool.page.url} target="_blank" rel="noopener">{pages[tool.page.kind]}</a>}{tool.computation && <a href={`#${tool.computation}-computation`}>{t.seeComputation}</a>}</p>
+    {(tool.uses.length > 0 || labs) && <h4>{t.publishedUse}</h4>}
+    {tool.uses.length > 0 && (
+      <ul class="sk-items sk-uses">
+        {tool.uses.map((u: any) => (
+          <li data-form={u.domain}>
+            <div class="sk-tags">{words.domains[u.domain] ? <span class="sk-tag">{words.domains[u.domain]}</span> : <span class="sk-tag" lang="en">{u.domain}</span>}{u.place && <span class="sk-tag is-place">{places[u.place]}</span>}{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}{u.by && <span class="sk-tag">{(stacks.sources as any)[u.source].kind === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper}</span>}</div>
+            <p lang="en">{u.text}</p>
+            <StackSource id={u.source} t={t} prefix={prefix} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {labs && <p class="sk-use-none"><span>{labs.of === 'loop' ? t.noUseLoop : t.noUseLabs}</span>{years(labs)}</p>}
+    {found.map((e) => <p class="sk-use-none" data-no-use={e.d} hidden><span>{words.noUseIn[e.d]}</span>{years(e)}</p>)}
+    {unlisted.length > 0 && <p class="sk-use-unlisted sk-quiet" data-unlisted={unlisted.join(' ')} hidden />}
+    {tool.claim && <div class="sk-claim"><h4>{t.makerSays}</h4><p lang="en">{tool.claim.text}</p><StackSource id={tool.claim.source} t={t} prefix={prefix} /></div>}
+    {(maker ? tool.uses.some((u: any) => u.loop) : tool.uses.length > 0) && <StackLoop t={t} />}
+    {maker && <p class="sk-quiet" data-not-advice>{t.notAdvice}</p>}
+    <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={tool.checked}>{day(tool.checked)}</time></p>
+  </div>
+</article>
+
+<style is:global>
+  .sk-tool { margin-top: 24px; }
+  .sk .sk-tool-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; font-size: 13.5px; }
+  .sk-tool-links a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
+  .sk-maker { min-height: 36px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px; }
+  .sk-tag.is-place { white-space: normal; border-radius: 10px; }
+  .sk-tag.is-loop { color: var(--ink); border-color: var(--ink-3); }
+  .sk .sk-use-none { margin-top: 8px; padding: 10px 14px; font-size: 14px; border: 1px dashed var(--ink-4); border-radius: 10px; }
+  .sk-claim > p { margin: 6px 0 3px; font-size: 14px; }
+  .sk-claim .sk-source { font-size: 13px; }
+  .sk .sk-uses > .sk-also { padding: 16px 0 0; font-weight: 600; color: var(--ink-2); }
+  .sk-uses > .sk-also + li { border-top: 0; }
+  .sk-uses ~ .sk-quiet { margin-top: 10px; }
+</style>

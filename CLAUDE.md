@@ -11,7 +11,16 @@ Visual canon: `DESIGN.md`. Read it before any UI change.
 - Map QA in Chrome: `node scripts/qa/map-audit.mjs --base http://127.0.0.1:4321 --label <name>` (dev server running;
   output in `scripts/qa/out/<label>/`)
 - Small-phone fit (welcome card and controls between the shell bars): `node scripts/qa/small-phones.mjs` (dev server running)
+- Stacks page checks: `node scripts/qa/stacks-page.mjs --base http://127.0.0.1:4321` (dev server running; `--shots` saves screenshots;
+  `--browser webkit` for Safari's engine)
+- Connected labs in the 3D room: `node scripts/qa/stacks-connected.mjs --base http://127.0.0.1:4321` (dev server or preview running;
+  `--browser webkit` for Safari's engine)
+- Published versions of the preprints on the Stacks page, by hand before each release: `node scripts/qa/preprints.mjs` (asks arXiv and Crossref,
+  only reports)
+- Dead links among the sources, tools and makers of the Stacks page, by hand before each release: `node scripts/qa/links.mjs` (only reports)
 - Pin clicks at full zoom, every entry, desktop and phone: `node scripts/qa/pin-clicks.mjs --base http://127.0.0.1:4321`
+  (dev server running; add `--browser webkit` for Safari's engine)
+- What a pin draws at rest and highlighted, measured on the picture: `node scripts/qa/pins.mjs --base http://127.0.0.1:4321`
   (dev server running; add `--browser webkit` for Safari's engine)
 - Build: `npm run build` (Astro, then Pagefind over `dist/`)
 - Analytics pack: `npm run analytics` (Python 3.13; writes `public/analytics/`)
@@ -51,6 +60,35 @@ After any data change, in the same session:
    (writes `public/sdl-landscape-card.png`).
 3. Update the README lab lists and counts in all five READMEs (en, zh-Hans, zh-Hant, ja, ko).
 4. `npm test`, commit, then build, deploy, verify (above). Close the issue with a short curation note.
+
+## Adding to the Stacks page
+Everything on the page stands in `src/data/sdl_stacks.json`; its names and labels in five languages in `src/i18n/stacks.json`.
+1. Read the paper or the official page first. Add it under `sources`: `label, url, year, checked, kind`; `read: "abstract"` if only
+   the abstract could be read, `entries` with ids from `sdl_data.json` if the lab is on the map.
+2. An option stands under `lab`, by sample form and part: `id, text, short, checked, examples, tools`. Each example says in one sentence
+   what was done (`text`, `short`, `source`, `form`, `loop`). Its name goes into `options` in all five languages.
+3. A tool or piece of equipment stands under `tools`: `id, name, kind, parts, what, uses, checked` and an `official` page or a `maker`.
+   Copy the shape of an entry that is there already.
+4. Never write what a lab has, or that something is best. Say what a paper reports.
+5. `loop: true` (the "Closed loop" mark) only if the results guided the next round of automated experiments and this item was part of
+   that loop. The page gives this definition under "How we check", after [Tom et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11363023).
+6. Some facts are listed a second time in the tests, so that nothing slips in unread: `scripts/qa/stacks-equipment-reviewed.mjs` (uses,
+   makers, product pages, closed loops) and the lists at the top of `scripts/qa/stacks-data.test.mjs`. Add your line there after checking it.
+7. `npm test` names what is missing. A new option also needs a shape in the 3D room (`src/scripts/stacks/room/looks.js` and `parts/`).
+8. When an entry leaves the map, `npm test` reports "unknown entry": take its id out of `entries`. The paper itself can stay.
+
+## Before a release
+In this order, one browser at a time with nothing else running, or the timing checks fail for no reason. A failure stops the release.
+1. `npm test` (seconds) and `npm run build` (seconds). Serve the build: `npm run preview`.
+2. `stacks-page.mjs`, then `stacks-connected.mjs`, each with `--base http://127.0.0.1:4321`, in Chrome (about 27 and
+   11 minutes) and again with `--browser webkit` (27 and 12). Every check must pass. In WebKit the checks of text on glass are skipped,
+   because that engine leaves out the blur without a window: look at the header and the panel in Safari itself.
+   One known exception in WebKit: "every name holds on to its station" at 768 px, where Instrument control touches Measure with its
+   last letters while the view leans.
+3. `pin-clicks.mjs` and `pins.mjs` in both browsers and `small-phones.mjs`, if the map or the shell changed.
+4. `links.mjs` (about 11 minutes): nothing under "dead". Look at "refuses scripts" in a browser only if in doubt.
+5. `preprints.mjs` (several minutes): change a preprint that has been published to the published version, after reading it.
+6. Look at the page on a real iPhone and in Safari, then deploy as above.
 
 ## Conventions
 - Five locales: `en`, `zh`, `zh-Hant`, `ja`, `ko`. UI strings in `src/i18n/ui.json`, About in `about.json`,

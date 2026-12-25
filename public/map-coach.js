@@ -1,7 +1,6 @@
 /* map-coach.js — first-visit guided tour (2026-10-06).
  *
- * Five steps, each finished by doing the thing or with Next, never a slide deck
- * (spec: vault 30-Projects/SDL-Map/2026-10-06-site-tutorial-and-interaction-flows):
+ * Five steps, each finished by doing the thing or with Next, never a slide deck:
  *   1  Tap a lab        a showcase pin near the visitor (timezone, no location
  *                       permission) → its card opens.
  *   2  Work with a lab  the card's actions: request an introduction, update or

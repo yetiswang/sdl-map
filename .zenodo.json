@@ -1,7 +1,7 @@
 {
   "title": "Global Self-Driving Lab Landscape",
   "upload_type": "dataset",
-  "description": "<p>A curated, open dataset and interactive map of self-driving lab initiatives worldwide: national programmes, academic groups, commercial platforms and lab operating systems, each with location, domain, maturity, a short summary and public sources. Live at https://sdl-map.discoverylabs.nl.</p><p>Data and texts: CC BY 4.0. Code: MIT.</p>",
+  "description": "<p>A curated, open dataset and interactive map of self-driving lab initiatives worldwide: national programmes, academic groups, commercial platforms and lab operating systems, each with location, domain, maturity, a short summary and public sources. Live at https://sdl-map.discoverylabs.nl.</p><p>The Stacks page and its CSV file show the options for each part of a self-driving lab, with papers that report them.</p><p>Data and texts: CC BY 4.0. Code: MIT.</p>",
   "creators": [
     { "name": "Wang, Yuyang", "affiliation": "Eindhoven University of Technology", "orcid": "0000-0001-5175-8389" }
   ],

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use the map or its data, please cite it as below."
 type: dataset
 title: "Global Self-Driving Lab Landscape"
-abstract: "A curated, open dataset and interactive map of self-driving lab initiatives worldwide: national programmes, academic groups, commercial platforms and lab operating systems, each with location, domain, maturity, a short summary and public sources."
+abstract: "A curated, open dataset and interactive map of self-driving lab initiatives worldwide: national programmes, academic groups, commercial platforms and lab operating systems, each with location, domain, maturity, a short summary and public sources. The Stacks page and its CSV file show the options for each part of a self-driving lab, with papers that report them."
 authors:
   - family-names: Wang
     given-names: Yuyang

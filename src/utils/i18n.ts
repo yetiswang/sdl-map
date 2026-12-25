@@ -57,3 +57,14 @@ export const zhHantMap: Record<string, string> = {
   "原型 / 试点": "原型 / 試點",
   "概念 / 规划中": "概念 / 規劃中",
 };
+
+// English domain names as the map's filter shows them (public/map-legacy.html,
+// SDL_CATEGORIES.domain). Keep the two lists in step.
+const DOMAIN_EN: Record<string, string> = {
+  materials: 'Materials', chemistry: 'Chemistry', batteries: 'Batteries', energy: 'Energy / P2X',
+  'drug-discovery': 'Drug discovery', biology: 'Biology', 'cross-domain': 'Cross-domain',
+  orchestration: 'Orchestration',
+};
+export function domainLabel(id: string): string {
+  return DOMAIN_EN[id] ?? id.charAt(0).toUpperCase() + id.slice(1).replace(/-/g, ' ');
+}

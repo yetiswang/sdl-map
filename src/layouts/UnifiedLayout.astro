@@ -2,6 +2,7 @@
 import uiAll from '../i18n/ui.json';
 import countries from '../i18n/countries.json';
 import chinaNames from '../i18n/china-names.json';
+import stacksText from '../i18n/stacks.json';
 import data from '../data/sdl_data.json';
 import { gitDate } from '../utils/dates';
 import SiteMark from '../components/SiteMark.astro';
@@ -12,7 +13,7 @@ export interface Props {
   description?: string;
   lang: string;
   ogImage?: string;
-  activeView?: 'map' | 'list' | 'timeline' | 'watch' | 'about';
+  activeView?: 'map' | 'list' | 'timeline' | 'watch' | 'stacks' | 'about';
   /** Extra schema.org nodes merged into the page's JSON-LD @graph. */
   jsonLd?: Record<string, unknown>[];
   /** false → robots noindex, no canonical, no hreflang (404 page). */
@@ -99,11 +100,20 @@ function addDict(hans: any, hant: any) {
   if (!hans || !hant) return;
   for (const k of Object.keys(hans)) {
     const a = hans[k], b = hant[k];
-    if (typeof a === 'string' && typeof b === 'string' && a !== b) hansToHant[a] = b;
+    if (typeof a !== 'string' || typeof b !== 'string' || a === b) continue;
+    hansToHant[a] = b;
+    // A text with a number or a name in it reaches the page filled in, so what stands around that is swapped too.
+    const [from, to] = [a, b].map((text) => text.split(/\{\w+\}/));
+    if (from.length > 1 && from.length === to.length) from.forEach((piece, i) => { if (piece.trim().length > 1 && piece !== to[i]) hansToHant[piece] = to[i]; });
   }
 }
 addDict((uiAll as any).zh, (uiAll as any)['zh-Hant']);
 addDict((countries as any)['zh-Hans'], (countries as any)['zh-Hant']);
+// Only the Stacks page carries its own texts: its short words would otherwise
+// turn half a sentence on the other Chinese pages.
+if (activeView === 'stacks') {
+  for (const group of Object.keys((stacksText as any).zh)) addDict((stacksText as any).zh[group], (stacksText as any)['zh-Hant'][group]);
+}
 for (const id of Object.keys(chinaNames as any)) {
   const c = (chinaNames as any)[id];
   if (c && c['zh-Hans'] && c['zh-Hant']) {
@@ -242,9 +252,9 @@ a{ color:inherit; text-decoration:none; }
 
 /* Inline stat chips (right of view nav, before lang switcher). Replaces the
    separate stats-bar row — same info, no extra vertical space. */
-.header-stats { display:flex; align-items:baseline; gap:14px; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-3); letter-spacing:0.16em; text-transform:uppercase; white-space:nowrap; }
+.header-stats { display:flex; align-items:baseline; gap:14px; font-family:var(--font-sans); font-size:12px; color:var(--ink-3); white-space:nowrap; }
 .header-stats span { display:inline-flex; align-items:baseline; gap:5px; }
-.header-stats strong { color:var(--ink); font-weight:500; font-size:14px; letter-spacing:0; font-variant-numeric:tabular-nums; }
+.header-stats strong { color:var(--ink); font-family:var(--font-mono); font-weight:500; font-size:14px; font-variant-numeric:tabular-nums; }
 
 /* Nav cluster default (desktop) layout — kept here, NOT inline, so the
    mobile media query below can actually override it. Inline display:flex
@@ -257,13 +267,26 @@ a{ color:inherit; text-decoration:none; }
 .site-mark { width:42px; height:42px; display:block; }
 .site-mark-pin { fill: var(--dlnl-red); }
 /* Narrow desktops (MacBook 1440 to 1512 pt): without these the mark pushes the nav to a second row.
-   Hairline off, smaller gaps, mark 36 px and title 22 px keep the header on one row from 1512 px up. */
-@media (min-width: 1025px) and (max-width: 1599px) {
+   Hairline off, smaller gaps, mark 36 px and title 22 px keep the header on one row. */
+@media (min-width: 1100px) and (max-width: 1599px) {
   .site-header { gap:28px !important; }
   .site-header .brand-lockup { gap:14px !important; }
   .site-header .brand-divider { display:none; }
   .site-header .site-mark { width:36px; height:36px; }
   .site-header .brand-h1 { font-size:22px !important; }
+}
+/* Five views leave no room for the counts below 1720 px (Japanese needs 1711). */
+@media (min-width: 1100px) and (max-width: 1719px) {
+  .header-stats, .header-stats + span { display:none; }
+}
+/* Below 1340 px the title drops "Landscape", as it does on phones, and the gaps close up; the type keeps its size. */
+@media (min-width: 1100px) and (max-width: 1339px) {
+  .site-header { gap:20px !important; padding-left:20px !important; padding-right:20px !important; }
+  .site-header .brand-lockup { gap:12px !important; }
+  .site-header .brand-h1-dim { display:none; }
+  .nav-cluster { gap:10px; }
+  .view-nav { gap:2px !important; }
+  .view-nav a { padding:6px 8px; }
 }
 
 /* === Mobile-first compactness === */
@@ -273,16 +296,10 @@ a{ color:inherit; text-decoration:none; }
   cursor:pointer; color:var(--ink); flex-shrink:0;
 }
 .nav-hamburger svg { width:20px; height:20px; }
-/* Intermediate viewports (tablet / narrow desktop): hide stat chips first to
-   buy room for nav + lang switcher + theme. */
-@media (max-width: 1100px) {
-  .header-stats { display:none !important; }
-}
-
-/* Below ~1024px the header has too many items (nav, 5 lang buttons, theme)
-   to fit cleanly without squeezing. Collapse everything except brand into a
+/* Below 1100px the header has too many items (nav, 5 lang buttons, theme)
+   to fit on one row (Japanese needs about 1090). Collapse everything except brand into a
    hamburger drawer. */
-@media (max-width: 1024px) {
+@media (max-width: 1099.98px) {
   .site-header { padding:10px 14px 10px !important; gap:10px !important; flex-wrap:nowrap !important; align-items:center !important; }
   .site-header .brand-eyebrow { display:none !important; }
   .site-header .brand-h1 { font-size:18px !important; }
@@ -294,7 +311,9 @@ a{ color:inherit; text-decoration:none; }
   .site-header .nav-cluster { display:none; }
   .site-header .nav-cluster.open {
     display:flex; flex-direction:column; align-items:stretch; gap:10px;
-    position:fixed; top:54px; right:8px; padding:14px;
+    position:fixed; top:54px; right:8px; padding:14px; box-sizing:border-box;
+    /* A low screen is lower than the menu: the menu ends above the footer and scrolls, the page behind it stays. */
+    max-height:calc(100vh - 62px - var(--shell-bottom, 0px)); max-height:calc(100svh - 62px - var(--shell-bottom, 0px)); overflow-y:auto; overscroll-behavior:contain;
     /* Same material as the bar it opens from (2026-09-21, Yuyang: the drawer
        read as a different, darker slab next to the smoke header). It inherits
        the header's glass custom properties, so theme and reduced-transparency
@@ -304,7 +323,7 @@ a{ color:inherit; text-decoration:none; }
        welcome card or a detail sheet, and type behind it must become a wash. */
     -webkit-backdrop-filter:var(--surface-blur-menu, var(--surface-blur, none)); backdrop-filter:var(--surface-blur-menu, var(--surface-blur, none));
     border:1px solid var(--surface-edge, var(--rule)); border-radius:10px;
-    box-shadow:var(--surface-shadow, 0 8px 28px oklch(0 0 0 / 0.30)); min-width:200px;
+    box-shadow:var(--surface-shadow, 0 8px 28px oklch(0 0 0 / 0.30)); min-width:230px;
     z-index:200;
     /* Opens from the burger: the panel settles down-and-in, rows follow 35 ms apart. */
     transform-origin: top right;
@@ -383,7 +402,7 @@ a{ color:inherit; text-decoration:none; }
       <span class="brand-divider" aria-hidden="true"></span>
       <a href={prefix} class="site-mark-link" aria-label={`${ui.brandH1} ${ui.brandDim}`}><SiteMark /></a>
       <div style="min-width:0;">
-        <div class="brand-eyebrow" style="font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:4px;">{ui.brandEyebrow}</div>
+        <div class="brand-eyebrow" style="font-family:var(--font-sans);font-size:12px;color:var(--ink-3);margin-bottom:3px;">{ui.brandEyebrow}</div>
         <BrandTag class="brand-h1" style="font-family:var(--font-sans);font-weight:600;font-size:24px;letter-spacing:-0.01em;margin:0;color:var(--ink);line-height:1.2;">
           <a href={prefix}>{ui.brandH1}</a> <span class="brand-h1-dim" style="color:var(--ink-3);font-weight:400;">{ui.brandDim}</span>
         </BrandTag>
@@ -399,6 +418,7 @@ a{ color:inherit; text-decoration:none; }
         <a href={`${prefix}list/`} class={activeView==='list'?'active':''} data-tip={ui.navTipList}>{ui.list}</a>
         <a href={`${prefix}timeline/`} class={activeView==='timeline'?'active':''} data-tip={ui.navTipTimeline}>{ui.timeline}</a>
         <a href={`${prefix}watch/`} class={activeView==='watch'?'active':''} data-tip={ui.navTipWatch}>{ui.watch}</a>
+        <a href={`${prefix}stacks/`} class={activeView==='stacks'?'active':''} data-tip={ui.navTipStacks}>{ui.stacks}</a>
       </nav>
       <span style="width:1px;height:20px;background:var(--rule);"></span>
       <!-- Stats chips (replace the old stats-bar row) -->
@@ -550,27 +570,34 @@ a{ color:inherit; text-decoration:none; }
 
         function swapToHant() {
           if (script !== 'Hant') return;
+          // Whole-string match first (common case for labels like "项目"),
+          // then substrings for longer sentences (e.g. footer).
+          function toHant(s) {
+            if (!/[\u3400-\u9fff]/.test(s)) return s; // nothing Chinese in it, as in most texts of the Stacks page
+            if (hansToHant[s]) return hansToHant[s];
+            Object.keys(hansToHant).forEach(function (k) {
+              if (s.indexOf(k) !== -1) s = s.split(k).join(hansToHant[k]);
+            });
+            return s;
+          }
           var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
           var node;
           while ((node = walker.nextNode())) {
-            var s = node.textContent;
-            if (!s) continue;
-            // Whole-string match first (common case for labels like "项目")
-            if (hansToHant[s]) { node.textContent = hansToHant[s]; continue; }
-            // Substring replace for longer sentences (e.g. footer)
-            var changed = false, out = s;
-            Object.keys(hansToHant).forEach(function (k) {
-              if (out.indexOf(k) !== -1) {
-                out = out.split(k).join(hansToHant[k]);
-                changed = true;
-              }
-            });
-            if (changed) node.textContent = out;
+            var s = node.textContent, out = s && toHant(s);
+            if (out !== s) node.textContent = out;
           }
+          // Names and tips that are not text nodes.
+          document.querySelectorAll('body [aria-label], body [data-tip], body [data-by], body [data-translated]').forEach(function (el) {
+            ['aria-label', 'placeholder', 'data-tip', 'data-by', 'data-question', 'data-short'].forEach(function (name) {
+              if (el.hasAttribute(name)) el.setAttribute(name, toHant(el.getAttribute(name)));
+            });
+          });
         }
 
         // Run after initial render + after any client-side updates
         if (document.readyState === 'loading') {
+          // Before the scripts of the page, which build from its texts, and again after them.
+          document.addEventListener('readystatechange', swapToHant, { once: true });
           document.addEventListener('DOMContentLoaded', swapToHant);
         } else {
           swapToHant();

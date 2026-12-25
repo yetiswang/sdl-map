@@ -1,0 +1,118 @@
+---
+// Computation for one sample form: the papers that used it with an automated lab,
+// then what is available, as a stack of seven layers with the lab on top.
+// A layer that holds tools starts with those that a paper from an automated lab reported
+// for this sample form. Part of the plain list; the panel shows clones of it.
+import StackSource from './StackSource.astro';
+import StackAlso from './StackAlso.astro';
+import { splitLayer, otherForms, namedByLab } from '../scripts/stacks/computation.js';
+import { loopPapers, inLoop } from '../scripts/stacks/tools.js';
+import stacks from '../data/sdl_stacks.json';
+
+interface Props { domain: any; words: any; prefix: string; day: (iso: string) => string }
+const { domain, words, prefix, day } = Astro.props;
+const t = words.ui;
+const methods = { electrons: t.methodElectrons, phases: t.methodPhases, motion: t.methodMotion, metabolism: t.methodMetabolism, kinetics: t.methodKinetics, binding: t.methodBinding, delivery: t.methodDelivery } as Record<string, string>;
+const when = { before: t.whenBefore, during: t.whenDuring, unstated: t.whenUnstated, shared: t.whenShared } as Record<string, string>;
+// `unchecked`: nobody has checked its papers yet, so the page does not say that there are none. No form has it now; it is kept for one that is added later.
+const noPapers = domain.unchecked ? t.notChecked : t.noPublished;
+const layers = [...domain.layers].reverse().map((l: any) => {
+  const split = splitLayer(l, domain.id);
+  const groups = !split ? [{ items: l.items }] : [
+    { name: t.reportedLab, id: 'reported', items: split.reported },
+    ...(split.field.length ? [{ name: t.usedField, id: 'field', items: split.field }] : []),
+  ];
+  return { ...l, groups, names: groups.flatMap((g: any) => g.items).map((i: any) => i.name).join(', ') };
+});
+const loops = loopPapers(stacks);
+const paper = (e: any, loop: boolean) => ({ 'data-short': e.short, 'data-year': (stacks.sources as any)[e.source].year, 'data-loop': loop ? '' : undefined });
+// Beside criticism or a correction the first source is called the paper.
+const judged = (x: any) => x.also?.some((a: any) => a.as);
+const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
+---
+<div data-half="used">
+<h3>{t.howUsed}</h3>
+<p class="sk-quiet">{t.howUsedNote}</p>
+{domain.used.length > 0 ? (
+  <ul class="sk-items sk-used">
+    {domain.used.map((e: any) => (
+      <li {...paper(e, inLoop(e, loops))}>
+        <div class="sk-tags"><span class="sk-tag">{methods[e.method]}</span><span class="sk-tag">{when[e.when]}</span></div>
+        <p lang="en">{e.text}</p>
+        <StackSource id={e.source} t={t} prefix={prefix} role={judged(e) ? t.rolePaper : undefined}>{e.form !== domain.id && <span class="sk-form" lang="en">{e.form}</span>}</StackSource>
+        <StackAlso item={e} t={t} prefix={prefix} />
+        {e.software.length > 0 && <div class="sk-quiet"><span>{t.softwareNamed}</span>{' '}<span lang="en">{e.software.join(', ')}</span></div>}
+      </li>
+    ))}
+  </ul>
+) : <p class="sk-used-empty">{noPapers}</p>}
+{domain.used.length > 0 && <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={domain.checked}>{day(domain.checked)}</time></p>}
+</div>
+
+<div data-half="available">
+<h3>{t.available}</h3>
+<p class="sk-quiet">{t.availableNote}</p>
+<p class="sk-quiet">{t.fieldNote}</p>
+<div class="sk-layers">
+  {layers.map((l: any) => (
+    <details data-layer={l.id} data-empty={l.items.length ? undefined : ''}>
+      <summary><b>{words.layers[l.id]}</b>{l.items.length ? <span lang="en">{l.names}</span> : <span>{t.noSource}</span>}</summary>
+      <p class="sk-quiet">{words.layerTexts[l.id]}</p>
+      {l.items.length > 0 && l.groups.map((g: any) => (
+        <div data-split={g.id ?? ''}>
+          {g.name && <h4>{g.name}</h4>}
+          {g.items.length > 0 ? (
+            <ul class="sk-items">
+              {g.items.map((i: any) => (
+                <li data-item data-short={i.short}>
+                  <p><span lang="en"><b>{i.name}.</b>{` ${i.text}`}</span>{i.learned && <span class="sk-tag is-learned">{t.learnedTag}</span>}</p>
+                  {!namedByLab(i) && <Fragment>{!judged(i) && <span class="sk-kind">{t.namedIn}</span>}{' '}<StackSource id={i.source} t={t} prefix={prefix} role={judged(i) ? t.rolePaper : undefined} /></Fragment>}
+                  <StackAlso item={i} t={t} prefix={prefix} />
+                  {own(i).length > 0 && (
+                    <ul class="sk-lab">
+                      {own(i).map((u: any) => <li {...paper(u, u.loop)}><p><span lang="en">{u.text}</span>{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}</p><StackSource id={u.source} t={t} prefix={prefix} /></li>)}
+                    </ul>
+                  )}
+                  {otherForms(i, domain.id).map((o) => <div class="sk-other sk-quiet"><span>{t.reportedOther}</span>{' '}<span class="sk-tag">{words.domains[o.form]}</span>{o.uses.map((u: any) => <div><StackSource id={u.source} t={t} prefix={prefix} /></div>)}</div>)}
+                </li>
+              ))}
+            </ul>
+          ) : <p class="sk-quiet sk-no-lab">{t.noLabPaper}</p>}
+        </div>
+      ))}
+    </details>
+  ))}
+</div>
+<p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={domain.checked}>{day(domain.checked)}</time></p>
+</div>
+
+<style is:global>
+  .sk [data-half] h3 { margin-top: 12px; }
+  .sk [data-half] + [data-half] h3 { margin-top: 28px; }
+  .sk [data-half] > .sk-quiet + .sk-quiet { margin-top: 8px; }
+  .sk-tags { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 6px; }
+  .sk-tag { padding: 1px 8px; font-size: 12px; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+  .sk-used { margin-top: 10px !important; display: grid; gap: 8px; }
+  .sk .sk-used > li { padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--rule); border-radius: 10px; }
+  .sk-used .sk-quiet { margin: 4px 0 0; }
+  .sk-used-empty { margin-top: 10px !important; padding: 12px 14px; font-size: 14px; border: 1px dashed var(--ink-4); border-radius: 10px; }
+  /* The layers lie on each other like the plates in the drawing. */
+  .sk-layers { margin-top: 10px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .sk-layers details { padding: 0 14px; }
+  .sk-layers details + details { border-top: 1px solid var(--rule); }
+  .sk-layers details[open] { padding-bottom: 8px; background: var(--bg-2); }
+  .sk .sk-layers summary { display: grid; grid-template-columns: minmax(0, 1fr) 16px; align-items: center; min-height: 44px; padding: 7px 0; list-style: none; }
+  .sk-layers summary::-webkit-details-marker { display: none; }
+  .sk-layers summary::after { content: ''; grid-area: 1 / 2 / span 2; width: 7px; height: 7px; margin: 0 3px; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .sk-layers [open] > summary::after { transform: rotate(-135deg); }
+  .sk-layers summary b { font-weight: 600; color: var(--ink); }
+  .sk-layers summary span { grid-column: 1; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sk-layers [open] > summary span { display: none; }
+  .sk-layers .sk-tag { margin-left: 8px; }
+  .sk-layers li > .sk-kind { margin: 0; }
+  .sk-layers [data-split] + [data-split] h4 { margin-top: 20px; }
+  .sk-layers .sk-lab { margin: 8px 0 0; display: grid; gap: 8px; }
+  .sk .sk-layers .sk-lab > li { padding: 8px 12px; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; }
+  .sk-layers .sk-other { margin: 6px 0 0; }
+  .sk-layers .sk-other .sk-tag { margin-left: 0; }
+</style>

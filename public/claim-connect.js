@@ -1,5 +1,5 @@
 /* Claim & Connect (2026-10-06) — owner-maintained entries and curated
-   introductions. Design: vault 30-Projects/SDL-Map/2026-10-06-claim-and-connect-design.
+   introductions. The rules are in DESIGN.md.
 
    Loaded synchronously after map-i18n.js and before the main app script, so
    it can add the "Open to" filter group to SDL_CATEGORIES with labels already
@@ -156,10 +156,10 @@
     '.cc-backdrop{position:fixed;inset:0;z-index:420;display:none;align-items:center;justify-content:center;background:oklch(0.1 0.01 240/0.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}' +
     '.cc-backdrop.open{display:flex;}' +
     '.cc-card{position:relative;width:min(460px,92vw);max-height:90vh;overflow:auto;background:var(--surface-overlay,var(--bg-2));border:1px solid var(--rule);border-radius:12px;padding:22px 24px;color:var(--ink);font-family:var(--font-sans);}' +
-    '.cc-card .eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px;}' +
+    '.cc-card .eyebrow{font-size:12px;color:var(--ink-3);margin:0 0 4px;}' +
     '.cc-card h2{margin:0 0 14px;font-size:17px;font-weight:650;}' +
     '.cc-card label{display:block;margin:0 0 10px;}' +
-    '.cc-card label > span{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px;}' +
+    '.cc-card label > span{display:block;font-size:12px;color:var(--ink-3);margin-bottom:4px;}' +
     '.cc-card input[type=text],.cc-card input[type=email],.cc-card select,.cc-card textarea{width:100%;box-sizing:border-box;font:13px var(--font-sans);color:var(--ink);background:var(--bg-2);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;}' +
     '.cc-card textarea{min-height:66px;resize:vertical;line-height:1.45;}' +
     '.cc-card input:focus,.cc-card select:focus,.cc-card textarea:focus{outline:none;border-color:var(--ink-3);}' +

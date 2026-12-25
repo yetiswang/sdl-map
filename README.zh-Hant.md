@@ -66,6 +66,8 @@
 
 ---
 
+[Stacks 頁面](https://sdl-map.discoverylabs.nl/zh/stacks/?script=Hant)列出自主實驗室各部分的可選方案，並附有報導這些方案的論文；頁面所用資料見 [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv)。
+
 ## 📐 資料結構
 
 條目資料內嵌在 [`index.html`](./index.html) 中（搜尋 `window.SDL_DATA = [...]`）。每個條目欄位說明：
@@ -115,7 +117,7 @@ python3 -m http.server 8000
 
 ## 📜 授權
 
-程式碼：[MIT](./LICENSE)。資料、文字與圖表：[CC BY 4.0](./LICENSE-DATA)，註明引自本圖譜即可自由再利用。條目反映最近一次核對時的公開資訊。
+程式碼：[MIT](./LICENSE)。資料、文字與圖表：[CC BY 4.0](./LICENSE-DATA)，註明引自本圖譜即可自由再利用。條目反映最近一次核對時的公開資訊。Stacks 頁面的 3D 場景使用 three.js 和 N8AO，授權條款見 [`third-party-notices.txt`](./public/third-party-notices.txt)。
 
 引用格式（請註明使用日期）：
 

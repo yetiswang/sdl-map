@@ -1,0 +1,8 @@
+{
+  "name": "postprocessing",
+  "version": "6.30.0",
+  "description": "Stand-in for the package of this name, which n8ao asks for but this site does not use. The real one refuses three 0.188.",
+  "private": true,
+  "type": "module",
+  "main": "index.js"
+}

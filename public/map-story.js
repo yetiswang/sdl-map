@@ -8,7 +8,6 @@
  * input, tab visible, nothing open → the story plays from blank, then the globe
  * keeps turning slowly until any input, which flies back to the saved view.
  * The map exposes what this needs on window.__sdlStoryAPI (map-legacy.html).
- * Spec: vault 30-Projects/SDL-Map/2026-09-21-story-and-idle-spec.md.
  * QA: ?story=fast runs the schedule at 8×; ?idle=3 sets the threshold to 3 s.
  */
 (function () {

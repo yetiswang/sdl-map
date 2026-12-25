@@ -1,0 +1,13 @@
+---
+// Names of tools and standards as small buttons. Each is a link to its card, so
+// it works without JavaScript too.
+interface Props { tools: { id: string; name: string }[] }
+const { tools } = Astro.props;
+---
+<ul class="sk-names">{tools.map((x) => <li><a class="sk-pill" href={`#tool-${x.id}`} lang="en">{x.name}</a></li>)}</ul>
+
+<style is:global>
+  .sk .sk-names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sk-names .sk-pill { display: inline-flex; align-items: center; box-sizing: border-box; padding: 4px 11px; font-size: 13px; text-decoration: none; background: none; border-radius: 8px; }
+  .sk-names .sk-pill:hover { background: var(--mark-bg); }
+</style>

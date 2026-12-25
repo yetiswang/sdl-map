@@ -24,6 +24,7 @@ export async function GET() {
     ['/list/',     maxDate(dataDate, gitDate('src/pages/list.astro')), '0.8'],
     ['/timeline/', maxDate(dataDate, evoDate, gitDate('src/pages/timeline.astro')), '0.8'],
     ['/watch/',    watchDate, '0.8'],
+    ['/stacks/',   gitDate('src/data/sdl_stacks.json'), '0.8'],
     ['/about/',    aboutDate, '0.5'],
   ];
   for (const e of data as { id: string }[]) views.push([`/entry/${e.id}/`, dataDate, '0.6']);

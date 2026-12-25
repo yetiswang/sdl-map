@@ -1,0 +1,10 @@
+---
+// What "Closed loop" means on this page, with the paper the definition follows: under "How we check" and on the cards.
+import stacks from '../data/sdl_stacks.json';
+
+interface Props { t: Record<string, string> }
+const { t } = Astro.props;
+const { label, year, url } = stacks.sources.tom2024;
+const [before, after] = t.loopAfter.split('{source}');
+---
+<p class="sk-quiet sk-loop-note"><span>{t.loopNote}</span>{' '}<small>{before && <span>{before}</span>}<a href={url} target="_blank" rel="noopener" lang="en">{`${label.replace(' (review)', '')}, ${year}`}</a>{after && <span>{after}</span>}</small></p>

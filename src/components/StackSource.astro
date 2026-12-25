@@ -1,0 +1,23 @@
+---
+// One source line of the Stacks page: the label with its link, then what a
+// reader must know about it. The year of a maker's page, an official page or a
+// standard is not a year of publication, so none is printed there.
+// A paper of a lab on the map is followed by its entries, by the names the map gives them.
+// What says more about the paper itself, such as its sample form, goes in between.
+import stacks from '../data/sdl_stacks.json';
+import labs from '../data/sdl_data.json';
+import { entityName } from '../utils/i18n';
+
+// `role` says what it is where two sources stand side by side.
+interface Props { id: string; t: Record<string, string>; prefix: string; name?: string; role?: string; roleLang?: string }
+const { id, t, prefix, name, role, roleLang } = Astro.props;
+const source = (stacks.sources as any)[id];
+const undated = ['official', 'maker', 'standard'].includes(source.kind);
+const kind = ({ preprint: t.preprint, abstract: t.abstract, maker: t.makerPage } as Record<string, string>)[source.kind];
+const lang = prefix.replaceAll('/', '') || 'en';
+const entries = (source.entries ?? []).map((id: string) => {
+  const { name } = labs.find((l) => l.id === id)!, shown = entityName(id, name, lang);
+  return { id, name: shown, lang: shown === name ? 'en' : undefined }; // a translated name is in the language of the page
+});
+---
+<span class="sk-source" data-kind={source.kind}>{role && <span class="sk-role" lang={roleLang}>{role}</span>}{role && ' '}{name && name !== source.label && <span lang="en">{name}: </span>}<a href={source.url} target="_blank" rel="noopener" lang="en">{source.label}{!undated && `, ${source.year}`}</a>{kind && ' '}{kind && <span class="sk-kind">{kind}</span>}</span><slot />{entries.length > 0 && <span class="sk-map"><span>{t.seeOnMap}</span>{' '}{entries.map((e: any, i: number) => <Fragment>{i > 0 && ', '}<a href={`${prefix}entry/${e.id}/`} lang={e.lang}>{e.name}</a></Fragment>)}</span>}

@@ -66,6 +66,8 @@ SDL を動かすためのソフトウェアプラットフォーム、スケジ�
 
 ---
 
+[Stacks ページ](https://sdl-map.discoverylabs.nl/ja/stacks/)では、自動化実験室の各部分の選択肢を、それを報告した論文とともに示しています。元のデータは [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv) にあります。
+
 ## 📐 データスキーマ
 
 項目データは [`index.html`](./index.html) にインライン埋め込み（`window.SDL_DATA = [...]` を検索）。各エントリの構造：
@@ -115,7 +117,7 @@ python3 -m http.server 8000
 
 ## 📜 ライセンス
 
-コード：[MIT](./LICENSE)。データ・文章・グラフ：[CC BY 4.0](./LICENSE-DATA)。本マップを出典として示せば自由に再利用できます。項目は最後に確認した時点の公開情報を反映しています。
+コード：[MIT](./LICENSE)。データ・文章・グラフ：[CC BY 4.0](./LICENSE-DATA)。本マップを出典として示せば自由に再利用できます。項目は最後に確認した時点の公開情報を反映しています。Stacks ページの 3D 表示には three.js と N8AO を使用しています。ライセンスは [`third-party-notices.txt`](./public/third-party-notices.txt) にあります。
 
 引用の形式（利用日を添えてください）：
 

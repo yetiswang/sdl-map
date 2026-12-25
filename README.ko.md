@@ -66,6 +66,8 @@ SDL을 돌리기 위한 소프트웨어 플랫폼, 스케줄링 계층, 장비 �
 
 ---
 
+[Stacks 페이지](https://sdl-map.discoverylabs.nl/ko/stacks/)는 자율실험실의 각 부분에 대한 선택지를 이를 보고한 논문과 함께 보여 줍니다. 바탕이 되는 데이터는 [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv)에 있습니다.
+
 ## 📐 데이터 스키마
 
 항목 데이터는 [`index.html`](./index.html)에 인라인으로 들어 있습니다(`window.SDL_DATA = [...]` 검색). 각 항목 구조:
@@ -115,7 +117,7 @@ python3 -m http.server 8000
 
 ## 📜 라이선스
 
-코드: [MIT](./LICENSE). 데이터, 글, 차트: [CC BY 4.0](./LICENSE-DATA). 이 지도를 출처로 밝히면 자유롭게 재사용할 수 있습니다. 항목은 마지막으로 확인한 시점의 공개 정보를 반영합니다.
+코드: [MIT](./LICENSE). 데이터, 글, 차트: [CC BY 4.0](./LICENSE-DATA). 이 지도를 출처로 밝히면 자유롭게 재사용할 수 있습니다. 항목은 마지막으로 확인한 시점의 공개 정보를 반영합니다. Stacks 페이지의 3D 장면은 three.js와 N8AO를 사용하며, 라이선스는 [`third-party-notices.txt`](./public/third-party-notices.txt)에 있습니다.
 
 인용 형식(사용한 날짜를 함께 적어 주세요):
 

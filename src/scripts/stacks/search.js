@@ -1,0 +1,80 @@
+// The search below the frame, over the cards of all tools and equipment. A combobox: the focus stays in the field, and
+// the arrow keys go through the suggestions. A choice follows the link of that name in the list A to Z, so the card opens
+// as it does from every other name (page.js).
+const MOST = 8;
+const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('\u03c7', 'x').toLowerCase();
+const tight = (text) => plain(text).replace(/[^\p{L}\p{N}+#]/gu, ''); // "OT2" finds OT-2, and "C++" is no C
+
+/** The items that hold every word of the query in their name, other names, maker or kind; those whose name begins with it come first. */
+export function find(items, query) {
+  const words = plain(query).split(/\s+/).map(tight).filter(Boolean), whole = tight(query);
+  if (!whole) return [];
+  const rank = ({ name, more }) => {
+    if (tight(name).startsWith(whole)) return 0;
+    const starts = (text) => plain(text).split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(whole));
+    if (starts(name)) return 1;
+    if (more.some((text) => tight(text).startsWith(whole) || starts(text))) return 2;
+    // One letter within a word says nothing.
+    const all = [name, ...more].map(tight);
+    return whole.length > 1 && (all.some((text) => text.includes(whole)) || words.every((word) => all.some((text) => text.includes(word)))) ? 3 : 9;
+  };
+  return items.map((item) => ({ item, at: rank(item) })).filter(({ at }) => at < 9)
+    .sort((a, b) => a.at - b.at || a.item.name.localeCompare(b.item.name, 'en')).slice(0, MOST).map(({ item }) => item);
+}
+
+const root = globalThis.document?.querySelector('#stacks-search');
+if (root) {
+  const [input, list, none, count, says] = ['input', 'ul', '[data-none]', '[data-count]', '[data-says]'].map((sel) => root.querySelector(sel));
+  let items, found = [], at = -1;
+  const read = () => [...document.querySelectorAll('#stacks-list .sk-tool')].map((card) => ({
+    id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent,
+    more: [card.dataset.aka ?? '', card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
+  }));
+  const mark = (next) => {
+    at = next;
+    [...list.children].forEach((row, i) => row.setAttribute('aria-selected', i === at));
+    if (at < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', list.children[at].id);
+  };
+  const row = ({ name, what }, i) => {
+    const li = Object.assign(document.createElement('li'), { id: `stacks-found-${i}`, role: 'option', lang: 'en' });
+    li.append(Object.assign(document.createElement('b'), { textContent: name }), ' ', Object.assign(document.createElement('span'), { textContent: what }));
+    return li;
+  };
+  const show = (next) => {
+    found = next;
+    list.replaceChildren(...found.map(row));
+    list.hidden = !found.length;
+    input.ariaExpanded = !!found.length;
+    // The first is marked at once, so that Enter takes what is seen and read out.
+    mark(found.length ? 0 : -1);
+    says.textContent = found.length ? count.textContent.replace('{n}', found.length) : '';
+    if (found.length) list.scrollIntoView({ block: 'nearest' });
+  };
+  const look = () => {
+    show(find(items ??= read(), input.value));
+    none.hidden = !!found.length || !input.value.trim();
+  };
+  const choose = ({ id }) => {
+    input.value = '';
+    show([]);
+    document.querySelector(`#stacks-tools a[href="#${id}"]`).click();
+  };
+
+  root.hidden = false; // no field without this script
+  input.addEventListener('input', look);
+  input.addEventListener('focus', look);
+  input.addEventListener('blur', () => show([]));
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return; // Enter ends a word in an input method; Safari tells it by the key code only
+    const last = found.length - 1, to = { ArrowDown: at === last ? 0 : at + 1, ArrowUp: at <= 0 ? last : at - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); if (!found.length) look(); else mark(to); }
+    else if (e.key === 'Enter' && found.length) { e.preventDefault(); choose(found[at]); }
+    // Escape closes the suggestions, then empties the field; only then it is meant for the panel.
+    else if (e.key === 'Escape' && (found.length || input.value)) {
+      e.preventDefault(); e.stopPropagation();
+      if (found.length) show([]); else { input.value = ''; look(); }
+    }
+  });
+  list.addEventListener('mousedown', (e) => e.preventDefault()); // the focus stays in the field
+  list.addEventListener('click', ({ target }) => { const li = target.closest('li'); if (li) choose(found[[...list.children].indexOf(li)]); });
+}

@@ -1,0 +1,29 @@
+---
+// The search over all cards of tools and equipment (scripts/stacks/search.js). The script uncovers it, so without that it is absent.
+interface Props { t: Record<string, string>; suggest: string }
+const { t, suggest } = Astro.props;
+---
+<div id="stacks-search" class="sk-search" hidden>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M10.3 10.3L13.5 13.5" /></svg>
+  <input type="text" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stacks-found" aria-label={t.findLabel} placeholder={t.findLabel} autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <ul id="stacks-found" role="listbox" aria-label={t.findLabel} hidden></ul>
+  <span data-count hidden>{t.findCount}</span>
+  <div role="status"><span data-says class="sk-heard"></span><p data-none hidden><span>{t.findNone}</span>{' '}<a href={suggest} target="_blank" rel="noopener">{t.suggestIt}</a></p></div>
+</div>
+<script>import '../scripts/stacks/search.js';</script>
+
+<style is:global>
+  .sk-search { position: relative; margin-top: 12px; }
+  /* Read out only. */
+  .sk-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sk-search svg { position: absolute; top: 14px; left: 14px; width: 16px; height: 16px; fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+  /* 16 px, or a phone zooms in on it. */
+  .sk-search input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 40px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg-2); border: 1px solid var(--ink-4); border-radius: 10px; text-overflow: ellipsis; }
+  .sk-search input::placeholder { color: var(--ink-2); opacity: 1; font-size: 15px; }
+  .sk .sk-search ul { position: absolute; inset: 50px 0 auto; z-index: 5; padding: 6px; background: var(--bg); border: 1px solid var(--ink-4); border-radius: 12px; scroll-margin-bottom: calc(var(--shell-bottom, 0px) + 12px); }
+  .sk-search li { display: block; min-height: 44px; box-sizing: border-box; padding: 6px 10px; line-height: 1.35; border-radius: 8px; cursor: pointer; }
+  .sk-search li:is(:hover, [aria-selected="true"]) { background: var(--mark-bg); }
+  .sk-search li[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--mark-ring); }
+  .sk-search li b { display: block; font-size: 14.5px; font-weight: 600; }
+  .sk-search li span { display: block; overflow: hidden; font-size: 13px; color: var(--ink-2); text-overflow: ellipsis; white-space: nowrap; }
+</style>
