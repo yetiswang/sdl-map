@@ -17,6 +17,7 @@ import { ROOMS, VARIETIES, INSIDE, look as shapeOf } from '../../src/scripts/sta
 import { splitLayer, otherForms, namedByLab } from '../../src/scripts/stacks/computation.js';
 import { saysMore, toolsFor, toolsNamed, namedIn, equipmentFor, inLoop, namedInPapers, inReadingOrder, loopPapers, byLetter } from '../../src/scripts/stacks/tools.js';
 import { rows, toCSV } from '../../src/utils/stacks-csv.js';
+import { makers, makersPage } from './stacks-gaps.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).flatMap((a, i, arr) =>
   a.startsWith('--') ? [[a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : []));
@@ -569,6 +570,43 @@ const CHECKS = {
       page.errors.forEach(miss);
       return found;
     })));
+    if (!counts.every(Boolean)) miss('nothing found on one of the screens');
+    return counts.reduce((a, b) => a + b);
+  },
+
+  // A second site lists what makers say of their own products (stacks-gaps.mjs): closed at first, its row says how many there
+  // are, and after the rest of the part. Opened, each has its page and its entry on the map, or by name only the entry.
+  async 'panel: what makers say of themselves'(miss) {
+    const [[part, list]] = Object.entries(makers.makers.parts), label = makers.words.makers.replace('{n}', list.length);
+    const counts = await Promise.all(['en', 'zh'].flatMap((locale) => [DESKTOP, PHONE].map((viewport) => withPage({ viewport, reducedMotion: 'reduce', hasTouch: viewport === PHONE, isMobile: viewport === PHONE }, async (page) => {
+      const t = words[locale].ui, entry = (id) => `${locale === 'en' ? '' : `/${locale}`}/entry/${id}/`, at = `${locale} at ${viewport.width}`;
+      await page.route((url) => url.pathname.endsWith('/stacks/'), async (route) => { const response = await route.fetch(); await route.fulfill({ response, body: makersPage(await response.text(), { ...t, lang: locale }, entry) }); });
+      await go(page, ROUTES[locale]);
+      let found = 0;
+      for (const d of FILLED) {
+        await address(page, `#${d}-${part}`);
+        const row = page.locator('#stacks-panel .sk-last > [data-fold]').filter({ hasText: label });
+        if (await row.count() !== 1) { miss(`${at}, ${d}: ${await row.count()} rows with "${label}"`); continue; }
+        if (await row.textContent() !== label || await row.getAttribute('aria-expanded') !== 'false') miss(`${at}, ${d}: the row says "${await row.textContent()}", open: ${await row.getAttribute('aria-expanded')}`);
+        if ((await foldsOf(page)).at(-1) !== label) miss(`${at}, ${d}: it does not stand last`);
+        await row.click();
+        const seen = await row.evaluate((b) => { const box = b.nextElementSibling, view = (e) => e.checkVisibility({ visibilityProperty: true }); return {
+          tied: box.id === b.getAttribute('aria-controls'), day: box.querySelector('.sk-checked time')?.dateTime,
+          rows: [...box.querySelectorAll('li')].filter(view).map((li) => ({ text: li.querySelector('p').textContent, links: [...li.querySelectorAll('a')].filter(view).map((a) => [a.getAttribute('href'), a.textContent]) })),
+        }; });
+        const wanted = list.map((m) => ({ text: m.name + (m.text ? (locale === 'zh' ? '' : ' ') + m.text : ''), links: [...(m.url ? [[m.url, new URL(m.url).hostname.replace('www.', '')]] : []), [entry(m.entry), t.onMap.replace('{name}', m.name)]] }));
+        if (JSON.stringify(seen.rows) !== JSON.stringify(wanted)) miss(`${at}, ${d}: it holds ${JSON.stringify(seen.rows)}`);
+        if (!seen.tied || seen.day !== makers.makers.checked) miss(`${at}, ${d}: checked on ${seen.day}, the button names what it opens: ${seen.tied}`);
+        await row.click();
+        if (await row.getAttribute('aria-expanded') !== 'false') miss(`${at}, ${d}: a second click does not fold it`);
+        found += seen.rows.length;
+      }
+      // Not where no maker says anything.
+      await address(page, `#${FILLED[0]}-${PARTS.find((p) => p !== part)}`);
+      if ((await foldsOf(page)).includes(label)) miss(`${at}: the row stands in another part too`);
+      page.errors.forEach((e) => miss(`${at}: ${e}`));
+      return found;
+    }))));
     if (!counts.every(Boolean)) miss('nothing found on one of the screens');
     return counts.reduce((a, b) => a + b);
   },

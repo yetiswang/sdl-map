@@ -22,7 +22,7 @@ import { worldwide } from './tools.js';
  * maker is from (`origin`: china, abroad, open, lab or unnamed), and `worldwide` before the options that only `extras.other` has,
  * another view of the page with its data, the words of this language and its address.
  * `extras.makers` gives, for a part of the lab in every sample form, what makers say of their own products, under the heading
- * `extras.words.makers`: the `entry` on the map, the name, and a `text` that goes on after it, with the page (`url`) that says so.
+ * `extras.words.makers`, with `{n}` for how many there are: the `entry` on the map, the name, and a `text` that goes on after it, with the page (`url`) that says so.
  * It shows no use, so it stands apart from the data: the room, the counts, the search and the file never see it.
  * `words.ui` may have two more: `noRun` for a crossing without a published case, in place of `noPublished`, and `noSourceRow`
  * in the row of an empty layer of computation, in place of `noSource`: the row has one line, and a phone cuts a long one. */
@@ -45,7 +45,7 @@ export function makeSite(site) {
   const says = extras?.words ?? {}, unsaid = [
     ['none', !says.none && Object.values(lab).flat().some((p) => !p.options.length)],
     ['worldwide', !says.worldwide && extras?.other],
-    ['makers', !says.makers && extras?.makers],
+    ['makers with {n}', !says.makers?.includes('{n}') && extras?.makers],
     ['elsewhere', !says.elsewhere && tools.some((t) => t.elsewhere)],
     ...ORIGINS.map((origin) => [`origin.${origin}`, !says.origin?.[origin] && tools.some((t) => t.origin === origin)]),
   ].filter(([, needed]) => needed).map(([word]) => `extras.words.${word}`);

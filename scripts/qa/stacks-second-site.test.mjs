@@ -115,7 +115,7 @@ test('what makers say of themselves is a list of its own in that part of every s
   const lists = html.match(/<details[^>]* data-makers[^]*?<\/details>/g);
   assert.equal(lists.length, Object.keys(stacks.lab).length);
   for (const domain of Object.keys(stacks.lab)) assert.ok(partOf(html, 'section', `${domain}-record`).includes(lists[0]), domain);
-  assert.match(lists[0], /^<details(?![^>]* open)[^>]*><summary>Makers, in their own words<\/summary>/);
+  assert.match(lists[0], /^<details(?![^>]* open)[^>]*><summary>Makers, in their own words: 2<\/summary>/);
   const [first, second] = lists[0].match(/<li>[^]*?<\/li>/g);
   assert.match(first, /<p><b>Example Instruments<\/b> says its cabinet writes down what it holds\.<\/p>/);
   assert.match(first, /<a href="https:\/\/www\.example\.org\/cabinet"[^>]*>example\.org<\/a>/);
@@ -126,11 +126,21 @@ test('what makers say of themselves is a list of its own in that part of every s
   assert.equal(html.replaceAll(lists[0], ''), plain);
 });
 
+test('the browser checks get the same list of makers as a second site', async () => {
+  // What stands between two elements is not compared.
+  const plain = (html) => html.replace(/ data-astro-cid-\w+(?:="")?/g, '').replace(/>\s+</g, '> <').replace(/> </g, '><');
+  for (const lang of ['en', 'zh']) {
+    const page = await render({}, lang), built = await render({ extras: gaps.makers }, lang), site = sdlSite(lang);
+    assert.equal(plain(gaps.makersPage(page, { ...site.words.ui, lang }, (id) => site.entry(id).href)), plain(built).replace(/ data-gaps(?:="")?/, ''), lang);
+  }
+});
+
 test('a list of makers is refused without its heading, in an unknown part, or with an entry that the site has not', () => {
   const entry = (id) => id === 'lost-lab' ? null : { href: `/${id}`, name: id };
   const site = (change) => () => { const extras = structuredClone(gaps.makers); change(extras); return makeSite({ ...sdlSite('en'), stacks: data, extras, entry }); };
   assert.doesNotThrow(site(() => {}));
   assert.throws(site((e) => { delete e.words.makers; }), /extras\.words\.makers/);
+  assert.throws(site((e) => { e.words.makers = 'Makers'; }), /extras\.words\.makers.*\{n\}/, 'it has to say how many there are');
   assert.throws(site((e) => { e.makers.parts.nonsense = []; }), /nonsense/);
   assert.throws(site((e) => { e.makers.parts.record[0].entry = 'lost-lab'; }), /lost-lab/);
 });

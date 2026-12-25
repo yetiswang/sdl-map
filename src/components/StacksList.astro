@@ -118,7 +118,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
         </details>
       )}{s.makers?.length > 0 && (
         <details class="sk-fold" data-makers>
-          <summary>{extras.words.makers}</summary>
+          <summary>{extras.words.makers.replace('{n}', s.makers.length)}</summary>
           <ul class="sk-items">
             {s.makers.map((m: any) => <li><p><b>{m.name}</b>{m.text && lang !== 'zh' && ' '}{m.text}</p>{m.url && <span class="sk-source"><a href={m.url} target="_blank" rel="noopener">{new URL(m.url).hostname.replace(/^www\./, '')}</a></span>}<span class="sk-map"><span>{t.seeOnMap}</span>{' '}<a href={site.entry(m.entry)!.href}>{m.name}</a></span></li>)}
           </ul>

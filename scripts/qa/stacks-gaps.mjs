@@ -19,9 +19,19 @@ export const extras = { words: { none: NONE, worldwide: 'Worldwide', elsewhere: 
 export const beside = (stacks, words) => ({ ...extras, other: { stacks, words, href: '/worldwide/' } });
 
 /** What two makers say of their own products, one of them by name only. The entries are two of the map. */
-export const makers = { ...extras, words: { ...extras.words, makers: 'Makers, in their own words' }, makers: { checked: '2026-12-25', parts: {
+export const makers = { ...extras, words: { ...extras.words, makers: 'Makers, in their own words: {n}' }, makers: { checked: '2026-12-25', parts: {
   record: [{ entry: 'ecl', name: 'Example Instruments', text: 'says its cabinet writes down what it holds.', url: 'https://www.example.org/cabinet' }, { entry: 'ustc', name: 'Example Machines' }],
 } } };
+
+/** The same in a finished page, for the browser checks. `ui` are the words of its language, `entry` gives the address of an entry in it. A test compares it with the list built from `makers`. */
+export function makersPage(html, ui, entry) {
+  const { checked, parts } = makers.makers, day = new Intl.DateTimeFormat(ui.lang === 'en' ? 'en-GB' : ui.lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(checked));
+  return Object.entries(parts).reduce((page, [part, list]) => {
+    const rows = list.map((m) => `<li><p><b>${m.name}</b>${m.text ? `${ui.lang === 'zh' ? '' : ' '}${m.text}` : ''}</p>${m.url ? `<span class="sk-source"><a href="${m.url}" target="_blank" rel="noopener">${new URL(m.url).hostname.replace(/^www\./, '')}</a></span>` : ''}<span class="sk-map"><span>${ui.seeOnMap}</span> <a href="${entry(m.entry)}">${m.name}</a></span></li>`);
+    const fold = `<details class="sk-fold" data-makers><summary>${makers.words.makers.replace('{n}', list.length)}</summary><ul class="sk-items">${rows.join('')}</ul><p class="sk-checked"><span>${ui.sourceChecked}</span> <time datetime="${checked}">${day}</time></p></details>`;
+    return page.replace(new RegExp(`<section id="[a-z]+-${part}"[^]*?<div class="sk-foot"[^>]*>`, 'g'), (section) => section + fold);
+  }, html);
+}
 
 // Invented tools, one for each origin, in Make for living systems, and an invented lab without an entry.
 const MAKERS = { china: { name: 'Example Instruments', url: 'https://example.org/' }, abroad: { name: 'Example Machines' }, lab: 'authors', unnamed: 'custom' };
