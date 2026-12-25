@@ -2,6 +2,7 @@
 // import no data, no words and no address of their own: each page hands them one `site` object.
 // Only the build reads this file: no script of the page may import it (node:crypto).
 import { createHash } from 'node:crypto';
+import { worldwide } from './tools.js';
 
 /** @typedef {{
  *   stacks: object, words: object, lang: string,
@@ -28,10 +29,13 @@ const REQUIRED = ['stacks', 'words', 'lang', 'head', 'entry', 'suggest', 'csv'];
 export function makeSite(site) {
   const missing = REQUIRED.filter((field) => !site[field]);
   if (missing.length) throw new Error(`The Stacks page needs: ${missing.join(', ')}`);
-  const { stacks: { lab = {}, tools = [], computation = [] }, first, extras } = site;
+  const { stacks, first, extras } = site, { lab = {}, tools = [], computation = [], sources = {} } = stacks;
   if (first && !computation.some((d) => d.id === first)) throw new Error(`The Stacks page cannot open on \`first\`: the data has no sample form "${first}"`);
   const stray = tools.find((t) => t.origin && !ORIGINS.includes(t.origin));
   if (stray) throw new Error(`The tool ${stray.id} has the unknown origin "${stray.origin}"`);
+  const plain = tools.find((t) => t.origin && ['standard', 'format'].includes(t.kind));
+  if (plain) throw new Error(`The tool ${plain.id} is a ${plain.kind}, which has no origin`);
+  for (const { id, elsewhere = [] } of tools) for (const { source } of elsewhere) if (!sources[source]) throw new Error(`The tool ${id} has a use elsewhere whose source is not in the data: ${source}`);
   const says = extras?.words ?? {}, unsaid = [
     ['none', !says.none && Object.values(lab).flat().some((p) => !p.options.length)],
     ['worldwide', !says.worldwide && extras?.other],
@@ -39,6 +43,8 @@ export function makeSite(site) {
     ...ORIGINS.map((origin) => [`origin.${origin}`, !says.origin?.[origin] && tools.some((t) => t.origin === origin)]),
   ].filter(([, needed]) => needed).map(([word]) => `extras.words.${word}`);
   if (unsaid.length) throw new Error(`The data of the Stacks page needs: ${unsaid.join(', ')}`);
+  const { other } = extras ?? {}, nameless = other && Object.entries(lab).flatMap(([domain, parts]) => parts.flatMap((p) => worldwide(stacks, other.stacks, domain, p.id).map((o) => `${domain}-${p.id}-${o.id}`))).filter((id) => !other.words.options?.[id]);
+  if (nameless?.length) throw new Error(`\`extras.other.words.options\` has no name for: ${nameless.join(', ')}`);
   return Object.freeze(site);
 }
 

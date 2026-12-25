@@ -7,6 +7,7 @@
 import StacksFlat from './StacksFlat.astro';
 import StacksMenus from './StacksMenus.astro';
 import StacksList from './StacksList.astro';
+import StackText from './StackText.astro';
 import StackLoop from './StackLoop.astro';
 import StacksSearch from './StacksSearch.astro';
 import { catalogue } from '../scripts/stacks/state.js';
@@ -95,7 +96,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
     <details id="stacks-tools" open>
       <summary>{t.allTools}</summary>
       <div class="sk-letters">
-        {byLetter(stacks).map((g) => <div data-letter={g.letter}><h3>{g.letter}</h3><ul>{g.tools.map((x) => <li><a href={`#tool-${x.id}`} lang="en">{x.name}</a>{x.kind === 'equipment' && <span class="sk-quiet">{t.kindEquipment}</span>}{x.general && <a class="sk-quiet sk-general" href={x.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}</li>)}</ul></div>)}
+        {byLetter(stacks).map((g) => <div data-letter={g.letter}><h3>{g.letter}</h3><ul>{g.tools.map((x) => <li><StackText tag="a" href={`#tool-${x.id}`} text={x.name} site={site} />{x.kind === 'equipment' && <span class="sk-quiet">{t.kindEquipment}</span>}{x.general && <a class="sk-quiet sk-general" href={x.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}</li>)}</ul></div>)}
       </div>
     </details>
     <details id="stacks-check" open>
@@ -232,6 +233,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
   /* What only another view of the page has: one quiet row, in the panel under the last fold. */
   .sk-worldwide { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 9px 0; font-size: 14px; color: var(--ink-2); }
   .sk-last > .sk-worldwide { border-top: 1px solid var(--glass-rule); }
+  .sk-worldwide ul { display: contents; } /* the names wrap in one row with the word */
   .sk-worldwide a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
   .sk-reading { display: grid; gap: 8px; padding: 2px 0 12px; font-size: 13.5px; color: var(--ink-2); }
   .sk .sk-reading > * { margin: 0 !important; padding: 0; font-size: inherit; }

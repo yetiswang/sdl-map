@@ -53,12 +53,12 @@ export const namedIn = (crossing) => [...crossing.standards, ...crossing.today.f
 
 // What a card says where a tool has no use in the chosen sample form. "We found no use"
 // needs a search recorded in the data (`searched`), which may be about closed loops only (`of`).
-// Without one the card only says what it lists, and nothing where a use covers several sample forms.
+// Without one the card only says what it lists, and nothing where a use covers several sample forms or stands under the uses elsewhere.
 export function emptyUse(tool, domain) {
   const search = (scope) => tool.searched?.find((r) => r.scope === scope);
   const labs = search('sdl');
   if (labs) return { says: labs.of === 'loop' ? 'none-in-loop' : 'none-in-labs', ...labs };
-  if (tool.uses.some((u) => u.domain === domain || u.domain === 'several sample forms')) return null;
+  if ([...tool.uses, ...tool.elsewhere ?? []].some((u) => u.domain === domain || u.domain === 'several sample forms')) return null;
   return search(domain) ? { says: 'none-in-form', ...search(domain) } : { says: 'not-listed' };
 }
 

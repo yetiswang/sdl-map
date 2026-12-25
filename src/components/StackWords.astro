@@ -1,0 +1,9 @@
+---
+// Several names in one line, such as software: each in the language of the page where it has a translation.
+import { inLanguage, type Site } from '../scripts/stacks/site.js';
+
+interface Props { names: string[]; site: Site }
+const { names, site } = Astro.props;
+const shown = names.map((name) => inLanguage(site, name));
+---
+{shown.every((n) => n.lang) ? <span lang="en">{names.join(', ')}</span> : <span>{shown.map((n, i) => <Fragment>{i > 0 && ', '}<span lang={n.lang}>{n.text}</span></Fragment>)}</span>}

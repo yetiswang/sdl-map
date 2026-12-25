@@ -13,7 +13,7 @@ import StackText from './StackText.astro';
 import StackUse from './StackUse.astro';
 import StackLoop from './StackLoop.astro';
 import { emptyUse } from '../scripts/stacks/tools.js';
-import type { Site } from '../scripts/stacks/site.js';
+import { inLanguage, type Site } from '../scripts/stacks/site.js';
 
 interface Props { tool: any; site: Site; domains: string[]; day: (iso: string) => string }
 const { tool, site, domains, day } = Astro.props;
@@ -26,12 +26,13 @@ const labs = tool.searched?.find((r: any) => r.scope === 'sdl');
 const empty = labs ? [] : domains.flatMap((d) => { const says = emptyUse(tool, d); return says ? [{ d, ...says }] : []; });
 const found = empty.filter((e) => e.says === 'none-in-form'), unlisted = empty.filter((e) => e.says === 'not-listed').map((e) => e.d);
 const years = (search: any) => t.searchYears.replace('{years}', `${search.from}\u2013${search.to}`);
+// `data-english` is the English name where the title is translated, for the search.
 // Who makes it, or what it is: beside its name in the lists of the panel.
 const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : maker === 'custom' ? t.customShort : maker.name;
 const origin = tool.origin && (site.extras as any).words.origin[tool.origin];
 ---
-<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-maker={maker?.name ? '' : undefined} data-origin={origin} class="sk-tool">
-  <h3><span data-title lang="en">{tool.name}</span></h3>
+<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-english={inLanguage(site, tool.name).lang ? undefined : tool.name} data-maker={maker?.name ? '' : undefined} data-origin={origin} class="sk-tool">
+  <h3><StackText tag="span" data-title="" text={tool.name} site={site} /></h3>
   <div class="sk-lead"><StackText text={tool.what} own={tool.what_zh} site={site} /></div>
   <div class="sk-card">
     <p class="sk-tool-links"><span class="sk-tag">{kinds[tool.kind]}</span>{tool.official && <a href={tool.official} target="_blank" rel="noopener">{t.officialPage}</a>}{tool.general && <a class="sk-general" href={tool.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}{maker && (

@@ -1,10 +1,13 @@
 ---
 // Names of tools and standards as small buttons. Each is a link to its card, so
 // it works without JavaScript too.
-interface Props { tools: { id: string; name: string }[] }
-const { tools } = Astro.props;
+import StackText from './StackText.astro';
+import type { Site } from '../scripts/stacks/site.js';
+
+interface Props { tools: { id: string; name: string }[]; site: Site }
+const { tools, site } = Astro.props;
 ---
-<ul class="sk-names">{tools.map((x) => <li><a class="sk-pill" href={`#tool-${x.id}`} lang="en">{x.name}</a></li>)}</ul>
+<ul class="sk-names">{tools.map((x) => <li><StackText tag="a" class="sk-pill" href={`#tool-${x.id}`} text={x.name} site={site} /></li>)}</ul>
 
 <style is:global>
   .sk .sk-names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

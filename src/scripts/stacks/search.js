@@ -26,18 +26,19 @@ const root = globalThis.document?.querySelector('#stacks-search');
 if (root) {
   const [input, list, none, count, says] = ['input', 'ul', '[data-none]', '[data-count]', '[data-says]'].map((sel) => root.querySelector(sel));
   let items, found = [], at = -1;
+  const langOf = (node) => node.lang && { lang: node.lang }; // none on a translated text
   const read = () => [...document.querySelectorAll('#stacks-list .sk-tool')].map((card) => ({
-    id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent, whatLang: card.querySelector('.sk-lead p').lang,
-    more: [card.dataset.aka ?? '', card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
+    id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent, nameLang: langOf(card.querySelector('[data-title]')), whatLang: langOf(card.querySelector('.sk-lead p')),
+    more: [card.dataset.english ?? '', card.dataset.aka ?? '', card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
   }));
   const mark = (next) => {
     at = next;
     [...list.children].forEach((row, i) => row.setAttribute('aria-selected', i === at));
     if (at < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', list.children[at].id);
   };
-  const row = ({ name, what, whatLang }, i) => {
+  const row = ({ name, what, nameLang, whatLang }, i) => {
     const li = Object.assign(document.createElement('li'), { id: `stacks-found-${i}`, role: 'option' });
-    li.append(Object.assign(document.createElement('b'), { lang: 'en', textContent: name }), ' ', Object.assign(document.createElement('span'), { textContent: what, ...(whatLang && { lang: whatLang }) }));
+    li.append(Object.assign(document.createElement('b'), { textContent: name, ...nameLang }), ' ', Object.assign(document.createElement('span'), { textContent: what, ...whatLang }));
     return li;
   };
   const show = (next) => {

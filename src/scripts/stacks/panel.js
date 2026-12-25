@@ -140,7 +140,7 @@ export function createPanel(panel, list, { opened }) {
   function rows(ids) {
     return ids.length > 0 && make('ul', { className: 'sk-rows' }, ...ids.map((id) => {
       const card = listItem(`tool-${id}`);
-      return make('li', {}, make('a', { href: `#tool-${id}`, lang: 'en', textContent: $('[data-title]', card).textContent }), who(card.dataset));
+      return make('li', {}, make('a', { href: `#tool-${id}`, ...said($('[data-title]', card)) }), who(card.dataset));
     }));
   }
   const placed = (groups) => [['inside'], ['unstated', words.placeUnstated], ['apart', words.placeApart]].filter(([place]) => groups[place]?.length)

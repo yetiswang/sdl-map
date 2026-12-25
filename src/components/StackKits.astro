@@ -3,16 +3,18 @@
 // workflow comes first; the rest stands under a label that says where it was used.
 // The panel builds its own rows from it (panel.js).
 import StackNames from './StackNames.astro';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { kits: any[]; words: any }
-const { kits, words } = Astro.props;
+interface Props { kits: any[]; site: Site }
+const { kits, site } = Astro.props;
+const words = site.words as any;
 const rest = [['unstated', words.ui.placeUnstated], ['apart', words.ui.placeApart]];
 ---
 {kits.map((k) => (
   <div class="sk-kit" data-kit={k.kit}>
     <h4>{words.kits[k.kit]}</h4>
-    {k.inside.length > 0 && <StackNames tools={k.inside} />}
-    {rest.map(([id, label]) => k[id].length > 0 && <div data-ran={id}><p class="sk-quiet">{label}</p><StackNames tools={k[id]} /></div>)}
+    {k.inside.length > 0 && <StackNames tools={k.inside} site={site} />}
+    {rest.map(([id, label]) => k[id].length > 0 && <div data-ran={id}><p class="sk-quiet">{label}</p><StackNames tools={k[id]} site={site} /></div>)}
   </div>
 ))}
 

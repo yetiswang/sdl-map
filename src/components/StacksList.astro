@@ -68,7 +68,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
       {s.computation && <Fragment><p>{t.computationMeans}</p><p>{t.computationWays}</p></Fragment>}
       {s.id === 'between' && <p><span>{t.networkSubheading}</span><StackSource id={stacks.networkSource} site={site} /></p>}
     </div>
-    <div class="sk-named">{s.tools.length + s.kits.length > 0 && <Fragment><p class="sk-quiet">{s.kits.length ? t.toolsEquipment : t.toolsStandards}</p>{s.tools.length > 0 && <StackNames tools={s.tools} />}<StackKits kits={s.kits} words={words} /></Fragment>}</div>
+    <div class="sk-named">{s.tools.length + s.kits.length > 0 && <Fragment><p class="sk-quiet">{s.kits.length ? t.toolsEquipment : t.toolsStandards}</p>{s.tools.length > 0 && <StackNames tools={s.tools} site={site} />}<StackKits kits={s.kits} site={site} /></Fragment>}</div>
     {s.computation && <div class="sk-computation"><StacksComputation domain={s.computation} site={site} day={day} /></div>}
     {s.domain && !s.items.length && <p class="sk-used-empty" data-none>{extras.words.none}</p>}
     {s.items.map((o: any) => (
@@ -97,11 +97,11 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
         {o.tools.length > 0 && (
           <details class="sk-fold">
             <summary>{t.toolsNamed}</summary>
-            <StackNames tools={toolsNamed(stacks, o.tools)} />
+            <StackNames tools={toolsNamed(stacks, o.tools)} site={site} />
           </details>
         )}
         {o.standards.length > 0 && <h4>{t.toolsStandards}</h4>}
-        {o.standards.length > 0 && <StackNames tools={toolsNamed(stacks, o.standards)} />}
+        {o.standards.length > 0 && <StackNames tools={toolsNamed(stacks, o.standards)} site={site} />}
         {o.checked && <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={o.checked}>{day(o.checked)}</time></p>}
       </article>
     ))}
@@ -115,7 +115,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
           </ul>
           <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={oldest(stacks.announced)}>{day(oldest(stacks.announced))}</time></p>
         </details>
-      )}{s.others?.length > 0 && <p class="sk-worldwide" data-worldwide><span>{extras.words.worldwide}</span>{s.others.map(({ id }: any) => <Fragment>{' '}<a href={`${extras.other.href}#${s.id}-${id}`}>{extras.other.words.options[`${s.id}-${id}`]}</a></Fragment>)}</p>}
+      )}{s.others?.length > 0 && <div class="sk-worldwide" data-worldwide><span>{extras.words.worldwide}</span><ul role="list">{s.others.map(({ id }: any) => <li><a href={`${extras.other.href}#${s.id}-${id}`}>{extras.other.words.options[`${s.id}-${id}`]}</a></li>)}</ul></div>}
     </div>
   </section>
 ))}

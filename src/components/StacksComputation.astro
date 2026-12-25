@@ -5,10 +5,11 @@
 // for this sample form. Part of the plain list; the panel shows clones of it.
 import StackSource from './StackSource.astro';
 import StackText from './StackText.astro';
+import StackWords from './StackWords.astro';
 import StackAlso from './StackAlso.astro';
 import { splitLayer, otherForms, namedByLab } from '../scripts/stacks/computation.js';
 import { loopPapers, inLoop } from '../scripts/stacks/tools.js';
-import { inLanguage, nameOf, shortOf, type Site } from '../scripts/stacks/site.js';
+import { nameOf, shortOf, type Site } from '../scripts/stacks/site.js';
 
 interface Props { domain: any; site: Site; day: (iso: string) => string }
 const { domain, site, day } = Astro.props;
@@ -24,7 +25,7 @@ const layers = [...domain.layers].reverse().map((l: any) => {
     { name: t.reportedLab, id: 'reported', items: split.reported },
     ...(split.field.length ? [{ name: t.usedField, id: 'field', items: split.field }] : []),
   ];
-  return { ...l, groups, names: groups.flatMap((g: any) => g.items).map((i: any) => inLanguage(site, i.name)) };
+  return { ...l, groups, names: groups.flatMap((g: any) => g.items).map((i: any) => i.name) };
 });
 const loops = loopPapers(stacks);
 const paper = (e: any, loop: boolean) => ({ ...shortOf(site, e), 'data-year': stacks.sources[e.source].year, 'data-loop': loop ? '' : undefined });
@@ -43,7 +44,7 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
         <StackText text={e.text} own={e.text_zh} site={site} />
         <StackSource id={e.source} site={site} role={judged(e) ? t.rolePaper : undefined}>{e.form !== domain.id && <StackText tag="span" class="sk-form" text={e.form} site={site} />}</StackSource>
         <StackAlso item={e} site={site} />
-        {e.software.length > 0 && <div class="sk-quiet"><span>{t.softwareNamed}</span>{' '}<span lang="en">{e.software.join(', ')}</span></div>}
+        {e.software.length > 0 && <div class="sk-quiet"><span>{t.softwareNamed}</span>{' '}<StackWords names={e.software} site={site} /></div>}
       </li>
     ))}
   </ul>
@@ -58,7 +59,7 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
 <div class="sk-layers">
   {layers.map((l: any) => (
     <details data-layer={l.id} data-empty={l.items.length ? undefined : ''}>
-      <summary><b>{words.layers[l.id]}</b>{l.items.length ? (l.names.every((n: any) => n.lang) ? <span lang="en">{l.names.map((n: any) => n.text).join(', ')}</span> : <span>{l.names.map((n: any, i: number) => <Fragment>{i > 0 && ', '}<span lang={n.lang}>{n.text}</span></Fragment>)}</span>) : <span>{t.noSource}</span>}</summary>
+      <summary><b>{words.layers[l.id]}</b>{l.items.length ? <StackWords names={l.names} site={site} /> : <span>{t.noSource}</span>}</summary>
       <p class="sk-quiet">{words.layerTexts[l.id]}</p>
       {l.items.length > 0 && l.groups.map((g: any) => (
         <div data-split={g.id ?? ''}>

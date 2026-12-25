@@ -57,6 +57,12 @@ test('a site is refused by name when its data needs something that is missing', 
   assert.throws(site({ extras: { ...gaps.beside(stacks, {}), words: { none: 'x' } } }), /extras\.words\.worldwide/);
   full.tools.at(-1).origin = 'moon';
   assert.throws(site({ stacks: full, extras: gaps.extras }), new RegExp(`${full.tools.at(-1).id}.*moon`));
+  const broken = (id, change) => { const d = gaps.labelled(stacks); Object.assign(d.tools.find((t) => t.id === id), change); return site({ stacks: d, extras: gaps.extras }); };
+  for (const kind of ['standard', 'format']) assert.throws(broken('example-open', { kind }), new RegExp(`example-open.*${kind}.*origin`));
+  assert.throws(broken('example-lab', { elsewhere: [{ domain: 'films', text: 'x', source: 'lost-paper' }] }), /example-lab.*lost-paper/);
+  const { ['living-record-lab-database']: gone, ...options } = sdlSite('en').words.options;
+  assert.throws(site({ stacks: data, extras: gaps.beside(stacks, { options }) }), /living-record-lab-database/);
+  assert.doesNotThrow(site({ extras: gaps.beside(stacks, { options }) }), 'only the options of the line need a name');
 });
 
 // ---- The page with extras ----
@@ -93,19 +99,38 @@ test('a lab without an entry stands beside its paper, without a link', async () 
 
 test('one line names what only the other view has, in an empty part too, and links there', () => {
   for (const part of ['record', 'make']) {
-    const [line, ...more] = partOf(extended, 'section', `living-${part}`).match(/<p[^>]* data-worldwide[^]*?<\/p>/g);
+    const [line, ...more] = partOf(extended, 'section', `living-${part}`).match(/<div[^>]* data-worldwide[^]*?<\/div>/g);
     assert.equal(more.length, 0);
     const missing = worldwide(cutWhole, whole, 'living', part);
     assert.ok(missing.length);
     assert.deepEqual([...line.matchAll(/<a href="([^"]*)">([^<]*)</g)].map(([, href, name]) => [href, name]), missing.map(({ id }) => [`/worldwide/#living-${part}-${id}`, en.options[`living-${part}-${id}`]]));
     assert.match(line, />Worldwide</);
+    assert.equal(line.match(/<ul[^>]*>(?:<li><a [^>]*>[^<]*<\/a><\/li>)+<\/ul>/)?.[0].match(/<li>/g).length, missing.length, 'a list, so that the names do not run together');
   }
   assert.equal(count(extended, 'data-worldwide'), 2);
 });
 
 test('without extras the page shows none of this', async () => {
+  const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-says-more="/];
+  const folded = (html) => html.match(/<article id="tool-[^]*?<\/article>/g).filter((card) => card.includes('<details'));
   const html = await render();
-  for (const what of ['sk-origin', 'data-origin', 'data-lab', 'data-worldwide', 'data-says-more', WORDS.elsewhere, WORDS.worldwide, ...Object.values(WORDS.origin)]) assert.ok(!html.includes(`${what}"`) && !html.includes(`>${what}<`), what);
+  assert.deepEqual(marks.filter((mark) => mark.test(html)), []);
+  assert.deepEqual(folded(html), []);
+  // The same patterns find each of them where the site asks for it.
+  const asked = await render({ stacks: cutWhole, extras: gaps.beside(whole, sdlSite('zh').words), translate: () => '\u8bd1' }, 'zh');
+  assert.deepEqual(marks.filter((mark) => !mark.test(asked)), []);
+  assert.equal(folded(asked).length, 5);
+});
+
+test('a card does not say that a sample form is not listed when a use elsewhere is of that form', async () => {
+  const unlisted = (html) => partOf(html, 'article', 'tool-example-china').match(/ data-unlisted="([^"]*)"/)?.[1].split(' ') ?? [];
+  assert.deepEqual(unlisted(extended), Object.keys(stacks.lab).filter((d) => !['living', 'films'].includes(d)));
+  const own = structuredClone(whole), tool = own.tools.find((t) => t.id === 'example-china');
+  tool.elsewhere[0].domain = 'several sample forms';
+  assert.deepEqual(unlisted(await render({ stacks: own, extras: gaps.extras })), []);
+  // A search that found nothing in films is not repeated above a use in films either.
+  Object.assign(tool, { searched: [{ scope: 'films', from: 2024, to: 2026, date: '2026-12-25' }] }).elsewhere[0].domain = 'films';
+  assert.doesNotMatch(partOf(await render({ stacks: own, extras: gaps.extras }), 'article', 'tool-example-china'), / data-no-use="films"/);
 });
 
 // ---- Translated texts ----
@@ -162,4 +187,18 @@ test('untranslated texts beside translated ones stay marked as English', async (
   assert.ok(html.includes(`<p lang="en">${first.text}</p>`));
   assert.ok(html.includes(`<span><b lang="en">${item.name}.</b> \u8bd1\u6587</span>`), 'a name before a translated sentence');
   assert.match(html, new RegExp(`<p><a href="#tool-${today.tool}" lang="en"><b>${today.name}</b></a><b>.</b> \u8bd1\u6587</p>`));
+});
+
+test('a name that is a description is translated everywhere, and its English stays for the search', async () => {
+  const [NAME, CODE] = ['\u81ea\u5236\u5de5\u5177', '\u81ea\u5236\u4ee3\u7801'], own = structuredClone(whole), used = own.computation[0].used.find((u) => u.software.length > 1), other = used.software[1];
+  used.software[0] = 'Example in-house code';
+  const translate = (english) => ({ 'Example lab': NAME, 'Example in-house code': CODE })[english];
+  const html = await render({ stacks: own, extras: gaps.extras, translate }, 'zh');
+  assert.doesNotMatch(html, />Example (lab|in-house code)[<,]/);
+  assert.match(html, new RegExp(`<article id="tool-example-lab"[^>]* data-english="Example lab"`));
+  assert.ok(partOf(html, 'article', 'tool-example-lab').includes(`<span data-title>${NAME}</span>`));
+  assert.ok(html.includes(`<a class="sk-pill" href="#tool-example-lab">${NAME}</a>`), 'among the names of a part');
+  assert.ok(html.includes(`<li><a href="#tool-example-lab">${NAME}</a>`), 'in the list A to Z');
+  assert.ok(html.includes(`<span><span>${CODE}</span>, <span lang="en">${other}</span>`), 'software of a paper');
+  assert.equal(count(html, ' data-english="'), 1, 'only where the name is translated');
 });
