@@ -63,12 +63,13 @@ export const given = ({ form = 'films' }, part, option) => !data || data[form]?.
 /** Whether a tube may lead there. */
 export const byTube = (measure) => measure === 'covered' || BY_TUBE.includes(measure);
 
-/** Leaves only what is in the data of this site. Called once, before a room is built. */
-export function restrictTo(lab) {
+/** Leaves only what is in the data of this site (`lab` and `shown` of its catalogue, state.js). Called once, before a room is built. */
+export function restrictTo({ lab, shown }) {
   data = lab;
   for (const [form, room] of Object.entries(ROOMS)) {
     const ids = (part) => lab[form]?.[part] ?? [], varied = VARIETIES[form];
-    const begin = (part, list) => { room[part] = list.includes(room[part]) ? room[part] : ids(part).find((o) => list.includes(o)) ?? 'covered'; };
+    // The marked option, on which a click opens the part; where that cannot stand in the whole room, another one.
+    const begin = (part, list) => { room[part] = [shown[form]?.[part], room[part], ...ids(part)].find((o) => list.includes(o)) ?? 'covered'; };
     // Measured inside Make, or for a film in line with it, Measure has left its place: only a choice shows that.
     begin('measure', ids('measure').filter((o) => o !== INSIDE[form]?.[0] && !(form === 'films' && o === 'inline')));
     for (const [part, all] of Object.entries(varied)) {

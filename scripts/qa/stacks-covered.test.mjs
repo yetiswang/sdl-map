@@ -15,16 +15,18 @@ import { catalogue } from '../../src/scripts/stacks/state.js';
 import { cut } from './stacks-gaps.mjs';
 
 const stacks = JSON.parse(readFileSync(new URL('../../src/data/sdl_stacks.json', import.meta.url), 'utf8'));
-const full = catalogue(stacks).lab, cutLab = catalogue(cut(stacks)).lab;
+const whole = catalogue(stacks), full = whole.lab, cutLab = catalogue(cut(stacks)).lab;
 const FORMS = Object.keys(full), PARTS = Object.keys(full.films), CENTRE = ['run', 'record', 'connect'];
 const before = structuredClone({ ROOMS, VARIETIES });
 const idsIn = (lab, domain, part) => lab[domain][part];
 /** The data with some lists of options replaced: { living: { make: [] } }. */
 const having = (lists) => Object.fromEntries(FORMS.map((form) => [form, { ...full[form], ...lists[form] }]));
 const EMPTY = having(Object.fromEntries(FORMS.map((form) => [form, Object.fromEntries(PARTS.map((part) => [part, []]))])));
-function restrict(data) {
+/** What the catalogue marks where only options were taken out: the mark of this site, else the first one left. */
+const marks = (lab) => Object.fromEntries(FORMS.map((form) => [form, Object.fromEntries(PARTS.map((part) => [part, lab[form][part].includes(whole.shown[form][part]) ? whole.shown[form][part] : lab[form][part][0] ?? null]))]));
+function restrict(data, shown = marks(data)) {
   for (const form of FORMS) { Object.assign(ROOMS[form], before.ROOMS[form]); Object.assign(VARIETIES[form], structuredClone(before.VARIETIES[form])); }
-  restrictTo(data);
+  restrictTo({ lab: data, shown });
 }
 const plain = () => new three.MeshBasicMaterial();
 const materials = { colour: () => new three.Color(), glowOf: () => 1, of: plain, glow: plain, glass: plain, beam: (part, role, { uniforms, ...shader }) => new three.ShaderMaterial({ ...shader, uniforms: { color: { value: new three.Color() }, on: { value: 1 }, ...uniforms } }), focus() {}, hover() {}, pixels() {}, step: () => false };
@@ -68,6 +70,35 @@ test('the room begins with and shows only what is in the data', () => {
   restrict(full);
   assert.deepEqual({ ROOMS, VARIETIES }, before, 'the whole data changes nothing');
   assert.ok(FORMS.every((form) => !COVERED[form].size));
+});
+
+test('the room begins with the option that the page opens', () => {
+  // Another mark than that of this site, and no mark at all while the option of this site is there but not the first.
+  const marked = (form, part, change) => {
+    const data = structuredClone(stacks), p = data.lab[form].find((q) => q.id === part);
+    p.options = change(p.options.map(({ shown, ...option }) => option));
+    return catalogue(data);
+  };
+  const stands = (form, part, id) => part === 'measure' ? !['during', 'in-vessel', ...(form === 'films' ? ['inline'] : [])].includes(id) : before.VARIETIES[form][part].includes(id) && !(part === 'move' && id === 'vacuum');
+  let looked = 0;
+  for (const form of FORMS) for (const part of Object.keys(ROOMS.films)) {
+    const own = before.ROOMS[form][part], others = full[form][part].filter((id) => id !== own && stands(form, part, id));
+    const cats = others.flatMap((other) => [
+      marked(form, part, (options) => options.map((o) => ({ ...o, ...(o.id === other && { shown: true }) }))),
+      marked(form, part, (options) => options.toSorted((a, b) => (b.id === other) - (a.id === other))),
+    ]);
+    for (const cat of cats) {
+      restrict(cat.lab, cat.shown);
+      assert.notEqual(cat.shown[form][part], own);
+      assert.equal(ROOMS[form][part], cat.shown[form][part], `${form} ${part}`);
+      const { [part]: _, ...rest } = ROOMS[form], { [part]: __, ...usual } = before.ROOMS[form];
+      // Without an instrument in line a tube has nowhere to lead, so another way may stand there.
+      if (part === 'measure' && usual.move === 'tubing') { delete rest.move; delete usual.move; }
+      assert.deepEqual(rest, usual, `${form} ${part}: the other parts begin as marked`);
+      looked++;
+    }
+  }
+  assert.ok(looked > 100, `${looked} marks`);
 });
 
 test('a lab with nothing in it runs four whole rounds, in every sample form', () => {

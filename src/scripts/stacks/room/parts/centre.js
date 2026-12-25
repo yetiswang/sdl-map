@@ -56,7 +56,7 @@ export function buildCentre(kit) {
     const message = !isCovered(kit.room, 'connect') && MESSAGES.find(([to, from]) => !isCovered(kit.room, to) && t > from && t < from + 1.25 && !(to === 'measure' && !cableMeshes.measure.visible));
     for (const name of STEPS) {
       let n = 0;
-      if (message && message[2] === name) for (let i = 0; i < 6; i++) {
+      if (message?.[2] === name) for (let i = 0; i < 6; i++) {
         const f = (t - message[1]) / 1.05 - i * 0.035;
         if (f > 0 && f < 1) messages[name].set(n++, CABLES[message[0]].getPoint(ease(f), spot).setY(0.1), 0.075 - i * 0.008);
       }

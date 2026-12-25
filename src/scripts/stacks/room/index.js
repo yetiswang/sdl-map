@@ -34,7 +34,7 @@ const quiet = () => new Promise((done) => { if (window.requestIdleCallback) requ
 
 /**
  * @returns the room, or null when WebGL is not available. `onLost` is called when a room that ran is gone for good.
- * `only`: the ids of the options that the room may show, for a site whose data has gaps (looks.js).
+ * `only`: the catalogue (state.js) whose options alone the room may show, for a site whose data has gaps (looks.js).
  */
 export async function createRoom(stageElement, { onLost, only }) {
   const canvas = stageElement.querySelector('#stacks-canvas'), scene = canvas.parentElement, frame = scene.parentElement, pauseButton = stageElement.querySelector('#stacks-pause'), soundButton = stageElement.querySelector('#stacks-sound'), row = stageElement.querySelector('#stacks-labels');
