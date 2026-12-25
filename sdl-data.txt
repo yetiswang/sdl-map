@@ -35,7 +35,7 @@ Korea 500 SDL Initiative — MOTIE AI+R&D Strategy
   Seoul, Korea
   domain: cross-domain · maturity: concept · ai: strong · since: 2024 · investment: —
   MOTIE's October 2024 AI+R&D Strategy commits Korea to 500 autonomous laboratories by 2030 across nanomaterials, catalysis, organic chemistry, and bioengineering.
-  https://www.motie.go.kr/en/main.do
+  https://english.motir.go.kr/
 
 MARVEL-AI — A*STAR IMRE · METI, EnterpriseSG, EDB, NRF
   Singapore, Singapore
@@ -185,7 +185,7 @@ MINERVA (BAM) — BAM Berlin (Ruehle junior research group)
   Berlin, Germany
   domain: materials · maturity: operational · ai: strong · since: 2025 · investment: —
   BAM's modular robotic platform (Rühle group) for synthesis, purification, and in-line characterisation of nano- and advanced materials (seven materials across five classes), with ELN/LIMS integration via OpenBIS.
-  https://www.bam.de/Content/EN/Standard-Articles/About-us/Jobs-and-Careers/Young-Science/project-group-ruehle-self-driving-lab-advanced-materials.html
+  https://doi.org/10.1021/acsnano.4c17504
 
 Shenzhen Synthetic Biology Infrastructure — CAS SIAT
   Shenzhen, China
@@ -291,13 +291,13 @@ CMU Cloud Lab — Carnegie Mellon
   Pittsburgh, USA
   domain: cross-domain · maturity: operational · ai: partial · since: 2021 · investment: $40M (CMU, cloud lab build)
   Remote-access 24/7 facility with 200+ instruments letting researchers anywhere design and run autonomous chemistry, biology, and materials experiments.
-  https://cloudlab.cmu.edu/
+  https://www.cmu.edu/mcs/research/cloud-lab/index.html
 
 Coscientist — CMU (Gomes Group)
   Pittsburgh, USA
   domain: chemistry · maturity: operational · ai: strong · since: 2023 · investment: —
   LLM-driven agent from Gabe Gomes' group that reads literature, plans syntheses, and controls liquid-handling robots from natural-language prompts.
-  https://www.cmu.edu/chemistry/news/2023/1220_ai-coscientist-automates-discovery.html
+  https://www.cmu.edu/news/stories/archives/2023/december/cmu-designed-artificially-intelligent-coscientist-automates-scientific-discovery
 
 Abolhasani Lab — NC State
   Raleigh, USA
