@@ -6,10 +6,11 @@
 import StackGlyph from './StackGlyph.astro';
 import StacksPlates from './StacksPlates.astro';
 import StacksCrossings from './StacksCrossings.astro';
-import stacks from '../data/sdl_stacks.json';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { words: any }
-const { words } = Astro.props;
+interface Props { site: Site }
+const { site } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
 
 type Place = { x: number; y: number };
 const at = (x: number, y: number): Place => ({ x, y });
@@ -62,7 +63,7 @@ const mini = [[-42, -22, 'decide'], [42, -22, 'make'], [42, 22, 'measure'], [-42
         {L.arrows.map(([x, y, turn, step]) => <g class="fl-arrow" transform={`translate(${x} ${y}) rotate(${turn})`}><rect x="-27" y="-10" width="54" height="20" /><path class={`is-${step}`} d="M-20 -7L-12 0L-20 7M-4 -7L4 0L-4 7M12 -7L20 0L12 7" /></g>)}
         {ORDER.map((id) => <g data-part={id} transform={`translate(${(L.parts as any)[id].x} ${(L.parts as any)[id].y})`}><StackGlyph part={id} /></g>)}
       </svg>
-      <svg class={`fl fl-${kind}`} data-drawing="computation" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true"><StacksPlates kind={kind as 'wide' | 'tall'} /></svg>
+      <svg class={`fl fl-${kind}`} data-drawing="computation" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true"><StacksPlates site={site} kind={kind as 'wide' | 'tall'} /></svg>
       <svg class={`fl fl-${kind}`} data-drawing="between" viewBox={`0 0 ${L.w} ${L.h}`} aria-hidden="true">
         {L.links.map((d) => <path class="fl-link" d={d} />)}
         {L.labs.map((p) => (
@@ -102,8 +103,8 @@ const mini = [[-42, -22, 'decide'], [42, -22, 'make'], [42, 22, 'measure'], [-42
       return <button type="button" data-part={id} class:list={['sk-label', { above, 'is-step': STEPS[id] }]} style={style}>{STEPS[id] && <i class={`sk-dot is-${STEPS[id]}`} aria-hidden="true"></i>}<span>{words.parts[id]}</span></button>;
     })}
   </div>
-  <StacksPlates words={words} />
-  <StacksCrossings words={words} />
+  <StacksPlates site={site} />
+  <StacksCrossings site={site} />
 </div>
 
 <style is:global>

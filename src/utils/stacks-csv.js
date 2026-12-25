@@ -5,8 +5,8 @@ import { inLoop, loopPapers, abstractOnly } from '../scripts/stacks/tools.js';
 export const COLUMNS = ['view', 'sample form', 'part or layer', 'question', 'about it', 'option', 'other names', 'description', 'in short', 'example', 'sample', 'closed loop', 'made or used',
   'tools', 'equipment', 'kind of tool', 'general purpose', 'maker', 'official page', 'source', 'kind of source', 'read', 'year', 'link', 'second source', 'on the map', 'last checked'];
 
-/** One object per row. `words` are the English texts of the page, `labs` the entries of the map. */
-export function rows({ lab, computation, crossings, announced, tools, networkSource, sources }, words, labs) {
+/** One object per row. `words` are the English texts of the page, `labs` the entries of the map, `entryUrl` the address of one. */
+export function rows({ lab, computation, crossings, announced, tools, networkSource, sources }, words, labs, entryUrl) {
   const t = words.ui, loops = loopPapers({ tools, computation }), short = new Set(abstractOnly(sources));
   const names = (found) => found.map((x) => x.name).join('; ');
   const split = (found) => ({ tools: names(found.filter((x) => x.kind !== 'equipment')), equipment: names(found.filter((x) => x.kind === 'equipment')) });
@@ -14,7 +14,7 @@ export function rows({ lab, computation, crossings, announced, tools, networkSou
     const { label, url, year, kind, entries = [], checked } = sources[key];
     return {
       source: label, 'kind of source': { maker: t.makerPage, abstract: t.abstract, official: t.officialPage }[kind] ?? kind, read: short.has(key) ? 'abstract only' : '', link: url, year: ['official', 'maker', 'standard'].includes(kind) ? '' : year,
-      'on the map': entries.map((id) => `${labs.find((l) => l.id === id).name} (https://sdl-map.discoverylabs.nl/entry/${id}/)`).join('; '), 'last checked': checked,
+      'on the map': entries.map((id) => `${labs.find((l) => l.id === id).name} (${entryUrl(id)})`).join('; '), 'last checked': checked,
     };
   };
   // Criticism, a correction, or what it is about, with its link.

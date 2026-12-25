@@ -4,27 +4,28 @@
 // without JavaScript this list is the page.
 // The panel is shorter: the short texts (`question`, `short`), and what it needs to put things in order, stand
 // in data attributes beside the full sentences, in the language of the page where it has them (`data-translated`). Where a short text is missing, the panel shows the full one.
-import stacks from '../data/sdl_stacks.json';
 import StackSource from './StackSource.astro';
 import StackNames from './StackNames.astro';
 import StackKits from './StackKits.astro';
 import StackTool from './StackTool.astro';
 import StacksComputation from './StacksComputation.astro';
 import { saysMore, toolsFor, toolsNamed, equipmentFor, namedInPapers, loopPapers, inLoop } from '../scripts/stacks/tools.js';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { lang: string; words: any }
-const { lang, words } = Astro.props;
+interface Props { site: Site }
+const { site } = Astro.props;
+const { lang } = site;
+const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
-const prefix = lang === 'en' ? '/' : `/${lang}/`;
 const cards = toolsNamed(stacks, stacks.tools.map((x) => x.id));
 
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' });
 const day = (iso: string) => date.format(new Date(iso));
 // A group of sources is as old as its oldest check.
-const oldest = (items: { source: string }[]) => items.map((i) => (stacks.sources as any)[i.source].checked).sort()[0];
+const oldest = (items: { source: string }[]) => items.map((i) => stacks.sources[i.source].checked).sort()[0];
 
 const loops = loopPapers(stacks);
-const paper = (e: any) => ({ 'data-short': e.short, 'data-year': (stacks.sources as any)[e.source].year, 'data-loop': inLoop(e, loops) ? '' : undefined });
+const paper = (e: any) => ({ 'data-short': e.short, 'data-year': stacks.sources[e.source].year, 'data-loop': inLoop(e, loops) ? '' : undefined });
 const option = (section: string, part: string, o: any) => ({
   id: `${section}-${o.id}`, short: words.shorts?.[`${section}-${o.id}`] ?? o.short, translated: !!words.shorts?.[`${section}-${o.id}`], longer: saysMore(o.text, o.short), cited: namedInPapers(stacks, part, o), title: words.options[`${section}-${o.id}`], text: o.text, checked: o.checked,
   today: [], examples: o.examples, tools: o.tools, standards: [], crossing: false,
@@ -53,10 +54,10 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
     <div class="sk-lead">
       {s.lead && <p lang="en">{s.lead}</p>}
       {s.computation && <Fragment><p>{t.computationMeans}</p><p>{t.computationWays}</p></Fragment>}
-      {s.id === 'between' && <p><span>{t.networkSubheading}</span><StackSource id={stacks.networkSource} t={t} prefix={prefix} /></p>}
+      {s.id === 'between' && <p><span>{t.networkSubheading}</span><StackSource id={stacks.networkSource} site={site} /></p>}
     </div>
     <div class="sk-named">{s.tools.length + s.kits.length > 0 && <Fragment><p class="sk-quiet">{s.kits.length ? t.toolsEquipment : t.toolsStandards}</p>{s.tools.length > 0 && <StackNames tools={s.tools} />}<StackKits kits={s.kits} words={words} /></Fragment>}</div>
-    {s.computation && <div class="sk-computation"><StacksComputation domain={s.computation} words={words} prefix={prefix} day={day} /></div>}
+    {s.computation && <div class="sk-computation"><StacksComputation domain={s.computation} site={site} day={day} /></div>}
     {s.items.map((o: any) => (
       <article id={o.id} data-address={o.id} data-short={o.short} data-translated={o.translated ? '' : undefined} data-longer={o.longer ? '' : undefined} data-cited={o.cited && JSON.stringify(o.cited)}>
         <h3>{o.title}</h3>
@@ -65,7 +66,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
         {o.today.length > 0 && (
           <ul class="sk-items" data-today>
             {o.today.map((n: any) => (
-              <li data-short={n.short}><p lang="en">{n.tool ? <a href={`#tool-${n.tool}`}><b>{n.name}</b></a> : <b>{n.name}</b>}<b>.</b>{` ${n.text}`}</p><StackSource id={n.source} t={t} prefix={prefix}>{form(n, s.domain) && <span class="sk-form" lang="en">{form(n, s.domain)}</span>}</StackSource></li>
+              <li data-short={n.short}><p lang="en">{n.tool ? <a href={`#tool-${n.tool}`}><b>{n.name}</b></a> : <b>{n.name}</b>}<b>.</b>{` ${n.text}`}</p><StackSource id={n.source} site={site}>{form(n, s.domain) && <span class="sk-form" lang="en">{form(n, s.domain)}</span>}</StackSource></li>
             ))}
           </ul>
         )}
@@ -75,7 +76,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
             {o.examples.map((e: any) => (
               <li {...paper(e)}>
                 <p lang="en">{e.text}</p>
-                <StackSource id={e.source} t={t} prefix={prefix}>{form(e, s.domain) && <span class="sk-form" lang="en">{form(e, s.domain)}</span>}</StackSource>
+                <StackSource id={e.source} site={site}>{form(e, s.domain) && <span class="sk-form" lang="en">{form(e, s.domain)}</span>}</StackSource>
               </li>
             ))}
           </ul>
@@ -97,7 +98,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
           <summary>{t.announced}</summary>
           <p class="sk-quiet">{t.announcedNote}</p>
           <ul class="sk-items">
-            {stacks.announced.map((n) => <li><p lang="en"><b>{n.name}.</b>{` ${n.text}`}</p><StackSource id={n.source} t={t} prefix={prefix} /></li>)}
+            {stacks.announced.map((n) => <li><p lang="en"><b>{n.name}.</b>{` ${n.text}`}</p><StackSource id={n.source} site={site} /></li>)}
           </ul>
           <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={oldest(stacks.announced)}>{day(oldest(stacks.announced))}</time></p>
         </details>
@@ -107,5 +108,5 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
 ))}
 <section class="sk-section">
   <h2>{t.toolsEquipment}</h2>
-  {cards.map((tool) => <StackTool tool={tool} words={words} prefix={prefix} domains={Object.keys(stacks.lab)} day={day} />)}
+  {cards.map((tool) => <StackTool tool={tool} site={site} domains={Object.keys(stacks.lab)} day={day} />)}
 </section>

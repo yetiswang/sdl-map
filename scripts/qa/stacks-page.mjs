@@ -879,7 +879,7 @@ const CHECKS = {
       const file = page.locator('#stacks-file a').first(), at = await file.boundingBox();
       if (await file.innerText() !== t.downloadCsv || Math.abs(at.y + at.height / 2 + await page.evaluate(() => scrollY) - v.rows[0].top - 18) > 3) miss(`${locale}: the file is called "${await file.innerText()}", or stands outside the row`);
       const answer = await page.request.get(new URL(await file.getAttribute('href'), page.url()).href), csv = await answer.text();
-      if (answer.status() !== 200 || csv !== toCSV(rows(stacks, words.en, read('data/sdl_data.json')))) miss(`${locale}: the file is not that of the data (${answer.status()}, ${csv.length} characters)`);
+      if (answer.status() !== 200 || csv !== toCSV(rows(stacks, words.en, read('data/sdl_data.json'), (id) => `https://sdl-map.discoverylabs.nl/entry/${id}/`))) miss(`${locale}: the file is not that of the data (${answer.status()}, ${csv.length} characters)`);
       if (await page.locator('#stacks-file a').nth(1).innerText() !== t.citeData) miss(`${locale}: the licence does not stand beside the file`);
       const check = await page.innerText('#stacks-check');
       for (const key of ['aboutScope', 'aboutChecked', 'loopNote', 'computationMeans', 'aboutComputation', 'notAdvice', 'aboutGeneral', 'readAbstract', 'aiHelped', 'tellUs']) if (!check.includes(t[key].replace('{n}', Object.values(stacks.sources).filter((x) => x.read === 'abstract').length))) miss(`${locale}: how we check does not say ${key}`);

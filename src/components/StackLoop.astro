@@ -1,10 +1,11 @@
 ---
 // What "Closed loop" means on this page, with the paper the definition follows: under "How we check" and on the cards.
-import stacks from '../data/sdl_stacks.json';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { t: Record<string, string> }
-const { t } = Astro.props;
-const { label, year, url } = stacks.sources.tom2024;
+interface Props { site: Site }
+const { site } = Astro.props;
+const t = (site.words as any).ui;
+const { label, year, url } = (site.stacks as any).sources.tom2024;
 const [before, after] = t.loopAfter.split('{source}');
 ---
 <p class="sk-quiet sk-loop-note"><span>{t.loopNote}</span>{' '}<small>{before && <span>{before}</span>}<a href={url} target="_blank" rel="noopener" lang="en">{`${label.replace(' (review)', '')}, ${year}`}</a>{after && <span>{after}</span>}</small></p>

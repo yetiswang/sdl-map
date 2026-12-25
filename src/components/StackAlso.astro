@@ -2,9 +2,11 @@
 // The second sources of an item in computation (`also` in the data), each with a word that tells it from the first:
 // criticism, a correction, or the name of what it is about. The panel clones them (panel.js).
 import StackSource from './StackSource.astro';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { item: any; t: Record<string, string>; prefix: string }
-const { item, t, prefix } = Astro.props;
+interface Props { item: any; site: Site }
+const { item, site } = Astro.props;
+const t = (site.words as any).ui;
 const roles = { criticism: t.roleCriticism, correction: t.roleCorrection } as Record<string, string>;
 ---
-{item.also?.map((a: any) => <span class="sk-also-source"><StackSource id={a.source} t={t} prefix={prefix} role={a.as ? roles[a.as] : `${a.name}:`} roleLang={a.as ? undefined : 'en'} /></span>)}
+{item.also?.map((a: any) => <span class="sk-also-source"><StackSource id={a.source} site={site} role={a.as ? roles[a.as] : `${a.name}:`} roleLang={a.as ? undefined : 'en'} /></span>)}

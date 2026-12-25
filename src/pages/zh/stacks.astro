@@ -1,12 +1,17 @@
 ---
 import UnifiedLayout from '../../layouts/UnifiedLayout.astro';
 import StacksBody from '../../components/StacksBody.astro';
+import PageHead from '../../components/PageHead.astro';
+import { sdlSite } from '../../utils/stacks-site';
 import uiAll from '../../i18n/ui.json';
 
 const lang = 'zh';
 const ui = uiAll[lang];
+const site = sdlSite(lang);
 ---
 
 <UnifiedLayout title={`${ui.stacks} · ${ui.brandH1} ${ui.brandDim}`} description={ui.stacksDesc} lang={lang} activeView="stacks">
-  <StacksBody lang={lang} />
+  <StacksBody site={site}>
+    <PageHead slot="head" title={site.head.title} desc={site.head.desc} />
+  </StacksBody>
 </UnifiedLayout>

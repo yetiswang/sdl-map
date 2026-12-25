@@ -17,6 +17,7 @@ const load = (path) => server.ssrLoadModule(path);
 const { experimental_AstroContainer: Container } = await load('astro/container');
 const { default: StackSource } = await load('/src/components/StackSource.astro');
 const { default: stacks } = await load('/src/data/sdl_stacks.json');
+const { sdlSite } = await load('/src/utils/stacks-site.ts');
 const { default: names } = await load('/src/i18n/china-names.json');
 const { default: labs } = await load('/src/data/sdl_data.json');
 
@@ -27,7 +28,17 @@ const container = await Container.create();
 
 for (const [prefix, name, lang] of [['/', english, ' lang="en"'], ['/zh/', names[id]['zh-Hans'].name, ''], ['/ja/', english, ' lang="en"'], ['/ko/', english, ' lang="en"']])
   test(`names of map entries under ${prefix}`, async () => {
-    const html = await container.renderToString(StackSource, { props: { id: 'trial', t: { seeOnMap: 'Map:' }, prefix } });
+    const html = await container.renderToString(StackSource, { props: { id: 'trial', site: sdlSite(prefix.replaceAll('/', '') || 'en') } });
     const links = [...html.matchAll(/<a href="([^"]*entry[^"]*)"([^>]*)>([^<]*)</g)].map(([, href, attributes, text]) => [href, attributes.match(/ lang="[^"]*"/)?.[0] ?? '', text]);
     assert.deepEqual(links, [[`${prefix}entry/${id}/`, lang, name], [`${prefix}entry/alab/`, ' lang="en"', 'A-Lab']]);
   });
+
+test('a site without a page for an entry keeps the paper and leaves out the link', async () => {
+  const only = (known) => ({ ...sdlSite('en'), entry: (x) => x === known ? { href: `/map/#${x}`, name: 'Known' } : null });
+  const render = (known) => container.renderToString(StackSource, { props: { id: 'trial', site: only(known) } });
+  const some = await render('alab'), none = await render('');
+  assert.match(some, /href="\/map\/#alab"[^>]*>Known</);
+  assert.doesNotMatch(some, new RegExp(id));
+  assert.match(none, /href="https:\/\/example\.org\/"/);
+  assert.doesNotMatch(none, /sk-map/);
+});

@@ -2,12 +2,13 @@
 // The computation drawing of the Stacks page: seven plates, one for each layer, beside
 // a small lab. Computation reaches it in two ways: a line from the top plate into
 // Decide, and one from the data plate into Data management.
-// With `kind` it gives the shapes (inside an svg of StacksFlat.astro), with `words` the names over them.
+// With `kind` it gives the shapes (inside an svg of StacksFlat.astro), without it the names over them.
 import StackGlyph from './StackGlyph.astro';
-import stacks from '../data/sdl_stacks.json';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { kind?: 'wide' | 'tall'; words?: any }
-const { kind, words } = Astro.props;
+interface Props { site: Site; kind?: 'wide' | 'tall' }
+const { site, kind } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
 
 // Plates: left edge, top of the first, width, height of the front, distance to the next.
 // Lab: frame, centres of the four steps, scale of their shapes. Units of the viewBox.
@@ -17,7 +18,7 @@ const PLACES = {
 } as const;
 const TOP = 15; // depth of a plate, seen from above
 const STEPS = ['decide', 'make', 'measure', 'analyse'];
-const LAYERS = stacks.computation[0].layers.map((l) => l.id).reverse();
+const LAYERS = stacks.computation[0].layers.map((l: any) => l.id).reverse();
 
 const share = (value: number, of: number) => `${(100 * value / of).toFixed(2)}%`;
 const both = (box: (P: (typeof PLACES)[keyof typeof PLACES]) => Record<string, string>) => (['wide', 'tall'] as const)
@@ -46,7 +47,7 @@ const middle = (top + bottom) / 2 + 14, centre = (left + right) / 2;
     {P.lines.map((d) => <path class="fl-feed" d={d} marker-end={`url(#fl-tip-${kind})`} />)}
   </g>
 )}
-{words && (
+{!kind && (
   <div id="stacks-layers" role="group" aria-labelledby="stacks-stack-title">
     <p id="stacks-stack-title" style={both(({ w: W, h: H, plates: [px, py] }) => ({ x: share(px, W), y: share(H - py + TOP, H) }))}>{words.ui.stackTitle}</p>
     {LAYERS.map((id, i) => (

@@ -7,10 +7,11 @@ import StackSource from './StackSource.astro';
 import StackAlso from './StackAlso.astro';
 import { splitLayer, otherForms, namedByLab } from '../scripts/stacks/computation.js';
 import { loopPapers, inLoop } from '../scripts/stacks/tools.js';
-import stacks from '../data/sdl_stacks.json';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { domain: any; words: any; prefix: string; day: (iso: string) => string }
-const { domain, words, prefix, day } = Astro.props;
+interface Props { domain: any; site: Site; day: (iso: string) => string }
+const { domain, site, day } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
 const methods = { electrons: t.methodElectrons, phases: t.methodPhases, motion: t.methodMotion, metabolism: t.methodMetabolism, kinetics: t.methodKinetics, binding: t.methodBinding, delivery: t.methodDelivery } as Record<string, string>;
 const when = { before: t.whenBefore, during: t.whenDuring, unstated: t.whenUnstated, shared: t.whenShared } as Record<string, string>;
@@ -25,7 +26,7 @@ const layers = [...domain.layers].reverse().map((l: any) => {
   return { ...l, groups, names: groups.flatMap((g: any) => g.items).map((i: any) => i.name).join(', ') };
 });
 const loops = loopPapers(stacks);
-const paper = (e: any, loop: boolean) => ({ 'data-short': e.short, 'data-year': (stacks.sources as any)[e.source].year, 'data-loop': loop ? '' : undefined });
+const paper = (e: any, loop: boolean) => ({ 'data-short': e.short, 'data-year': stacks.sources[e.source].year, 'data-loop': loop ? '' : undefined });
 // Beside criticism or a correction the first source is called the paper.
 const judged = (x: any) => x.also?.some((a: any) => a.as);
 const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
@@ -39,8 +40,8 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
       <li {...paper(e, inLoop(e, loops))}>
         <div class="sk-tags"><span class="sk-tag">{methods[e.method]}</span><span class="sk-tag">{when[e.when]}</span></div>
         <p lang="en">{e.text}</p>
-        <StackSource id={e.source} t={t} prefix={prefix} role={judged(e) ? t.rolePaper : undefined}>{e.form !== domain.id && <span class="sk-form" lang="en">{e.form}</span>}</StackSource>
-        <StackAlso item={e} t={t} prefix={prefix} />
+        <StackSource id={e.source} site={site} role={judged(e) ? t.rolePaper : undefined}>{e.form !== domain.id && <span class="sk-form" lang="en">{e.form}</span>}</StackSource>
+        <StackAlso item={e} site={site} />
         {e.software.length > 0 && <div class="sk-quiet"><span>{t.softwareNamed}</span>{' '}<span lang="en">{e.software.join(', ')}</span></div>}
       </li>
     ))}
@@ -66,14 +67,14 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
               {g.items.map((i: any) => (
                 <li data-item data-short={i.short}>
                   <p><span lang="en"><b>{i.name}.</b>{` ${i.text}`}</span>{i.learned && <span class="sk-tag is-learned">{t.learnedTag}</span>}</p>
-                  {!namedByLab(i) && <Fragment>{!judged(i) && <span class="sk-kind">{t.namedIn}</span>}{' '}<StackSource id={i.source} t={t} prefix={prefix} role={judged(i) ? t.rolePaper : undefined} /></Fragment>}
-                  <StackAlso item={i} t={t} prefix={prefix} />
+                  {!namedByLab(i) && <Fragment>{!judged(i) && <span class="sk-kind">{t.namedIn}</span>}{' '}<StackSource id={i.source} site={site} role={judged(i) ? t.rolePaper : undefined} /></Fragment>}
+                  <StackAlso item={i} site={site} />
                   {own(i).length > 0 && (
                     <ul class="sk-lab">
-                      {own(i).map((u: any) => <li {...paper(u, u.loop)}><p><span lang="en">{u.text}</span>{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}</p><StackSource id={u.source} t={t} prefix={prefix} /></li>)}
+                      {own(i).map((u: any) => <li {...paper(u, u.loop)}><p><span lang="en">{u.text}</span>{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}</p><StackSource id={u.source} site={site} /></li>)}
                     </ul>
                   )}
-                  {otherForms(i, domain.id).map((o) => <div class="sk-other sk-quiet"><span>{t.reportedOther}</span>{' '}<span class="sk-tag">{words.domains[o.form]}</span>{o.uses.map((u: any) => <div><StackSource id={u.source} t={t} prefix={prefix} /></div>)}</div>)}
+                  {otherForms(i, domain.id).map((o) => <div class="sk-other sk-quiet"><span>{t.reportedOther}</span>{' '}<span class="sk-tag">{words.domains[o.form]}</span>{o.uses.map((u: any) => <div><StackSource id={u.source} site={site} /></div>)}</div>)}
                 </li>
               ))}
             </ul>

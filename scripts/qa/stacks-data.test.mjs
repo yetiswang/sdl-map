@@ -15,6 +15,7 @@ const stacks = read('data/sdl_stacks.json');
 const i18n = read('i18n/stacks.json');
 const ui = read('i18n/ui.json');
 const ids = new Set(read('data/sdl_data.json').map((e) => e.id));
+const entryUrl = (id) => `https://example.org/${id}`;
 
 const LOCALES = ['en', 'zh', 'zh-Hant', 'ja', 'ko'];
 const DOMAINS = ['films', 'solution', 'formulations', 'solids', 'devices', 'living', 'drug'];
@@ -718,7 +719,7 @@ function readCSV(text) {
 }
 
 test('the file holds a row for every example, item and tool', () => {
-  const labs = read('data/sdl_data.json'), table = rows(stacks, i18n.en, labs), count = (list, f) => list.reduce((n, x) => n + f(x), 0);
+  const labs = read('data/sdl_data.json'), table = rows(stacks, i18n.en, labs, entryUrl), count = (list, f) => list.reduce((n, x) => n + f(x), 0);
   const wanted = count(Object.values(stacks.lab).flat().flatMap((p) => p.options), (o) => o.examples.length)
     + count(stacks.computation, (d) => d.used.length + count(d.layers.flatMap((l) => l.items), (i) => 1 + (i.lab?.length ?? 0)))
     + 1 + count(stacks.crossings, (c) => c.today.length + c.runs.length) + stacks.announced.length
@@ -743,8 +744,15 @@ test('the file holds a row for every example, item and tool', () => {
   assert.deepEqual(brief, [...Object.values(stacks.lab).flat().flatMap((p) => p.options).flatMap((o) => o.examples), ...stacks.crossings.flatMap((c) => c.today)].map((x) => x.short).filter(Boolean).toSorted());
 });
 
+test('the file links the entries on the map where the site says', () => {
+  const labs = read('data/sdl_data.json'), table = rows(stacks, i18n.en, labs, entryUrl);
+  const key = Object.keys(stacks.sources).find((k) => stacks.sources[k].entries?.length && table.some((r) => r.link === stacks.sources[k].url));
+  const { entries, url } = stacks.sources[key];
+  assert.equal(table.find((r) => r.link === url)['on the map'], entries.map((id) => `${labs.find((l) => l.id === id).name} (https://example.org/${id})`).join('; '));
+});
+
 test('the file tells a preprint by the makers from a paper, and names sample forms as the page does', () => {
-  const table = rows(stacks, i18n.en, read('data/sdl_data.json')), t = i18n.en.ui;
+  const table = rows(stacks, i18n.en, read('data/sdl_data.json'), entryUrl), t = i18n.en.ui;
   const byMakers = table.filter((r) => r['made or used']?.includes('by the makers'));
   assert.ok(byMakers.some((r) => r['kind of source'] === 'preprint') && byMakers.some((r) => r['kind of source'] !== 'preprint'));
   for (const r of byMakers) assert.ok(r['made or used'].endsWith(r['kind of source'] === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper), `${r.option}: ${r['made or used']}, ${r['kind of source']}`);
@@ -753,7 +761,7 @@ test('the file tells a preprint by the makers from a paper, and names sample for
 });
 
 test('a row holds other names, general purpose, what was read, and second sources', () => {
-  const table = rows(stacks, i18n.en, read('data/sdl_data.json')), of = (key) => table.filter((r) => r.link === stacks.sources[key].url);
+  const table = rows(stacks, i18n.en, read('data/sdl_data.json'), entryUrl), of = (key) => table.filter((r) => r.link === stacks.sources[key].url);
   const alab = table.find((r) => r['second source']?.includes('Correction:')), sila = table.find((r) => r.option === 'SiLA 2');
   assert.match(alab['second source'], /^Criticism: Leeman.*\(https:.*\); Correction: Szymanski.*\(https:/);
   assert.equal(sila['other names'], tool(stacks, 'sila-2').aka);
@@ -763,7 +771,7 @@ test('a row holds other names, general purpose, what was read, and second source
 
 test('the file names as many papers read only as an abstract as the page counts', () => {
   const seen = new Set();
-  for (const r of rows(stacks, i18n.en, read('data/sdl_data.json'))) {
+  for (const r of rows(stacks, i18n.en, read('data/sdl_data.json'), entryUrl)) {
     if (r.read) seen.add(r.link);
     for (const [, url] of (r['second source'] ?? '').matchAll(/\((https:\S+), abstract only\)/g)) seen.add(url);
   }

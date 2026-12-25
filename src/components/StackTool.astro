@@ -9,11 +9,12 @@
 // in the automated workflow, and that a name here is no recommendation.
 import StackSource from './StackSource.astro';
 import StackLoop from './StackLoop.astro';
-import stacks from '../data/sdl_stacks.json';
 import { emptyUse } from '../scripts/stacks/tools.js';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { tool: any; words: any; prefix: string; domains: string[]; day: (iso: string) => string }
-const { tool, words, prefix, domains, day } = Astro.props;
+interface Props { tool: any; site: Site; domains: string[]; day: (iso: string) => string }
+const { tool, site, domains, day } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
 const kinds = { standard: t.kindStandard, format: t.kindFormat, software: t.kindSoftware, platform: t.kindPlatform, equipment: t.kindEquipment } as Record<string, string>;
 const places = { inside: t.placeInside, apart: t.placeApart, unstated: t.placeUnstated } as Record<string, string>;
@@ -38,9 +39,9 @@ const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : 
       <ul class="sk-items sk-uses">
         {tool.uses.map((u: any) => (
           <li data-form={u.domain}>
-            <div class="sk-tags">{words.domains[u.domain] ? <span class="sk-tag">{words.domains[u.domain]}</span> : <span class="sk-tag" lang="en">{u.domain}</span>}{u.place && <span class="sk-tag is-place">{places[u.place]}</span>}{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}{u.by && <span class="sk-tag">{(stacks.sources as any)[u.source].kind === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper}</span>}</div>
+            <div class="sk-tags">{words.domains[u.domain] ? <span class="sk-tag">{words.domains[u.domain]}</span> : <span class="sk-tag" lang="en">{u.domain}</span>}{u.place && <span class="sk-tag is-place">{places[u.place]}</span>}{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}{u.by && <span class="sk-tag">{stacks.sources[u.source].kind === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper}</span>}</div>
             <p lang="en">{u.text}</p>
-            <StackSource id={u.source} t={t} prefix={prefix} />
+            <StackSource id={u.source} site={site} />
           </li>
         ))}
       </ul>
@@ -48,8 +49,8 @@ const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : 
     {labs && <p class="sk-use-none"><span>{labs.of === 'loop' ? t.noUseLoop : t.noUseLabs}</span>{years(labs)}</p>}
     {found.map((e) => <p class="sk-use-none" data-no-use={e.d} hidden><span>{words.noUseIn[e.d]}</span>{years(e)}</p>)}
     {unlisted.length > 0 && <p class="sk-use-unlisted sk-quiet" data-unlisted={unlisted.join(' ')} hidden />}
-    {tool.claim && <div class="sk-claim"><h4>{t.makerSays}</h4><p lang="en">{tool.claim.text}</p><StackSource id={tool.claim.source} t={t} prefix={prefix} /></div>}
-    {(maker ? tool.uses.some((u: any) => u.loop) : tool.uses.length > 0) && <StackLoop t={t} />}
+    {tool.claim && <div class="sk-claim"><h4>{t.makerSays}</h4><p lang="en">{tool.claim.text}</p><StackSource id={tool.claim.source} site={site} /></div>}
+    {(maker ? tool.uses.some((u: any) => u.loop) : tool.uses.length > 0) && <StackLoop site={site} />}
     {maker && <p class="sk-quiet" data-not-advice>{t.notAdvice}</p>}
     <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={tool.checked}>{day(tool.checked)}</time></p>
   </div>

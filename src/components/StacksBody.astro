@@ -1,23 +1,22 @@
 ---
 // The Stacks page: the options for each part of a self-driving lab, with the
-// papers behind them. One body for the four locale pages.
+// papers behind them. One body for the locale pages, and for the second site that copies it: what differs comes
+// in `site` (scripts/stacks/site.js), and the heading of the page in the `head` slot.
 // Order: title, stage (views and sample forms in its frame) with panel, search and about, and a row of what folds
 // (all tools, how we check) and the file. The list of everything is hidden wherever the stage works.
-import PageHead from './PageHead.astro';
 import StacksFlat from './StacksFlat.astro';
 import StacksMenus from './StacksMenus.astro';
 import StacksList from './StacksList.astro';
 import StackLoop from './StackLoop.astro';
 import StacksSearch from './StacksSearch.astro';
-import stacks from '../data/sdl_stacks.json';
-import text from '../i18n/stacks.json';
-import uiAll from '../i18n/ui.json';
 import { catalogue } from '../scripts/stacks/state.js';
 import { abstractOnly, byLetter } from '../scripts/stacks/tools.js';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { lang: string }
-const { lang } = Astro.props;
-const words = (text as any)[lang];
+interface Props { site: Site }
+const { site } = Astro.props;
+const { lang, suggest } = site;
+const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
 const cat = catalogue(stacks);
 const views = [['lab', t.viewLab], ['computation', t.viewComputation], ['between', t.viewNetwork]];
@@ -27,14 +26,13 @@ const examples = [['sila-2', 'SiLA 2'], ['botorch', 'BoTorch'], ['ot-2', 'Opentr
 const notes = [['lab', t.exampleRoom, t.clickPart, t.tapPart, t.seePart], ['computation', t.exampleRoom, t.clickLayer, t.tapLayer, t.seeLayer], ['between', '', t.clickName, t.tapName, t.seeName]];
 // How many papers were read only as an abstract, for "How we check".
 const abstracts = abstractOnly(stacks.sources).length;
-const suggest = 'https://github.com/yetiswang/sdl-map/issues/new?template=add-lab.yml'; // as in the footer
 // What the panel says beside the texts it takes from the list (scripts/stacks/panel.js).
 const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePapers', 'details', 'usableToday', 'toolsNamed', 'equipmentHere', 'toolsStandards', 'moreTools', 'placeUnstated', 'placeApart', 'notAdvice', 'howUsed', 'available', 'howToRead', 'noSource', 'computationQuestion', 'alsoUsed', 'publishedBetween'].map((key) => [key, t[key]]).concat(cat.domains.map((d) => [`notListed-${d}`, words.notListedIn[d]]));
 ---
 <main class="sk" data-pagefind-body>
   {/* The bars are measured by a script; without one the page still has to clear them. */}
   <noscript><style is:inline>:root { --shell-top: 78px; --shell-bottom: 64px; }</style></noscript>
-  <PageHead title={t.pageTitle} desc={(uiAll as any)[lang].stacksIntro} />
+  <slot name="head" />
 
   <div id="stacks-app" hidden>
     <span id="stacks-parts-label" hidden>{t.viewLab}</span>
@@ -43,7 +41,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
         <StacksMenus words={words} cat={cat} views={views} />
         <div class="sk-scene">
           <canvas id="stacks-canvas" hidden aria-hidden="true"></canvas>
-          <StacksFlat words={words} />
+          <StacksFlat site={site} />
           {/* Read with the picture, so that nobody takes the five for real labs. */}
           <p class="sk-scene-note" data-room-note="between" hidden>{t.exampleRooms}</p>
           <div class="sk-switches">
@@ -104,17 +102,17 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
         <p><span>{t.aboutChecked}</span>{lang === 'en' || lang === 'ko' ? ' ' : ''}<span>{t.readAbstract.replace('{n}', String(abstracts))}</span></p>
         <p><span>{t.aiHelped}</span>{lang === 'en' || lang === 'ko' ? ' ' : ''}<a href={suggest} target="_blank" rel="noopener">{t.tellUs}</a></p>
         <p>{t.aboutGeneral}</p>
-        <StackLoop t={t} />
+        <StackLoop site={site} />
         <p><span>{t.computationMeans}</span>{' '}<span>{t.aboutComputation}</span></p>
         <p><b>{t.kindEquipment}:</b>{' '}<span>{t.notAdvice}</span></p>
       </div>
     </details>
-    <p id="stacks-file"><a href="/stacks/sdl-stacks.csv" download="sdl-stacks.csv">{t.downloadCsv}</a><a href="https://github.com/yetiswang/sdl-map#-license" target="_blank" rel="noopener">{t.citeData}</a></p>
+    <p id="stacks-file"><a href={site.csv} download={site.csv.split('/').pop()}>{t.downloadCsv}</a>{site.cite && <a href={site.cite} target="_blank" rel="noopener">{t.citeData}</a>}</p>
   </div>
 
   {/* The same content as a list: the source of the panel, and the whole page where the frame cannot work, without JavaScript or
       when a script of the page does not run. Otherwise it is hidden, so that nothing is read out twice. */}
-  <div id="stacks-list" class="sk-block"><StacksList lang={lang} words={words} /></div>
+  <div id="stacks-list" class="sk-block"><StacksList site={site} /></div>
   <script is:inline>
     (function () {
       var get = function (id) { return document.getElementById(id); }, more = get('stacks-more'), list = get('stacks-list');

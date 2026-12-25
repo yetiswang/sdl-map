@@ -2,14 +2,15 @@
 // The names of what can pass between labs, over the 3D room. The room (scripts/stacks/room/names.js) puts each at
 // its sign, with a line where it stands apart from it; on a small stage they stand in rows under the picture. Without the
 // room the panel lists the same eight, so there they are not shown.
-import stacks from '../data/sdl_stacks.json';
+import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { words: any }
-const { words } = Astro.props;
+interface Props { site: Site }
+const { site } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
 ---
 <div id="stacks-crossings" role="group" aria-label={words.ui.crossingQuestion}>
-  <svg class="sk-leaders" aria-hidden="true">{stacks.crossings.map((c) => <path data-tie={c.id} marker-end="url(#sk-leader-end)" />)}</svg>
-  {stacks.crossings.map((c) => <button type="button" class="sk-label" data-option={c.id} aria-current="false"><span>{words.crossings[c.id]}</span></button>)}
+  <svg class="sk-leaders" aria-hidden="true">{stacks.crossings.map((c: any) => <path data-tie={c.id} marker-end="url(#sk-leader-end)" />)}</svg>
+  {stacks.crossings.map((c: any) => <button type="button" class="sk-label" data-option={c.id} aria-current="false"><span>{words.crossings[c.id]}</span></button>)}
 </div>
 
 <style is:global>
