@@ -6,9 +6,9 @@ import { POINTS, share, mix, ease, smooth, bell, size, random, spectrum, pointX,
 const { box, ball, ring, turned, tube, place, live } = shapes;
 
 export function buildAnalyse(kit) {
-  const { three, v, line, of, glow, form, swarm, station } = kit;
+  const { three, v, line, of, glow, form, swarm, own, station } = kit;
 
-  const analyseTop = station('analyse');
+  const analyseTop = own(station('analyse'), 'analyse');
   const screen = place(analyseTop, live(new three.Group()), 0, 0.14, 0.82);
   screen.rotation.x = -1;
   place(screen, box(3.06, 1.8, 0.12, of('analyse', 'dark'), 0.06), 0, 0.88, -0.02);
@@ -160,7 +160,7 @@ export function buildAnalyse(kit) {
 
   const draws = { fitting: drawFitting, images: (_, t) => drawImages(t), 'one-score': (_, t) => drawScore(t), prediction: (_, t) => drawPrediction(t), ...others.draws };
   return {
-    draw(round, t) { draws[kit.room.analyse](round, t); },
+    draw(round, t) { draws[kit.room.analyse]?.(round, t); },
     // In the room: where measurement k arrives on the screen, and where the result leaves it.
     landing: (round, k, target) => screen.localToWorld(target.copy(LANDINGS[kit.room.analyse](round, k))),
     outcome: (target) => screen.localToWorld(target.copy(kit.room.analyse === 'fitting' ? peak.position : spot.set(0.7, 1.1, 0.1))),

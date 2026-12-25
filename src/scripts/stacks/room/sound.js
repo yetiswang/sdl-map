@@ -1,6 +1,6 @@
 // The sounds of the 3D room, made with Web Audio. They hang on the moments in timing.js on which the motion hangs too,
 // and are asked for with every picture, so there is no second clock. Fetched when a visitor switches sound on.
-import { isFilm } from './looks.js';
+import { isFilm, isCovered } from './looks.js';
 import { LIGHTS, LAYOUTS } from './crossings.js';
 import { PLACES, STARTS, SCAN, STEP, POINTS, STRIPS, FEEDS, LAYERS, TURN, GAS, riseAt, CHOICE, WORDS, wordAt, collectedAt, DROPS, FALL, SPIN, SOURCE, ONTO, ALONG, OFF, COMES, GOES, INTO_LINE, ARM, MASK, BEAM, arrivesAt, RESULT, grainAt, outlineAt, signalAt, SIGNAL, joinAt, PAST, pastAt, pastX, aheadAt, AHEAD, aheadX, LANDED, spectrum, trend, pointX, smooth, random } from './timing.js';
 
@@ -126,8 +126,8 @@ export const TOUCHES = {
 /** Every sound of one round in a room, in the order of time. With a part open, only that part. Pure. */
 export function cues(room, round) {
   if (room.crossing) return crossed(room.crossing);
-  const heard = Object.keys(SOUNDS).filter((part) => (!room.open || room.open === part));
-  const fed = room.fed ? Object.entries(FEEDS).flatMap(([part, { arrives }]) => arrives.map((at) => ({ ...ARRIVAL[part](at), part }))) : [];
+  const heard = Object.keys(SOUNDS).filter((part) => (!room.open || room.open === part) && !isCovered(room, part));
+  const fed = room.fed ? Object.entries(FEEDS).filter(([part]) => !isCovered(room, part)).flatMap(([part, { arrives }]) => arrives.map((at) => ({ ...ARRIVAL[part](at), part }))) : [];
   return fed.concat(heard.flatMap((part, i) => {
     // The same small differences for the same round, so that repeated rounds do not tire.
     const next = Object.assign(random(round * 613 + i * 89), { round });

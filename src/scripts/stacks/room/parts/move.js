@@ -13,6 +13,9 @@ export function buildMove(kit, { top: makeTop, slitAt }) {
   place(rail, box(1.02, 0.12, 8.3, of('move', 'plinth'), 0.06), RAIL, 0.06, 0);
   for (const x of [-0.27, 0.27]) place(rail, box(0.075, 0.075, 8.1, of('move', 'metal'), 0.02), RAIL + x, 0.15, 0);
   for (let i = -7; i <= 7; i++) place(rail, box(0.4, 0.02, 0.07, of('move', 'dark'), 0.01), RAIL, 0.122, i * 0.53);
+  // Covered: the closed foot of that track, over which the sample passes by itself.
+  const lid = form(group, (r) => r.move === 'covered', { flat: true, part: 'move', names: ['covered'] });
+  place(lid, box(1.02, 0.12, 8.3, of('move', 'plinth'), 0.06), RAIL, 0.06, 0);
   const moveBase = place(group, live(new three.Group()), RAIL, 0, 0);
   target('move', 1.2, 1.1, 4, moveBase);
 
@@ -136,7 +139,7 @@ export function buildMove(kit, { top: makeTop, slitAt }) {
   const drawOthers = ways(kit, { carrierAt });
   // Where the dot of the name sits, for each way: on what moves, or on what it stands on.
   const side = v(0, 0, 0), onCarrier = () => carrier.localToWorld(side.set(0.51, 0.36, 0.1)).toArray(), ON = {
-    track: () => [RAIL + 0.5, 0.1, 1.2], 'compound-store': () => [7.07, 0.12, 0.24], mobile: onCarrier, 'by-hand': onCarrier,
+    track: () => [RAIL + 0.5, 0.1, 1.2], covered: () => [RAIL + 0.5, 0.1, 1.2], 'compound-store': () => [7.07, 0.12, 0.24], mobile: onCarrier, 'by-hand': onCarrier,
     arm: () => [FOOT + 0.41, 0.24, 0.1], vacuum: () => [RAIL + 0.89, TOP + 1.17, 3.43], tubing: () => [RAIL + 0.48, 0.5, 0.3], pipette: () => [4.39, 0.9, 4.3], 'between-sites': () => [RAIL + 0.82, 0.08, 3.62],
   };
   const holds = () => kit.forms.some((f) => f.part === 'move' && f.names.includes(kit.room.move) && f.grown === 1) ? ON[kit.room.move]?.() ?? null : null;

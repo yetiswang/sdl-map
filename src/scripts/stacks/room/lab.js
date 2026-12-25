@@ -2,7 +2,7 @@
 // from the time and from the choice alone, so any moment can be drawn by itself.
 // Shapes stand for the kind of work, never for a real instrument.
 import { fusing } from './stage.js';
-import { ROOMS, VARIETIES, isFilm, look } from './looks.js';
+import { ROOMS, VARIETIES, isFilm, isCovered, look } from './looks.js';
 import { PLACES, PASSAGE, ROUND, START, PLAYS, PLAYS_INLINE, PLAYS_INSIDE, STILLS, STILLS_OTHER, STILL, HOLD, arrangement, varied, standing, shownIn, smooth } from './timing.js';
 import { createKit } from './kit.js';
 import { buildDecide } from './parts/decide.js';
@@ -35,7 +35,7 @@ export function* buildLab(three, materials, forms) {
 
   // ---- Time ----------------------------------------------------------------
   let time = START, played = 0, fade = 1, keeps = false, passed = [0, 0, null]; // the last step: from, to, and where a play ends
-  const plays = () => (kit.room.inside && PLAYS_INSIDE[kit.room.open]) || (isFilm(kit.room) && kit.room.measure === 'inline' && PLAYS_INLINE[kit.room.open]) || PLAYS[kit.room.open];
+  const plays = () => (kit.room.kept && PLAYS_INSIDE[kit.room.open]) || (isFilm(kit.room) && kit.room.measure === 'inline' && PLAYS_INLINE[kit.room.open]) || PLAYS[kit.room.open];
   function advance(seconds) {
     const play = plays();
     if (!play) {
@@ -87,6 +87,8 @@ export function* buildLab(three, materials, forms) {
       const name = part === 'measure' && kit.room.inside ? 'inside' : look(kit.room, part);
       return [part, name === 'none' || kit.stands(part, name) ? name : null];
     })),
+    /** Whether a closed cover stands there, because the data has nothing to show. */
+    covered: (part) => isCovered(kit.room, part),
     strays: () => kit.strays(), // for the checks
     /** The sample form that is seen in the room at this moment, or null. */
     sample: () => film.seen(),
@@ -115,7 +117,7 @@ export function* buildLab(three, materials, forms) {
     // To a moment that explains the choice, for a room that stands still.
     rest() {
       const { room } = kit;
-      const t = (isFilm(room) ? STILLS[room.open]?.[room[room.open]] : STILLS_OTHER[room.open]) ?? STILL, round = room.decide === 'active-learning' ? 2 : 0;
+      const t = (isFilm(room) && STILLS[room.open]?.[room[room.open]]) || STILLS_OTHER[room.open] || STILL, round = room.decide === 'active-learning' ? 2 : 0;
       time = round * ROUND + t;
       played = plays() ? t - plays()[0] : 0;
       fade = 1;

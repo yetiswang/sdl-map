@@ -8,8 +8,6 @@ const { box, cylinder, ball, ring, turned, place, live } = shapes;
 /** Where a sample stands at the right front of Make and of Measure, from the middle of the station. */
 export const FRONT = [0.98, 0.42];
 const X = PLACES.make[0] + FRONT[0], FROM = PLACES.make[1] + FRONT[1], TO = PLACES.measure[1] + FRONT[1];
-/** The sample itself stays: only liquid goes over. */
-export const POURED = ['tubing', 'pipette'];
 /** How far a parcel is: x, height and z. */
 export function parcelAt(t) {
   const p = smooth(t, 8.2, 9.85), out = smooth(t, 7.5, 8.2), off = smooth(t, 9.8, 10.2);

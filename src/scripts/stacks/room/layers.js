@@ -173,7 +173,7 @@ export function* buildLayers(three, materials) {
   yield;
 
   // ---- Time --------------------------------------------------------------------------------------
-  let on = false, grown = 0, open = [], empty = [], clock = 0;
+  let on = false, grown = 0, open = [], empty = [], covered = [], clock = 0;
   const spot = v(0, 0, 0);
   function along({ points }, f) {
     const at = Math.min(f, 1) * (points.length - 1), k = Math.min(Math.floor(at), points.length - 2);
@@ -182,7 +182,7 @@ export function* buildLayers(three, materials) {
   function draw(t) {
     for (const { play, sign } of plates) if (play && sign.visible) play(clock);
     for (const { part, way, rim, rimLight, parcel } of feeds) {
-      const p = onItsWay(part, t), answer = answerOf(part, t);
+      const p = covered.includes(part) ? null : onItsWay(part, t), answer = covered.includes(part) ? 0 : answerOf(part, t);
       let n = 0;
       if (p !== null) for (let i = 0; i < 6; i++) {
         const f = ease(p) - i * 0.016;
@@ -202,7 +202,7 @@ export function* buildLayers(three, materials) {
     targets: () => on && group.visible ? kit.targets : [],
     /** Whether the stack stands there, also while it comes and goes. */
     here: () => on || grown > 0,
-    show(next) { ({ on, open, empty } = { on, open, empty, ...next }); },
+    show(next) { ({ on, open, empty, covered } = { on, open, empty, covered, ...next }); },
     /** Lets time pass; `t` is the moment of the lab's round. Says whether plates still come, go or move. */
     step(seconds, settling, t) {
       const to = on ? 1 : 0;

@@ -198,7 +198,7 @@ function tapped(work) {
 const letGo = () => { room = stage.room = null; };
 async function fetchRoom() {
   const { createRoom } = await import('./room/index.js');
-  stage.room = await createRoom(stage, { onLost: letGo }); // on the stage for the browser checks
+  stage.room = await createRoom(stage, { onLost: letGo, only: 'gaps' in stage.dataset ? cat.lab : null }); // on the stage for the browser checks
   room = stage.room;
   room?.show(state);
   showPlates();

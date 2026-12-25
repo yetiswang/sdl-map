@@ -116,6 +116,12 @@ test('an empty part is a section that says so once, without an option', async ()
   assert.equal(count(sectionOf(html, 'living-make'), '<article'), 1);
 });
 
+test('only a site with gaps asks the 3D room to leave out what its data lacks', async () => {
+  const stage = async (more) => (await render(more)).match(/<div id="stacks-stage"[^>]*>/)[0];
+  assert.match(await stage({ stacks: data, extras: gaps.extras }), / data-gaps/);
+  assert.doesNotMatch(await stage(), /data-gaps/);
+});
+
 test('the filter and the page open on the chosen sample form', async () => {
   for (const [first, name] of [[undefined, 'films'], ['living', 'living']]) {
     const html = await render({ first });

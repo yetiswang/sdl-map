@@ -1,11 +1,12 @@
 // The centre: what starts every step, what keeps the records, and what connects the devices.
 import { shapes } from '../stage.js';
+import { isCovered } from '../looks.js';
 import { STEPS, STARTS, ease, smooth, random, LANDED, LANDS, LANDS_FED } from '../timing.js';
 
 const { solid, box, cylinder, ball, turned, tube, place, live } = shapes;
 
 export function buildCentre(kit) {
-  const { three, group, v, of, glow, swarm, bench } = kit;
+  const { three, group, v, of, glow, form, swarm, bench } = kit;
 
   const runTop = bench('run', 0.75);
   place(runTop, turned([[0.001, 0], [0.47, 0], [0.48, 0.04], [0.44, 0.1], [0.001, 0.1]], of('run', 'dark')));
@@ -32,7 +33,8 @@ export function buildCentre(kit) {
     decide: cable([[1.1, -0.5], [1.1, -1.1], [-3.6, -1.1], [-3.6, -2.05]]), make: cable([[1.5, -0.5], [1.5, -2.05]]), measure: cable([[1.5, 0.5], [1.5, 2.05]]),
     analyse: cable([[1.1, 0.5], [1.1, 1.1], [-3.6, 1.1], [-3.6, 2.05]]), move: cable([[1.9, 0], [4.45, 0]]),
   };
-  const cableMeshes = Object.fromEntries(Object.entries(CABLES).map(([part, curve]) => [part, place(group, tube(curve, 0.042, of('connect', 'dark'), 120))]));
+  const wires = form(group, (r) => !isCovered(r, 'connect'), { flat: true, part: 'connect' });
+  const cableMeshes = Object.fromEntries(Object.entries(CABLES).map(([part, curve]) => [part, place(wires, tube(curve, 0.042, of('connect', 'dark'), 120))]));
   live(cableMeshes.measure);
   // A message along a cable at the start of each step: [cable, from, step].
   const MESSAGES = [['decide', 0.1, 'decide'], ['make', 3.7, 'make'], ['move', 7.3, 'make'], ['measure', 9.9, 'measure'], ['analyse', 13.4, 'analyse']];
@@ -51,10 +53,10 @@ export function buildCentre(kit) {
       record.rotation.y = (random(id * 7 + 1)() - 0.5) * 0.1;
       record.scale.setScalar(i ? 1 : Math.max(1 - landed, 0.001));
     });
-    const message = MESSAGES.find(([to, from]) => t > from && t < from + 1.25 && !(to === 'measure' && !cableMeshes.measure.visible));
+    const message = !isCovered(kit.room, 'connect') && MESSAGES.find(([to, from]) => !isCovered(kit.room, to) && t > from && t < from + 1.25 && !(to === 'measure' && !cableMeshes.measure.visible));
     for (const name of STEPS) {
       let n = 0;
-      if (message?.[2] === name) for (let i = 0; i < 6; i++) {
+      if (message && message[2] === name) for (let i = 0; i < 6; i++) {
         const f = (t - message[1]) / 1.05 - i * 0.035;
         if (f > 0 && f < 1) messages[name].set(n++, CABLES[message[0]].getPoint(ease(f), spot).setY(0.1), 0.075 - i * 0.008);
       }

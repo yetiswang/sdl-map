@@ -1,9 +1,9 @@
 // The sample: a plate with a film, on its way through the lab.
 import { shapes } from '../stage.js';
 import { isDrawn, buildForm } from '../samples.js';
-import { look, isFilm } from '../looks.js';
+import { look, isFilm, isCovered, POURED } from '../looks.js';
 import { SEATS, BESIDE } from './instruments.js';
-import { FRONT, POURED, parcelAt } from './ways.js';
+import { FRONT, parcelAt } from './ways.js';
 import { TOP, PLACES, RAIL, SCAN, STEP, LAYERS, TURN, GAS, clamp, share, mix, smooth, size, SPOTS, STRIPS, INTO_LINE, ONTO, OFF } from '../timing.js';
 
 const { box, cylinder, place, live } = shapes;
@@ -42,10 +42,10 @@ export function buildSample(kit, { turnOf, slitAt }, forms) {
   for (const { group: other } of others) place(group, other);
   const [dx, dz] = FRONT, HELD = 0.55, READY = [6.3, 6.8];
   function drawOther(t, fade, way) {
-    const { room } = kit, seat = SEATS[look(room, 'measure')] ?? BESIDE, poured = POURED.includes(room.move), there = room.inside ? 0 : smooth(t, 10.02, 10.38);
+    const { room } = kit, seat = SEATS[look(room, 'measure')] ?? BESIDE, poured = POURED.includes(room.move), there = room.kept ? 0 : smooth(t, 10.02, 10.38);
     let x = PLACES.make[0] + dx, y = TOP + 0.07, z = PLACES.make[1] + dz, turn = 0.5;
     if (poured && t > 9.3) z = PLACES.measure[1] + dz;
-    else if (!room.inside && !poured && t >= 7.5) {
+    else if (!room.kept && !poured && t >= 7.5) {
       if (room.move === 'arm') { if (t >= 7.8 && t < 10.02) { ({ x, z } = way.tip); y = way.tip.y - 0.66; } else if (t >= 10.02) z = PLACES.measure[1] + dz; }
       else if (room.move === 'between-sites') [x, y, z] = parcelAt(t);
       else {
@@ -58,7 +58,7 @@ export function buildSample(kit, { turnOf, slitAt }, forms) {
     }
     x = mix(x, PLACES.measure[0] + seat[0], there); y = mix(y, TOP + seat[1], there); z = mix(z, PLACES.measure[1] + seat[2], there);
     // From tube or pipette it comes in on the other side.
-    const grown = smooth(t, ...READY) * (1 - smooth(t, 16.3, 16.9)) * fade * (poured && !room.inside ? 1 - smooth(t, 8.4, 9) + smooth(t, 9.6, 10) : 1);
+    const grown = smooth(t, ...READY) * (1 - smooth(t, 16.3, 16.9)) * fade * (poured && !room.kept ? 1 - smooth(t, 8.4, 9) + smooth(t, 9.6, 10) : 1);
     sample.position.set(x, y, z);
     for (const { id, group: other, draw } of others) {
       const here = room.form === id;
@@ -81,18 +81,18 @@ export function buildSample(kit, { turnOf, slitAt }, forms) {
       [x, z] = [mix(x, position.x, p), mix(z, position.z, p)];
     } else if (kit.room.move === 'arm') {
       if (t >= 7.8 && t < 10) { x = tip.x; z = tip.z; y = tip.y - 0.135; } else if (t >= 10) [x, z] = PLACES.measure;
-    } else if (!kit.room.inside && t >= 7.6) {
+    } else if (!kit.room.kept && t >= 7.6) {
       if (t < 8.35) x = mix(x, RAIL, smooth(t, ...ONTO));
       else if (t < 9.72) { x = RAIL + (kit.room.move === 'mobile' ? bow(t) : 0); z = carrierAt(t); } else { z = PLACES.measure[1]; x = mix(RAIL, PLACES.measure[0], smooth(t, ...OFF)); }
       y += 0.05 * clamp((x - 3.4) / 0.8);
     }
-    if (kit.room.make === 'vacuum') y += 0.045 * (kit.room.inside ? 1 : 1 - smooth(t, 8, 8.3)); // the chamber has a floor of its own
+    if (kit.room.make === 'vacuum') y += 0.045 * (kit.room.kept ? 1 : 1 - smooth(t, 8, 8.3)); // the chamber has a floor of its own
     sample.position.set(x, y, z);
     sample.rotation.y = kit.room.move === 'mobile' && t > 8.35 && t < 9.72 ? carrier.rotation.y : turnOf(t);
     size(sample, smooth(t, 3.8, 4.3) * (1 - smooth(t, 16.3, 16.9)) * fade);
 
     const layered = kit.room.make === 'gas';
-    film.visible = !kit.room.mask && !layered && t > 4.55;
+    film.visible = !kit.room.mask && !layered && (t > 4.55 || kit.room.make === 'covered');
     spread.value = kit.room.make === 'solution' ? 0.05 + 0.17 * share(t, 4.6, 5.2) + 0.64 * smooth(t, 5.1, 7) : 2;
     cover.value = kit.room.make === 'vacuum' ? 1.02 * smooth(t, 4.2, 7.3) : 2;
     strips.forEach((strip, k) => {
@@ -107,7 +107,7 @@ export function buildSample(kit, { turnOf, slitAt }, forms) {
       layer.scale.y = Math.max(p, 0.001);
       layer.position.y = 0.07 + LAYER * (k + p / 2);
     });
-    marks.forEach((m, k) => size(m, kit.room.inside ? 0 : smooth(t, SCAN + k * STEP + 0.08, SCAN + k * STEP + 0.25)));
+    marks.forEach((m, k) => size(m, kit.room.inside || isCovered(kit.room, 'measure') ? 0 : smooth(t, SCAN + k * STEP + 0.08, SCAN + k * STEP + 0.25)));
   }
 
   const seen = () => sample.visible ? 'films' : others.find((o) => o.group.visible)?.id ?? null;

@@ -39,7 +39,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
 
   <div id="stacks-app" hidden>
     <span id="stacks-parts-label" hidden>{t.viewLab}</span>
-    <div id="stacks-stage" data-showing="lab" data-catalogue={JSON.stringify(cat)}>
+    <div id="stacks-stage" data-showing="lab" data-catalogue={JSON.stringify(cat)} data-gaps={site.extras && ''}>
       <div class="sk-frame">
         <StacksMenus words={words} cat={cat} views={views} />
         <div class="sk-scene">

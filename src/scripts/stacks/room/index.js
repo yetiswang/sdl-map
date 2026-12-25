@@ -4,6 +4,7 @@
 import { three, createStage } from './stage.js';
 import { createCamera } from './camera.js';
 import { buildLab } from './lab.js';
+import { restrictTo } from './looks.js';
 import { framed } from './timing.js';
 import { buildLayers } from './layers.js';
 import { buildNetwork } from './network.js';
@@ -31,8 +32,11 @@ const MORE = { computation: buildLayers, between: buildNetwork };
 const turn = () => new Promise((done) => { setTimeout(done); });
 const quiet = () => new Promise((done) => { if (window.requestIdleCallback) requestIdleCallback(done, { timeout: 500 }); else setTimeout(done, 50); });
 
-/** @returns the room, or null when WebGL is not available. `onLost` is called when a room that ran is gone for good. */
-export async function createRoom(stageElement, { onLost }) {
+/**
+ * @returns the room, or null when WebGL is not available. `onLost` is called when a room that ran is gone for good.
+ * `only`: the ids of the options that the room may show, for a site whose data has gaps (looks.js).
+ */
+export async function createRoom(stageElement, { onLost, only }) {
   const canvas = stageElement.querySelector('#stacks-canvas'), scene = canvas.parentElement, frame = scene.parentElement, pauseButton = stageElement.querySelector('#stacks-pause'), soundButton = stageElement.querySelector('#stacks-sound'), row = stageElement.querySelector('#stacks-labels');
   const labels = [...row.querySelectorAll('[data-part]')];
   const stack = stageElement.querySelector('#stacks-layers'), title = stack.querySelector('#stacks-stack-title'), steps = [...stack.querySelectorAll('[data-name]')].filter((step) => ['decide', 'record'].includes(step.dataset.name));
@@ -43,6 +47,7 @@ export async function createRoom(stageElement, { onLost }) {
   if (!stage) return null;
   const view = createCamera();
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (only) restrictTo(only);
   let reducedMotion, lab, layers, network, signs, names; // `layers` and `network` come later than the lab
   try {
     lab = await inTurns(buildLab(three, stage.materials, [...frame.querySelectorAll('[data-domain]')].map((b) => b.dataset.domain)), turn);
@@ -416,7 +421,7 @@ export async function createRoom(stageElement, { onLost }) {
     const fed = state.view === 'computation';
     const among = state.view === 'between'; // one of five: as the data has it, because small and from afar more would only hide it
     lab.show(state.part, among ? null : state.option, reducedMotion || among, { fed, form: state.domain, stays: among });
-    layers?.show({ on: fed });
+    layers?.show({ on: fed, covered: ['decide', 'record'].filter(lab.covered) });
     network?.show({ on: among, option: state.option, form: state.domain, still: reducedMotion });
   }
 

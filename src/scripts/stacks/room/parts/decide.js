@@ -1,5 +1,6 @@
 // Decide: a map of what is known, or a text that is read, and the recipe that goes to Make.
 import { shapes } from '../stage.js';
+import { isCovered } from '../looks.js';
 import { choices } from './choices.js';
 import { answerOf, clamp, share, mix, ease, smooth, size, random, riseAt, CHOICE, wordAt, collectedAt } from '../timing.js';
 
@@ -140,9 +141,10 @@ export function buildDecide(kit) {
   const rows = [0.42, 0.3, 0.36].map((w, k) => ({ mesh: place(card, live(box(w, 0.03, 0.06, of(null, 'shell'), 0.012)), (w - 0.46) / 2, 0.03, -0.13 + k * 0.13), k }));
   const CARD_FROM = v(-3.05, 1.3, -2.75), CARD_TO = v(0.7, 1.1, -3.2);
   const wordPlace = v(0, 0, 0);
+  const sends = () => !isCovered(kit.room, 'decide') && !isCovered(kit.room, 'make');
   function drawCard(t) {
     const written = kit.room.decide === 'language-models', p = share(t, 2.7, 3.9), s = written ? smooth(t, 1.3, 1.7) * (1 - share(p, 0.9, 1)) : Math.min(1, Math.min(p, 1 - p) * 9);
-    size(card, s);
+    size(card, sends() ? s : 0);
     if (!card.visible) return;
     card.position.lerpVectors(CARD_FROM, CARD_TO, ease(p));
     card.position.y += Math.sin(Math.PI * p) * 0.5;
@@ -154,7 +156,7 @@ export function buildDecide(kit) {
   function drawLoose(t) {
     for (const { word, k, mesh } of loose) {
       const p = share(t, collectedAt(k), collectedAt(k) + 0.4);
-      mesh.visible = kit.room.decide === 'language-models' && p > 0 && p < 1;
+      mesh.visible = sends() && kit.room.decide === 'language-models' && p > 0 && p < 1;
       if (!mesh.visible) continue;
       sheet.localToWorld(wordPlace.set(word.left + word.length / 2, word.mesh.position.y, 0.06));
       mesh.position.lerpVectors(wordPlace, card.position, ease(p));

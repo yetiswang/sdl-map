@@ -1,7 +1,7 @@
 // The camera of the 3D room: it finds the place from which a choice can be seen
 // whole, at any size of the stage, and glides there.
 import { three } from './stage.js';
-import { PLACES, INLINE, TOP, STACK, PLATES, plateAt, arrangement, mix } from './timing.js';
+import { PLACES, INLINE, TOP, STACK, PLATES, plateAt, mix } from './timing.js';
 import { inView } from './crossings.js';
 
 // How far the view turns with the mouse, in radians: sideways, and up or down. With a part open, and before the stack, it turns less.
@@ -26,13 +26,13 @@ function frame({ view, part, option, open = [], aside = 0, layout }, narrow, fre
     const floor = [v(-7.6, 0, -6), v(-7.6, 1.2, -6), v(7.5, 1.2, -6), v(7.6, 0, 6), v(-7.6, 0, 6)];
     return { points: floor, from: v(-0.26, narrow ? 1.2 : 0.8, 1), fill: narrow ? [0.96, 0.68, 0.5] : [0.95, 0.86, 0.9] };
   }
-  const fill = [0.9, 0.86, Math.min(0.86, free)], room = arrangement(part, option);
+  const fill = [0.9, 0.86, Math.min(0.86, free)];
   if (CENTRE.includes(part)) return { points: corners(PLACES[part], 1.7, 1.3, 1.35), from: v(-0.2, 1.1, 1), fill };
   if (part === 'analyse') return { points: corners(PLACES.analyse, 1.95, 1.9, 1.3), from: v(-0.2, 0.95, 1), fill };
   if (part === 'decide') return { points: corners(PLACES.decide, 1.95, 2.2, 1.2), from: v(-0.34, 0.66, 1), fill };
   if (part === 'make') return { points: corners(PLACES.make, 1.95, TOP + 1.8, 1.2), from: v(-0.34, 0.6, 1), fill };
-  if (room.inside) return { points: corners(PLACES.make, 1.95, TOP + 1.7, 1.2), from: v(-0.26, 0.5, 1), fill };
-  if (room.measure === 'inline') return { points: between([0, -2], [INLINE[0] + 1.8, -4.4], 0, 2.5), from: v(-0.22, 0.55, 1), fill };
+  if (option === (part === 'move' ? 'none' : 'during')) return { points: corners(PLACES.make, 1.95, TOP + 1.7, 1.2), from: v(-0.26, 0.5, 1), fill };
+  if (option === 'inline') return { points: between([0, -2], [INLINE[0] + 1.8, -4.4], 0, 2.5), from: v(-0.22, 0.55, 1), fill };
   if (part === 'measure') return { points: corners(PLACES.measure, 1.95, TOP + 1.8, 1.2), from: v(-0.34, 0.66, 1), fill };
   // Sample transfer from the other side, where the station does not stand before it.
   return { points: between([-0.1, 4.4], [6.7, -4.4], 0, 2.4), from: v(0.62, 0.8, 1), fill };

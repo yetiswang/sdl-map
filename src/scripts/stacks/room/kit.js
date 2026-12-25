@@ -2,7 +2,7 @@
 // shapes that come and go with the choice. `kit.room` is the arrangement as it stands.
 import { shapes } from './stage.js';
 import { TOP, PLACES, arrangement, ease, random } from './timing.js';
-import { look } from './looks.js';
+import { look, isCovered } from './looks.js';
 
 const { box, cylinder, ball, place, live, unmirrored } = shapes;
 
@@ -75,27 +75,44 @@ export function createKit(three, materials) {
     mesh.userData.part = part;
     targets.push(live(mesh));
   }
+  /** What stands there only while the part has something to show. */
+  function own(parent, part, y = 0) {
+    const object = form(parent, (r) => !isCovered(r, part), { part });
+    object.position.y = y;
+    return object;
+  }
+  // Else a lid lies on the base, which is w by d and h high: closed, of the same colour, and as low as the deck, so that a
+  // sample passes over it at its usual height.
+  function cover(base, part, w, h, d) {
+    const lid = form(base, (r) => isCovered(r, part), { flat: true, part, names: ['covered'] });
+    lid.position.y = h;
+    place(lid, box(w + 0.06, 0.13, d + 0.06, of(part, 'plinth'), 0.05), 0, 0.005, 0);
+  }
   function station(part) {
     const [x, z] = PLACES[part], base = stations[part] = place(group, live(new three.Group()), x, 0, z);
     place(base, box(3.36, 0.16, 2.06, of(part, 'rubber'), 0.06), 0, 0.08, 0);
     place(base, box(3.62, TOP - 0.1, 2.32, of(part, 'plinth'), 0.14), 0, 0.1 + (TOP - 0.1) / 2, 0);
-    place(base, ball(0.035, glow(part, part, 1.6)), -1.52, 0.52, 1.165);
-    for (const dx of [0.12, 0.2]) place(base, ball(0.022, of(part, 'metal')), -1.52 + dx, 0.52, 1.165);
+    const here = own(base, part);
+    place(here, ball(0.035, glow(part, part, 1.6)), -1.52, 0.52, 1.165);
+    for (const dx of [0.12, 0.2]) place(here, ball(0.022, of(part, 'metal')), -1.52 + dx, 0.52, 1.165);
+    cover(base, part, 3.62, TOP, 2.32);
     target(part, 3.62, TOP, 2.32, base);
-    target(part, 3.1, 1.9, 2, base); // what stands on it
+    target(part, 3.1, 1.9, 2, here); // what stands on it
     return place(base, new three.Group(), 0, TOP, 0);
   }
   function deck(top, part) {
-    place(top, box(3, 0.07, 1.72, of(part, 'dark'), 0.035), 0, 0.02, 0);
-    place(top, box(2.86, 0.05, 1.58, of(part, 'deck'), 0.025), 0, 0.045, 0);
-    for (const x of [-1.36, 1.36]) for (const z of [-0.72, 0.72]) place(top, cylinder(0.028, 0.028, 0.02, of(part, 'metal'), 20), x, 0.073, z);
+    const here = own(top, part);
+    place(here, box(3, 0.07, 1.72, of(part, 'dark'), 0.035), 0, 0.02, 0);
+    place(here, box(2.86, 0.05, 1.58, of(part, 'deck'), 0.025), 0, 0.045, 0);
+    for (const x of [-1.36, 1.36]) for (const z of [-0.72, 0.72]) place(here, cylinder(0.028, 0.028, 0.02, of(part, 'metal'), 20), x, 0.073, z);
   }
   function bench(part, height) {
     const [x, z] = PLACES[part], base = place(group, new three.Group(), x, 0, z);
     place(base, box(1.2, 0.1, 1, of(part, 'rubber'), 0.04), 0, 0.05, 0);
     place(base, box(1.38, 0.47, 1.18, of(part, 'plinth'), 0.12), 0, 0.31, 0);
+    cover(base, part, 1.38, 0.545, 1.18);
     target(part, 1.4, height, 1.2, base);
-    return place(base, new three.Group(), 0, 0.55, 0);
+    return own(base, part, 0.55);
   }
 
   // ---- Light and particles ----------------------------------------------------------
@@ -167,7 +184,7 @@ export function createKit(three, materials) {
 
   const kit = {
     room: arrangement(null, null),
-    three, materials, group, forms, v, line, of, glow, glass, beam, form, looks, stands, strays, settle, crowd, swarm, stations, targets, target, station, deck, bench, stream, ray, lane, lanes,
+    three, materials, group, forms, v, line, of, glow, glass, beam, form, looks, stands, strays, settle, crowd, swarm, stations, targets, target, own, station, deck, bench, stream, ray, lane, lanes,
   };
   return kit;
 }

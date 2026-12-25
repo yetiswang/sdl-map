@@ -1,7 +1,7 @@
 // Where the parts of the lab stand, when each does its work in a round, and small helpers.
 // Plain numbers: nothing here draws.
 
-import { ROOMS, VARIETIES, INSIDE, BY_TUBE, isFilm } from './looks.js';
+import { ROOMS, VARIETIES, INSIDE, BY_TUBE, POURED, isFilm, given, byTube } from './looks.js';
 
 // ---- Where and when ----------------------------------------------------------------
 export const TOP = 0.8; // height of a station
@@ -46,7 +46,10 @@ export function vary(room, what) {
   if (what === 'move out') {
     // `lately` is the last one that was not under vacuum, so that those take turns too.
     const lately = room.move === 'vacuum' ? room.lately : room.move, { make: makes, move: ways } = varietyOf(room), make = following(makes, room.make);
-    return { ...room, move: null, lately, coming: { make, move: make === 'vacuum' ? 'vacuum' : following(ways.filter((way) => way !== 'vacuum'), lately) } };
+    const coming = { make, move: make === 'vacuum' && ways.includes('vacuum') ? 'vacuum' : following(ways.filter((way) => way !== 'vacuum'), lately) };
+    // A way that comes back as it was stays: a cover, or the only one there is while Make does not change either.
+    const stays = coming.move === room.move && (room.move === 'covered' || make === room.make);
+    return { ...room, move: stays ? room.move : null, lately, coming };
   }
   if (!room.coming) return room;
   if (what === 'make') return { ...room, make: room.coming.make };
@@ -70,17 +73,19 @@ export function standing(room) {
 
 /** What the room looks like for a choice in a room that shows `base`. Some options rearrange more than their own part. */
 export function arrangement(part, option, base = ROOM) {
-  const room = { ...base, ...(part in ROOM && option ? { [part]: option } : {}), open: part }, [within, vessel, stays = vessel] = INSIDE[base.form ?? 'films'] ?? [];
+  const room = { ...base, ...(part in ROOM && option ? { [part]: option } : {}), open: part }, [within, vessel, alone] = INSIDE[base.form ?? 'films'] ?? [];
   if (part === 'make' && option !== 'vacuum' && room.move === 'vacuum') room.move = room.lately ?? ROOM.move;
   // `instead`: the way that comes back when the part is closed.
-  if (part === 'measure' && room.move === 'tubing' && !BY_TUBE.includes(room.measure) && room.measure !== within) Object.assign(room, { move: 'arm', instead: 'tubing' });
-  if (part === 'move' && !isFilm(room) && room.move === 'tubing' && !BY_TUBE.includes(room.measure)) [room.measure] = BY_TUBE;
+  if (part === 'measure' && room.move === 'tubing' && !byTube(room.measure) && room.measure !== within) Object.assign(room, { move: varietyOf(room).move.find((way) => !POURED.includes(way)) ?? 'covered', instead: 'tubing' });
+  if (part === 'move' && !isFilm(room) && room.move === 'tubing' && !byTube(room.measure)) room.measure = BY_TUBE.find((o) => given(room, 'measure', o) === o) ?? 'covered';
   const still = room.move === 'none';
-  if (still) room.measure = within;
-  room.inside = room.move === 'none' || room.measure === within; // made and measured in one place
+  // Without a transfer it is measured in Make, but where the data has no way to do so Measure stays covered at its place.
+  if (still && (within || room.measure !== 'covered')) room.measure = within ? given(room, 'measure', within) : within;
+  room.inside = room.measure === within; // made and measured in one place
+  room.kept = room.inside || still; // the sample stays in Make
   if (room.inside || (isFilm(room) && room.measure === 'inline')) room.move = 'none';
-  room.mask = isFilm(room) && part === 'move' && room.inside;
-  if (room.inside || (part === 'move' && option === 'vacuum')) room.make = still ? stays : vessel;
+  room.mask = isFilm(room) && still;
+  if (room.kept || (part === 'move' && option === 'vacuum')) room.make = (still && alone) || given(room, 'make', vessel);
   return room;
 }
 
@@ -89,7 +94,10 @@ export const framed = ({ domain, part, option }) => domain === 'films' || part !
 
 /** The option on which a click opens a part: what it shows, or null for the marked one. Always at the part's own station. */
 export function shownIn(room, part) {
-  if (!(part in ROOM)) return null;
+  const option = part in ROOM ? standsIn(room, part) : null;
+  return option === 'covered' ? null : option;
+}
+function standsIn(room, part) {
   // Measured inside Make, or without a transfer, there is nothing to see at the part's own place.
   if (part === 'measure') return isFilm(room) && room.measure === 'inline' ? 'inline' : roomOf(room).measure;
   if (room[part] === 'none') return null;

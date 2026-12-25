@@ -1,7 +1,7 @@
 // Measure: a head above the film, or a beam inside the chamber while the film grows. The other sample forms have theirs
 // in instruments.js.
 import { shapes } from '../stage.js';
-import { isFilm } from '../looks.js';
+import { isFilm, isCovered } from '../looks.js';
 import { instruments, buildProbe } from './instruments.js';
 import { PLACES, INLINE, SCAN, STEP, POINTS, share, mix, smooth, SPOTS, BEAM } from '../timing.js';
 
@@ -13,7 +13,7 @@ export function buildMeasure(kit, { top: makeTop, slitAt }) {
   const measureTop = station('measure');
   kit.forms.push({ object: stations.measure, when: (r) => !r.inside, part: 'measure', names: [], grown: 1 });
   deck(measureTop, 'measure');
-  const tool = form(measureTop, isFilm, { part: 'measure', names: ['apart', 'inline'] });
+  const tool = form(measureTop, (r) => isFilm(r) && !isCovered(r, 'measure'), { part: 'measure', names: ['apart', 'inline'] });
   const column = place(tool, live(new three.Group()));
   place(column, cylinder(0.24, 0.27, 0.1, of('measure', 'dark')), 0, 0.1, 0);
   place(column, cylinder(0.13, 0.15, 1.6, of('measure', 'shell')), 0, 0.88, 0);

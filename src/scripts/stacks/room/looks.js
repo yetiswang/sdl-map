@@ -41,6 +41,8 @@ export const VARIETIES = {
 // Instruments that liquid reaches through a tube. To the others a robot brings a vial or a plate, and a tube that is chosen
 // leads to the first of these instead.
 export const BY_TUBE = ['inline', 'auto-sample'];
+/** The sample itself stays: only liquid goes over. */
+export const POURED = ['tubing', 'pipette'];
 
 // Made and measured in one place: the way to measure that means this, and where it is made then. The third: what stands in
 // Make when nothing is carried, where that is no way to make something, such as a finished cell that stays in its test station.
@@ -48,3 +50,33 @@ export const INSIDE = {
   films: ['during', 'vacuum'], solution: ['during', 'connected-vessels'], formulations: ['in-vessel', 'pumps'],
   solids: [null, 'catalyst-on-electrode'], devices: ['during', 'layers-on-substrate', 'cell-in-test'], living: ['during', 'bioreactors'],
 };
+
+// ---- A site whose data lacks some options --------------------------------------------
+// Where a part has no option, or none that can stand at its place in the whole room, a closed cover stands there (`cover`
+// in kit.js): a machine would say something that no paper supports.
+let data = null; // the ids of the options that such a site has: { living: { make: ['plates'] } }
+/** Of the parts that look the same for all their options, those that have none, for each sample form. */
+export const COVERED = Object.fromEntries(Object.keys(ROOMS).map((form) => [form, new Set()]));
+export const isCovered = (room, part) => room[part] === 'covered' || COVERED[room.form ?? 'films'].has(part);
+/** What a choice in one part brings along in another: this option, or the cover where the data lacks it. */
+export const given = ({ form = 'films' }, part, option) => !data || data[form]?.[part]?.includes(option) ? option : 'covered';
+/** Whether a tube may lead there. */
+export const byTube = (measure) => measure === 'covered' || BY_TUBE.includes(measure);
+
+/** Leaves only what is in the data of this site. Called once, before a room is built. */
+export function restrictTo(lab) {
+  data = lab;
+  for (const [form, room] of Object.entries(ROOMS)) {
+    const ids = (part) => lab[form]?.[part] ?? [], varied = VARIETIES[form];
+    const begin = (part, list) => { room[part] = list.includes(room[part]) ? room[part] : ids(part).find((o) => list.includes(o)) ?? 'covered'; };
+    // Measured inside Make, or for a film in line with it, Measure has left its place: only a choice shows that.
+    begin('measure', ids('measure').filter((o) => o !== INSIDE[form]?.[0] && !(form === 'films' && o === 'inline')));
+    for (const [part, all] of Object.entries(varied)) {
+      const list = all.filter((o) => ids(part).includes(o) && (o !== 'tubing' || byTube(room.measure))), alone = list.filter((o) => part !== 'move' || o !== 'vacuum');
+      begin(part, alone);
+      varied[part] = alone.length ? list : ['covered', ...list]; // a transfer under vacuum stands only beside a film made in vacuum
+    }
+    COVERED[form].clear();
+    for (const part of ['run', 'record', 'connect']) if (!ids(part).length) COVERED[form].add(part);
+  }
+}
