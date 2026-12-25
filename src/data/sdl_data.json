@@ -20,7 +20,7 @@
     "url": "https://acceleration.utoronto.ca/",
     "sources": [
       "https://acceleration.utoronto.ca/vision",
-      "https://acceleration.utoronto.ca/facilities",
+      "https://acceleration.utoronto.ca/ac-labs-and-facilities",
       "https://www.utoronto.ca/news/experts-say-200-million-grant-awarded-u-t-will-drive-big-science-acceleration-consortium",
       "https://news.engineering.utoronto.ca/new-acceleration-consortium-at-university-of-toronto-applies-artificial-intelligence-to-discovery-of-advanced-materials/"
     ],
@@ -1035,7 +1035,7 @@
     "investLabel": "≈$256M raised (Series B 2021, 2023 round, Series C 2025)",
     "url": "https://www.dp.tech/en",
     "sources": [
-      "https://bohrium.dp.tech/en-US",
+      "https://www.bohrium.com/en",
       "https://www.dp.tech/en/about",
       "https://www.scmp.com/business/companies/article/3337648/ai-science-start-dp-technology-raises-us114-million-series-c-round"
     ],
@@ -1085,7 +1085,8 @@
     "investLabel": "Government",
     "url": "https://www.shlab.org.cn/",
     "sources": [
-      "https://open-sciencelab.github.io/index.html"
+      "https://news.qq.com/rain/a/20250816A06HVB00",
+      "https://shanghaiopen.org.cn/en/blog/2026/02/05/towards-ai4s-2-0-shanghai-ai-lab-open-sources-intern-s1-pro-the-1-trillion-parameter-moe-scientific-large-model/"
     ],
     "start": 2020
   },
@@ -1613,7 +1614,7 @@
     "url": "https://atinary.com/",
     "sources": [
       "https://atinary.com/technology/sdlabs/",
-      "https://www.chemspeed.com/news/atinaryxchemspeed/"
+      "https://www.chemspeed.com/press/atinaryxchemspeed/"
     ],
     "start": 2019
   },
@@ -3212,8 +3213,7 @@
     "investLabel": "PEPR DIADEM / €1.5M",
     "url": "https://www.geeps.centralesupelec.fr/",
     "sources": [
-      "https://www.pepr-diadem.fr/plateformes/plateformes-de-synthese/synthese-autonome-robotisee-poudres-et-couches-minces/",
-      "https://dsl-conference.com/Dr.%20Guilhem%20Dezanneau_ABSTRACT.pdf"
+      "https://www.pepr-diadem.fr/plateformes/plateformes-de-synthese/synthese-autonome-robotisee-poudres-et-couches-minces/"
     ],
     "start": 2026
   },
