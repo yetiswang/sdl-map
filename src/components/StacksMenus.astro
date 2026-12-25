@@ -3,10 +3,12 @@
 // along the bottom. Closed, each says what is chosen; scripts/stacks/menus.js opens them. Where the frame is
 // wide enough the sample forms stand open in one row.
 import StackSign from './StackSign.astro';
+import { initial } from '../scripts/stacks/state.js';
 
 interface Props { words: any; cat: any; views: string[][] }
 const { words, cat, views } = Astro.props;
 const t = words.ui;
+const first = initial(cat).domain;
 ---
 <div class="sk-slot is-top">
   <div class="sk-menu sk-views">
@@ -25,15 +27,15 @@ const t = words.ui;
   <div class="sk-menu sk-forms">
     <span class="sk-pane glass" aria-hidden="true"></span>
     <button type="button" class="sk-head" aria-expanded="false" aria-controls="stacks-forms">
-      <StackSign form={cat.domains[0]} />
+      <StackSign form={first} />
       <span id="stacks-forms-label" class="sk-quiet">{t.formsLabel}</span>
-      <span data-chosen>{words.domains[cat.domains[0]]}</span>
+      <span data-chosen>{words.domains[first]}</span>
       <svg class="sk-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5L6 4L9.5 7.5" /></svg>
     </button>
     <div id="stacks-forms" class="sk-choices" role="group" aria-labelledby="stacks-forms-label">
       <span class="sk-title sk-quiet" aria-hidden="true">{t.formsLabel}</span>
-      {cat.domains.map((d: string, i: number) => (
-        <button type="button" class="sk-choice" data-domain={d} aria-pressed={i ? 'false' : 'true'}><StackSign form={d} /><span data-name>{words.domains[d]}</span></button>
+      {cat.domains.map((d: string) => (
+        <button type="button" class="sk-choice" data-domain={d} aria-pressed={d === first ? 'true' : 'false'}><StackSign form={d} /><span data-name>{words.domains[d]}</span></button>
       ))}
     </div>
   </div>

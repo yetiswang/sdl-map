@@ -11,7 +11,8 @@
  * }} Site
  * `words` are those of `lang`; `head` is what the page puts above the drawing; `entry` gives the page of a lab on the
  * site's map, or null where it has none; `suggest` takes a missing lab or tool; `csv` is the address of the data file;
- * `cite` says under which licence it may be used. */
+ * `cite` says under which licence it may be used; `first` is the sample form on which the page opens, where that is not
+ * the first of the data; `extras.words.none` is what a part without options says. */
 
 const REQUIRED = ['stacks', 'words', 'lang', 'head', 'entry', 'suggest', 'csv'];
 

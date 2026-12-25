@@ -4,6 +4,7 @@
 // without JavaScript this list is the page.
 // The panel is shorter: the short texts (`question`, `short`), and what it needs to put things in order, stand
 // in data attributes beside the full sentences, in the language of the page where it has them (`data-translated`). Where a short text is missing, the panel shows the full one.
+// A part without options says so in the words of the site (`extras`).
 import StackSource from './StackSource.astro';
 import StackNames from './StackNames.astro';
 import StackKits from './StackKits.astro';
@@ -58,6 +59,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
     </div>
     <div class="sk-named">{s.tools.length + s.kits.length > 0 && <Fragment><p class="sk-quiet">{s.kits.length ? t.toolsEquipment : t.toolsStandards}</p>{s.tools.length > 0 && <StackNames tools={s.tools} />}<StackKits kits={s.kits} words={words} /></Fragment>}</div>
     {s.computation && <div class="sk-computation"><StacksComputation domain={s.computation} site={site} day={day} /></div>}
+    {s.domain && !s.items.length && <p class="sk-used-empty" data-none>{(site.extras as any).words.none}</p>}
     {s.items.map((o: any) => (
       <article id={o.id} data-address={o.id} data-short={o.short} data-translated={o.translated ? '' : undefined} data-longer={o.longer ? '' : undefined} data-cited={o.cited && JSON.stringify(o.cited)}>
         <h3>{o.title}</h3>

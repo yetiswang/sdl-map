@@ -8,14 +8,16 @@ import { namedIn } from './tools.js';
 
 const ids = (items) => items.map((i) => i.id);
 
-export function catalogue(stacks) {
+/** @param {string} [first] the sample form on which the page opens, where that is not the first of the data */
+export function catalogue(stacks, first) {
   return {
+    ...(first && { first }),
     domains: ids(stacks.computation),
     lab: Object.fromEntries(Object.entries(stacks.lab).map(([domain, parts]) =>
       [domain, Object.fromEntries(parts.map((p) => [p.id, ids(p.options)]))])),
-    // The option on which a part opens: the one that the whole room shows (marked in the data), else the first.
+    // The option on which a part opens: the one that the whole room shows (marked in the data), else the first; null where the part has none.
     shown: Object.fromEntries(Object.entries(stacks.lab).map(([domain, parts]) =>
-      [domain, Object.fromEntries(parts.map((p) => [p.id, (p.options.find((o) => o.shown) ?? p.options[0]).id]))])),
+      [domain, Object.fromEntries(parts.map((p) => [p.id, (p.options.find((o) => o.shown) ?? p.options[0])?.id ?? null]))])),
     between: ids(stacks.crossings),
     // Where each tool is named: parts, and crossings between labs.
     tools: Object.fromEntries(stacks.tools.map((t) => [t.id, { parts: t.parts.filter((p) => p !== 'between'), crossings: ids(stacks.crossings.filter((c) => namedIn(c).includes(t.id))) }])),
@@ -24,7 +26,7 @@ export function catalogue(stacks) {
 
 /** @returns {State} */
 export function initial(cat) {
-  return { domain: cat.domains[0], view: 'lab', part: null, option: null, tool: null };
+  return { domain: cat.first ?? cat.domains[0], view: 'lab', part: null, option: null, tool: null };
 }
 
 // Kept for a sample form that is added with computation only: the lab view then falls back to the first form.
@@ -84,8 +86,19 @@ export function toHash({ domain, view, part, option, tool }, cat) {
   if (tool) return `#tool-${tool}`;
   if (view === 'between') return option ? `#between-${option}` : '#between';
   if (view === 'computation') return `#${domain}-computation`;
-  if (part) return `#${domain}-${part}-${option}`;
-  return domain === cat.domains[0] ? '' : `#${domain}`;
+  if (part) return option ? `#${domain}-${part}-${option}` : `#${domain}-${part}`;
+  return domain === initial(cat).domain ? '' : `#${domain}`;
+}
+
+/** The address of this state in another view of the page, whose data (`other`) may lack some of it: the same choice, or what
+ * lies around it. The two may open on different sample forms, so the whole room is named too. */
+export function across(state, cat, other) {
+  const { domain, view, part, option, tool } = state;
+  if (tool && !Object.hasOwn(other.tools, tool)) return across(close(state, cat), cat, other);
+  if (tool || view === 'computation') return toHash(state, cat);
+  if (view === 'between') return toHash(other.between.includes(option) ? state : unchoose(state), cat);
+  if (!part) return `#${domain}`;
+  return toHash(other.lab[domain]?.[part].includes(option) ? state : { ...state, option: null }, cat);
 }
 
 // Every address that opens something without naming an option, with what it opens.

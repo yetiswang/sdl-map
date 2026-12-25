@@ -18,10 +18,13 @@ const { site } = Astro.props;
 const { lang, suggest } = site;
 const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
-const cat = catalogue(stacks);
+const cat = catalogue(stacks, site.first);
 const views = [['lab', t.viewLab], ['computation', t.viewComputation], ['between', t.viewNetwork]];
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' });
-const examples = [['sila-2', 'SiLA 2'], ['botorch', 'BoTorch'], ['ot-2', 'Opentrons OT-2'], ['nomad-oasis', 'NOMAD']];
+const examples = [['sila-2', 'SiLA 2'], ['botorch', 'BoTorch'], ['ot-2', 'Opentrons OT-2'], ['nomad-oasis', 'NOMAD']].filter(([id]) => stacks.tools.some((x: any) => x.id === id));
+// The sentence has room for four; for fewer, its beginning and as many of its last pieces.
+const [before, ...between] = t.findExamples.split(/\{\d\}/);
+const sentence = [before, ...between.slice(-examples.length)];
 // The line under the frame, for each view: what it is not, and what to do there. Between labs the first stands in the frame.
 const notes = [['lab', t.exampleRoom, t.clickPart, t.tapPart, t.seePart], ['computation', t.exampleRoom, t.clickLayer, t.tapLayer, t.seeLayer], ['between', '', t.clickName, t.tapName, t.seeName]];
 // How many papers were read only as an abstract, for "How we check".
@@ -72,7 +75,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
       <section id="stacks-find">
         <h2>{t.findTool}</h2>
         <StacksSearch t={t} suggest={suggest} />
-        <p>{t.findExamples.split(/\{\d\}/).map((text: string, i: number) => <Fragment>{text}{examples[i] && <a href={`#tool-${examples[i][0]}`} lang="en">{examples[i][1]}</a>}</Fragment>)}</p>
+        {examples.length > 0 && <p>{sentence.map((text: string, i: number) => <Fragment>{text}{examples[i] && <a href={`#tool-${examples[i][0]}`} lang="en">{examples[i][1]}</a>}</Fragment>)}</p>}
       </section>
       <section>
         <h2>{t.about}</h2>

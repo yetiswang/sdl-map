@@ -199,7 +199,7 @@ export function createPanel(panel, list, { opened }) {
     return {
       name: [step && make('i', { className: `sk-dot is-${step}`, ariaHidden: 'true' }), clone($('[data-title]', section))],
       lead: question ? [asked(question, translated === undefined && 'en')] : clones($('.sk-lead', section).children),
-      blocks: [options(...items), last(...moreTools(section, shown))],
+      blocks: [items.length ? options(...items) : clone($('[data-none]', section)), last(...moreTools(section, shown))],
     };
   }
 
