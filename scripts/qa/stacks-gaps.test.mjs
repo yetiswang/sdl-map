@@ -69,32 +69,36 @@ test('the other view opens on the same choice, or on what it has of it', () => {
   assert.equal(to('#between-raw-data', full, { ...cut, between: ['sample'] }), '#between');
 });
 
-test('a card stays open in the other view only where that has the tool', () => {
-  const under = choose(openPart(initial(full), 'decide', full), 'active-learning', full), card = openTool(under, 'botorch', full);
-  assert.equal(across(card, full, cut), '#tool-botorch');
-  assert.equal(across(card, full, withoutBotorch), '#films-decide-active-learning');
-  assert.equal(across(openTool(initial(full), 'botorch', full), full, withoutBotorch), '#films-decide-bayesian');
-  // Neither the tool nor the option under it.
-  const both = catalogue(gaps.withoutBotorch(data)), living = openTool(fromHash('#living-make-plates', full), 'botorch', full);
-  assert.equal(across({ ...living, part: 'make', option: 'plates' }, full, both), '#living-make');
+test('a card closes on the way to the other view, which opens on what lay under it', () => {
+  const card = (hash, tool, other = cut) => across(openTool(fromHash(hash, full), tool, full), full, other);
+  // The address of a card names no sample form, so with it the other view would open on another one.
+  assert.equal(card('#living-decide', 'botorch'), '#living-decide-bayesian');
+  assert.equal(card('#films-decide-active-learning', 'botorch'), '#films-decide-active-learning');
+  assert.equal(card('#living-computation', 'botorch'), '#living-decide-bayesian', 'a card from a computation lies over a part');
+  assert.equal(card('#between-identity-and-words', 'pidinst'), '#between-identity-and-words');
+  assert.equal(card('#living-make-plates', stacks.tools.find((t) => t.parts.includes('make')).id), '#living-make', 'nor the option that is not there');
+  // Someone who followed the link of a card, whether or not the other view has the tool.
+  for (const other of [cut, withoutBotorch]) assert.equal(across(fromHash('#tool-botorch', full), full, other), '#films-decide-bayesian');
 });
 
 test('every address for the other view opens there, and names nothing that it lacks', () => {
   let n = 0;
-  for (const [from, other] of [[full, cut], [cut, full], [full, withoutBotorch]]) {
+  for (const [from, other] of [[full, cut], [cut, full], [full, withoutBotorch], [full, catalogue(data, 'living')]]) {
     const states = from.domains.flatMap((domain) => {
       const room = { ...initial(from), domain }, parts = Object.entries(from.lab[domain]).flatMap(([part, options]) => (options.length ? options : [null]).map((option) => ({ ...room, part, option })));
       return [room, ...parts, setView(room, 'computation', from), ...[null, ...from.between].map((option) => ({ ...room, view: 'between', option }))];
     });
-    for (const s of [...states, ...Object.keys(from.tools).map((tool) => openTool(initial(from), tool, from))]) {
-      const address = across(s, from, other), there = fromHash(address, other, s.domain);
-      assert.notEqual(address, '');
-      assert.deepEqual([there.domain, there.view, there.part], [s.domain, s.view, s.part], address);
-      assert.ok(!there.option || address.startsWith('#tool-') || there.option === s.option || there.option === other.shown[s.domain][s.part], address);
+    const cards = states.flatMap((under) => Object.keys(from.tools).map((tool) => openTool(under, tool, from)));
+    // Many cards open over the same part, whatever lay there before: each state once.
+    for (const s of new Map([...states, ...cards].map((x) => [JSON.stringify(x), x])).values()) {
+      const address = across(s, from, other), there = fromHash(address, other);
+      // Between labs an address names no sample form.
+      const kept = (x) => [x.view, x.part, x.view === 'between' || x.domain].join();
+      if (!address || there.tool || kept(there) !== kept(s) || (there.option !== s.option && there.option !== other.shown[s.domain][s.part])) assert.fail(`${JSON.stringify(s)} gives ${address}`);
       n++;
     }
   }
-  assert.ok(n > 900, `${n}`);
+  assert.ok(n > 10000, `${n}`);
 });
 
 // ---- The page ----

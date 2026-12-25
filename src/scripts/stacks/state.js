@@ -91,14 +91,14 @@ export function toHash({ domain, view, part, option, tool }, cat) {
 }
 
 /** The address of this state in another view of the page, whose data (`other`) may lack some of it: the same choice, or what
- * lies around it. The two may open on different sample forms, so the whole room is named too. */
+ * lies around it. The two may open on different sample forms, so the whole room is named too, and a card closes: its address
+ * names no sample form. */
 export function across(state, cat, other) {
-  const { domain, view, part, option, tool } = state;
-  if (tool && !Object.hasOwn(other.tools, tool)) return across(close(state, cat), cat, other);
-  if (tool || view === 'computation') return toHash(state, cat);
-  if (view === 'between') return toHash(other.between.includes(option) ? state : unchoose(state), cat);
+  const { domain, view, part, option } = state, under = { ...state, tool: null };
+  if (view === 'computation') return toHash(under, cat);
+  if (view === 'between') return toHash(other.between.includes(option) ? under : unchoose(under), cat);
   if (!part) return `#${domain}`;
-  return toHash(other.lab[domain]?.[part].includes(option) ? state : { ...state, option: null }, cat);
+  return toHash(other.lab[domain]?.[part].includes(option) ? under : { ...under, option: null }, cat);
 }
 
 // Every address that opens something without naming an option, with what it opens.
