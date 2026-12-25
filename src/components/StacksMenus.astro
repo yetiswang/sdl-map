@@ -116,9 +116,9 @@ const first = initial(cat).domain;
     .sk-forms.is-open .sk-choices { display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }
     .sk-forms .sk-choice { flex-direction: row; justify-content: flex-start; gap: 6px; width: auto; min-height: 48px; padding: 4px 8px 4px 6px; font-size: 13px; text-align: left; }
     .sk-frame:has(.sk-forms.is-open) #stacks-labels { visibility: hidden; }
-    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) { order: 0; }
-    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) .sk-menu { top: 10px; bottom: auto; flex-direction: column; }
-    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ .has-room)) .sk-arrow { scale: 1 -1; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ :is(.has-room, .is-loading))) { order: 0; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ :is(.has-room, .is-loading))) .sk-menu { top: 10px; bottom: auto; flex-direction: column; }
+    .is-open[data-showing="lab"] .sk-slot.is-bottom:not(:has(~ :is(.has-room, .is-loading))) .sk-arrow { scale: 1 -1; }
   }
   /* No room for both (menus.js): the sign and the arrow say enough, and a screen reader still hears the name. A name that is
      too long even then is shortened, so that the arrow stays in view. */

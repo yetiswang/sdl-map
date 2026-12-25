@@ -43,9 +43,10 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
     <div id="stacks-stage" data-showing="lab" data-catalogue={JSON.stringify(cat)} data-gaps={site.extras && ''}>
       <div class="sk-frame">
         <StacksMenus words={words} cat={cat} views={views} />
-        <div class="sk-scene">
+        <div class="sk-scene is-loading">
           <canvas id="stacks-canvas" hidden aria-hidden="true"></canvas>
           <StacksFlat site={site} />
+          <p class="sk-loading" role="status" data-pagefind-ignore>{t.loadingLab}</p>
           {/* Read with the picture, so that nobody takes the five for real labs. */}
           <p class="sk-scene-note" data-room-note="between" hidden>{t.exampleRooms}</p>
           <div class="sk-switches">
@@ -69,7 +70,11 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
       <span data-form-note="drug" hidden>{t.drugNote}</span>
     </p>
   </div>
-  <script is:inline>document.getElementById('stacks-app').hidden = false;</script>
+  {/* The flat drawing shows after 15 s without a room, also when something else holds up the page. */}
+  <script is:inline>
+    document.getElementById('stacks-app').hidden = false;
+    setTimeout(function () { document.querySelector('.sk-scene').classList.remove('is-loading'); }, 15000);
+  </script>
 
   <div class="sk-block sk-two">
     <div>
@@ -151,6 +156,14 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
   /* The canvas fills it; the flat drawing keeps clear of the filters. */
   .sk-scene { position: relative; flex: 1; min-height: 0; box-sizing: border-box; padding-block: var(--row); display: grid; place-items: center; container: scene / size; }
   #stacks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Until the room is there (page.js) only this line shows. The flat drawing keeps its place, unseen, and its names the
+     focus: the one that a key has reached is seen. */
+  .sk-loading { display: none; grid-area: 1 / 1; font-size: 15px; color: var(--ink-2); }
+  .is-loading:not(.has-room) .sk-loading { display: block; }
+  .is-loading:not(.has-room) .sk-plan { grid-area: 1 / 1; pointer-events: none; }
+  .is-loading:not(.has-room) .sk-plan :not(:focus-visible, :focus-visible *, :has(:focus-visible)) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .sk-loading { animation: sk-loading 1.6s ease-in-out infinite alternate; } }
+  @keyframes sk-loading { to { color: var(--ink); } }
   .sk-scene-note { position: absolute; inset: auto calc(var(--taken) + 14px) 8px 14px; margin: 0; font-size: 13px; line-height: 1.3; color: var(--ink-2); pointer-events: none; }
   [data-showing="between"] .sk-scene:not(.has-room) { padding-bottom: max(var(--row), 52px); }
   .sk-switches { position: absolute; inset: 10px 10px auto; display: flex; justify-content: flex-end; gap: 6px; pointer-events: none; }
@@ -322,9 +335,9 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
     .is-folded { display: block; }
     .sk-scene { aspect-ratio: 640 / 760; min-height: 400px; max-height: 600px; }
     /* With a part open the panel under the room matters more. The flat drawing keeps its height: its names need it. */
-    .is-open[data-showing="lab"] .sk-scene.has-room { aspect-ratio: auto; height: 340px; min-height: 0; }
+    .is-open[data-showing="lab"] .sk-scene:is(.has-room, .is-loading) { aspect-ratio: auto; height: 340px; min-height: 0; }
     /* The names of the plates stand under the room. */
-    [data-showing="computation"] .sk-scene.has-room { min-height: 540px; }
+    [data-showing="computation"] .sk-scene:is(.has-room, .is-loading) { min-height: 540px; }
     /* One in each corner, clear of the names; with computation the left corner belongs to the names, where they stand beside the stack. */
     .sk-switches { justify-content: space-between; }
     #stacks-pause { margin-left: auto; }

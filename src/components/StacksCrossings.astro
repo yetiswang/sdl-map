@@ -31,5 +31,5 @@ const stacks = site.stacks as any, words = site.words as any;
     #stacks-crossings .sk-label::after { content: none; }
     [data-showing] .has-room #stacks-crossings .sk-label:focus-visible { outline-offset: -3px; }
   }
-  @media (max-width: 760px) { [data-showing="between"] .sk-scene.has-room { min-height: 560px; } }
+  @media (max-width: 760px) { [data-showing="between"] .sk-scene:is(.has-room, .is-loading) { min-height: 560px; } }
 </style>
