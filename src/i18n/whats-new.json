@@ -1,0 +1,32 @@
+{
+  "en": {
+    "head": "What's new",
+    "stacks": "Stacks: how self-driving labs are being built, as a 3D lab with the papers behind each part.",
+    "drugs": "42 labs added, most recently in drug discovery. The map now holds 172.",
+    "claim": "Labs can look after their own entry and say what they are open to."
+  },
+  "zh": {
+    "head": "最近更新",
+    "stacks": "技术栈页面上线：以三维实验室展示自主实验室如何建设，每个部分都附有相关论文。",
+    "drugs": "新增 42 个实验室，最近一批以药物发现为主。图谱现收录 172 个项目。",
+    "claim": "实验室可以维护自己的条目，并说明愿意开展哪些合作。"
+  },
+  "zh-Hant": {
+    "head": "最近更新",
+    "stacks": "技術棧頁面上線：以三維實驗室展示自主實驗室如何建設，每個部分都附有相關論文。",
+    "drugs": "新增 42 個實驗室，最近一批以藥物發現為主。圖譜現收錄 172 個項目。",
+    "claim": "實驗室可以維護自己的條目，並說明願意開展哪些合作。"
+  },
+  "ja": {
+    "head": "更新情報",
+    "stacks": "技術スタックのページを公開しました。自律実験室がどのように作られているかを、各部分の論文とともに 3D の実験室で紹介します。",
+    "drugs": "42 件のラボを追加しました。直近の追加は主に創薬分野です。掲載数は 172 件になりました。",
+    "claim": "ラボが自分の項目を管理し、どのような協力に関心があるかを示せるようになりました。"
+  },
+  "ko": {
+    "head": "새 소식",
+    "stacks": "기술 스택 페이지를 공개했습니다. 자율 실험실이 어떻게 만들어지는지 각 부분의 논문과 함께 3D 실험실로 보여 줍니다.",
+    "drugs": "연구소 42곳을 추가했습니다. 최근에 추가한 곳은 주로 신약 개발 분야입니다. 지도에는 이제 172곳이 있습니다.",
+    "claim": "연구소가 자기 항목을 직접 관리하고 어떤 협력에 열려 있는지 알릴 수 있습니다."
+  }
+}

@@ -85,7 +85,7 @@ In this order, one browser at a time with nothing else running, or the timing ch
    because that engine leaves out the blur without a window: look at the header and the panel in Safari itself.
    One known exception in WebKit: "every name holds on to its station" at 768 px, where Instrument control touches Measure with its
    last letters while the view leans.
-3. `pin-clicks.mjs` and `pins.mjs` in both browsers and `small-phones.mjs`, if the map or the shell changed.
+3. `pin-clicks.mjs` and `pins.mjs` in both browsers and `small-phones.mjs`, if the map or the shell changed; `new-tag.mjs` (a minute) if the menu changed.
 4. `links.mjs` (about 11 minutes): nothing under "dead". Look at "refuses scripts" in a browser only if in doubt.
 5. `preprints.mjs` (several minutes): change a preprint that has been published to the published version, after reading it.
 6. Look at the page on a real iPhone and in Safari, then deploy as above.
@@ -93,6 +93,8 @@ In this order, one browser at a time with nothing else running, or the timing ch
 ## Conventions
 - Five locales: `en`, `zh`, `zh-Hant`, `ja`, `ko`. UI strings in `src/i18n/ui.json`, About in `about.json`,
   Chinese place names in `china-names.json`. Change every locale in the same commit.
+- A new feature goes on the About page under "What's new" (`updates` in `AboutBody.astro`, texts in `i18n/whats-new.json`) and may
+  carry the "New" tag in the menu, with a last day (`new-tag` in `UnifiedLayout.astro`).
 - Chinese name of the site: 全球自主实验室图谱. Use 自主实验室 for "self-driving lab" and 图谱 for "map".
 - Colours, type and surfaces come from tokens in `public/tokens.css`. Never hard-code a colour inline.
 - Fonts are self-hosted (`public/fonts/`). No third-party CDNs: visitor IPs stay off other servers.
