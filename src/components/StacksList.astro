@@ -93,7 +93,7 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
               </li>
             ))}
           </ul>
-        ) : <p class="sk-quiet">{t.noPublished}</p>}
+        ) : <p class="sk-quiet">{o.crossing ? t.noRun ?? t.noPublished : t.noPublished}</p>}
         {o.tools.length > 0 && (
           <details class="sk-fold">
             <summary>{t.toolsNamed}</summary>

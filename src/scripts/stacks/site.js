@@ -19,7 +19,9 @@ import { worldwide } from './tools.js';
  * With `extras` the 3D room shows only the options of this data (room/looks.js). `extras.words` says what this site has no need of:
  * `none` in a part without options, `elsewhere` over the uses of a tool elsewhere (`elsewhere` in the data), `origin` where its
  * maker is from (`origin`: china, abroad, open, lab or unnamed), and `worldwide` before the options that only `extras.other` has,
- * another view of the page with its data, the words of this language and its address. */
+ * another view of the page with its data, the words of this language and its address.
+ * `words.ui` may have two more: `noRun` for a crossing without a published case, in place of `noPublished`, and `noSourceRow`
+ * in the row of an empty layer of computation, in place of `noSource`: the row has one line, and a phone cuts a long one. */
 
 // Where the maker of a tool is from. Standards and formats have none.
 const ORIGINS = ['china', 'abroad', 'open', 'lab', 'unnamed'];

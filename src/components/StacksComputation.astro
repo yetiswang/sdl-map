@@ -59,7 +59,7 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
 <div class="sk-layers">
   {layers.map((l: any) => (
     <details data-layer={l.id} data-empty={l.items.length ? undefined : ''}>
-      <summary><b>{words.layers[l.id]}</b>{l.items.length ? <StackWords names={l.names} site={site} /> : <span>{t.noSource}</span>}</summary>
+      <summary><b>{words.layers[l.id]}</b>{l.items.length ? <StackWords names={l.names} site={site} /> : <span>{t.noSourceRow ?? t.noSource}</span>}</summary>
       <p class="sk-quiet">{words.layerTexts[l.id]}</p>
       {l.items.length > 0 && l.groups.map((g: any) => (
         <div data-split={g.id ?? ''}>

@@ -122,6 +122,19 @@ test('a crossing leaves out the list of what works today, and says once that not
   }
 });
 
+test('a site may have words of its own for a crossing without a case and for the row of an empty layer', async () => {
+  const quiet = gaps.quiet(stacks), own = structuredClone(quiet), layer = own.computation[0].layers[0], { noPublished, noSource } = en.ui;
+  layer.items = []; own.computation[0].used = [];
+  const parts = (html) => {
+    const all = partOf(html, 'section', `${own.computation[0].id}-computation`);
+    return { crossing: partOf(html, 'article', 'between-request'), used: all.slice(0, all.indexOf('data-half="available"')), row: all.match(new RegExp(`data-layer="${layer.id}"[^]*?</summary>`))[0] };
+  };
+  const plain = parts(await render({ stacks: own })), asked = await render({ stacks: own, words: { ...en, ui: { ...en.ui, noRun: 'No case yet', noSourceRow: 'None yet' } } }), said = parts(asked);
+  assert.deepEqual([count(plain.crossing, noPublished), count(plain.used, noPublished), count(plain.row, noSource)], [1, 1, 1]);
+  assert.deepEqual([count(said.crossing, 'No case yet'), count(said.crossing, noPublished), count(said.used, noPublished), count(said.row, '>None yet<'), count(said.row, noSource)], [1, 0, 1, 1, 0]);
+  assert.equal(count(asked, 'No case yet'), 2, 'in the crossings only');
+});
+
 test('without extras the page shows none of this', async () => {
   const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-says-more="/];
   const folded = (html) => html.match(/<article id="tool-[^]*?<\/article>/g).filter((card) => card.includes('<details'));
