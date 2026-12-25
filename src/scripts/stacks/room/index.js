@@ -1,6 +1,6 @@
 // The 3D room of the Stacks page. It shows the same state as the flat drawing
 // (state.js), over which it lies, and uses the names that are already in the page.
-// The flat drawing makes way once the first picture is there, and comes back when WebGL is lost or drawing fails.
+// The page says that the lab is loading until the first picture is there. The flat drawing shows when WebGL is lost or drawing fails.
 import { three, createStage } from './stage.js';
 import { createCamera } from './camera.js';
 import { buildLab } from './lab.js';

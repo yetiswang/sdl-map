@@ -101,6 +101,7 @@ async function withPage({ viewport = DESKTOP, theme = 'dark', room = false, ...o
     page.setDefaultTimeout(5000);
     page.setDefaultNavigationTimeout(30000); // a busy computer is no fault of the page
     page.errors = [];
+    page.flat = !room && options.javaScriptEnabled !== false;
     page.on('pageerror', (e) => page.errors.push(e.message));
     return await use(page);
   } finally {
@@ -126,6 +127,8 @@ async function load(page, path) {
 async function go(page, path) {
   await load(page, path);
   await page.waitForSelector('#stacks-stage[data-ready]', { timeout: 20000 });
+  // Without WebGL the flat drawing comes once the page knows that there will be no room.
+  if (page.flat) await page.waitForSelector('.sk-scene:not(.is-loading)', { timeout: 20000 });
   await settle(page);
 }
 async function address(page, hash) {
@@ -3951,6 +3954,59 @@ const CHECKS = {
     if (seen.hash !== '#films-make-vacuum' || seen.title !== words.en.options['films-make-vacuum'] || toHash((await roomInfo(page)).state, cat) !== seen.hash) miss(`the choice became ${seen.hash}, ${seen.title}`);
     return 2;
   }),
+
+  'room: the page says that it is loading, and never shows the flat drawing first': async (miss) => {
+    const watch = () => {
+      window.seen = [];
+      requestAnimationFrame(function step() {
+        const shows = (sel) => [...document.querySelectorAll(sel)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })), scene = document.querySelector('.sk-scene');
+        const now = scene && [['room', '#stacks-canvas'], ['flat', '#stacks-stage .fl, .sk-scene:not(.has-room) .sk-label'], ['loading', '.sk-loading']].filter(([, sel]) => shows(sel)).map(([name]) => name).join(' and ');
+        if (now && window.seen.at(-1)?.now !== now) window.seen.push({ now });
+        if (now) Object.assign(window.seen.at(-1), { high: scene.offsetHeight, top: scene.offsetTop }); // the last one: the address is read a moment after the first picture
+        requestAnimationFrame(step);
+      });
+    };
+    const counts = await Promise.all(Object.entries({ PHONE, DESKTOP }).flatMap(([size, viewport]) => ['', '#films-make', COMPUTATION[0], BETWEEN].map((hash) => withPage({ room: true, viewport }, async (page) => {
+      await page.addInitScript(watch);
+      await goRoom(page, `/stacks/${hash}`);
+      await page.waitForSelector('.sk-scene.has-room', { timeout: 20000 });
+      await settle(page);
+      const seen = await page.evaluate(() => window.seen), order = seen.map((s) => s.now).join(', ');
+      if (order !== 'loading, room') miss(`${size} ${hash}: ${order}`);
+      else for (const side of ['high', 'top']) if (Math.abs(seen[0][side] - seen[1][side]) > 1) miss(`${size} ${hash}: ${side} goes from ${seen[0][side]} to ${seen[1][side]} px`);
+      return 1;
+    }))));
+    // The script of the room comes late: the drawing after 15 s, and then the room after all. Meanwhile a part closes with the focus on its name.
+    counts.push(await withPage({ room: true, viewport: PHONE }, async (page) => {
+      let come;
+      const late = new Promise((done) => { come = done; });
+      await page.addInitScript(watch);
+      await page.route('**/*.js', async (route) => { const answer = await route.fetch(), body = await answer.text(); if (/WebGLRenderer/.test(body)) await late; await route.fulfill({ response: answer, body }); });
+      await go(page, '/stacks/#films-make');
+      await page.keyboard.press('Escape');
+      const focus = await page.evaluate(() => document.activeElement.dataset.part);
+      if (focus !== 'make') miss(`closed while loading: the focus is on ${focus}`);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForSelector('.sk-scene:not(.is-loading)', { timeout: 20000 });
+      await settle(page);
+      come();
+      await page.waitForSelector('.sk-scene.has-room', { timeout: 20000 });
+      await settle(page);
+      const order = (await page.evaluate(() => window.seen)).map((s) => s.now).filter((now, i, all) => now !== 'flat and loading' && now !== all[i - 1]).join(', ');
+      if (!/^loading, (loading, )?flat, room$/.test(order)) miss(`a late room: ${order}`);
+      return 1;
+    }));
+    // The room cannot be fetched: the flat drawing takes its place.
+    counts.push(await withPage({ room: true }, async (page) => {
+      await page.route('**/*.js', async (route) => { const answer = await route.fetch(), text = await answer.text(); return /WebGLRenderer/.test(text) ? route.abort() : route.fulfill({ response: answer, body: text }); });
+      await go(page, '/stacks/');
+      await page.waitForSelector('.sk-scene:not(.is-loading)', { timeout: 10000 }).catch(() => {});
+      const shown = await onStage(page);
+      if (shown !== 'flat') miss(`without its script: ${shown || 'nothing'} on stage`);
+      return 1;
+    }));
+    return counts.reduce((a, b) => a + b);
+  },
 
   'room: is fetched after the text': (miss) => withPage({ room: true }, async (page) => {
     await page.addInitScript(() => {

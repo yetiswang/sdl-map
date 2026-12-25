@@ -194,12 +194,15 @@ function tapped(work) {
   });
 }
 
-// The room is fetched once the text is in the page and the stage is in view. Without it the flat drawing stays.
-const letGo = () => { room = stage.room = null; };
+// The room is fetched once the text is in the page and the stage is in view. Until it is there the stage says that it is
+// loading. The flat drawing shows only where the room cannot come, or takes too long (StacksBody.astro).
+const showDrawing = () => $('.sk-scene').classList.remove('is-loading');
+const letGo = () => { room = stage.room = null; showDrawing(); };
 async function fetchRoom() {
   const { createRoom } = await import('./room/index.js');
   stage.room = await createRoom(stage, { onLost: letGo, only: 'gaps' in stage.dataset ? cat : null }); // on the stage for the browser checks
   room = stage.room;
+  if (!room) showDrawing();
   room?.show(state);
   showPlates();
 }
@@ -207,7 +210,7 @@ function awaitRoom() {
   new IntersectionObserver((entries, sight) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     sight.disconnect();
-    fetchRoom().catch((e) => { letGo(); console.warn('The 3D room could not be loaded; the flat drawing stays.', e); });
+    fetchRoom().catch((e) => { letGo(); console.warn('The 3D room could not be loaded; the flat drawing takes its place.', e); });
   }).observe(stage);
 }
 
