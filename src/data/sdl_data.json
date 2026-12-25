@@ -121,7 +121,7 @@
     "scale": "national",
     "invest": 0,
     "investLabel": "—",
-    "url": "https://www.motie.go.kr/en/main.do",
+    "url": "https://english.motir.go.kr/",
     "sources": [
       "https://pubs.rsc.org/en/content/articlelanding/2025/dd/d6dd00024j",
       "https://biz.newdaily.co.kr/site/data/html/2024/10/17/2024101700207.html"
@@ -346,7 +346,7 @@
     "scale": "single",
     "invest": 40,
     "investLabel": "$40M (CMU, cloud lab build)",
-    "url": "https://cloudlab.cmu.edu/",
+    "url": "https://www.cmu.edu/mcs/research/cloud-lab/index.html",
     "sources": [
       "https://www.cmu.edu/mcs/research/cloud-lab/index.html",
       "https://www.cmu.edu/news/stories/archives/2021/august/first-academic-cloud-lab.html"
@@ -371,7 +371,7 @@
     "scale": "single",
     "invest": 0,
     "investLabel": "—",
-    "url": "https://www.cmu.edu/chemistry/news/2023/1220_ai-coscientist-automates-discovery.html",
+    "url": "https://www.cmu.edu/news/stories/archives/2023/december/cmu-designed-artificially-intelligent-coscientist-automates-scientific-discovery",
     "sources": [
       "https://doi.org/10.1038/s41586-023-06792-0",
       "https://www.cmu.edu/news/stories/archives/2023/december/cmu-designed-artificially-intelligent-coscientist-automates-scientific-discovery",
@@ -2706,7 +2706,7 @@
     "scale": "7 materials across 5 nanomaterial classes",
     "invest": 0,
     "investLabel": "—",
-    "url": "https://www.bam.de/Content/EN/Standard-Articles/About-us/Jobs-and-Careers/Young-Science/project-group-ruehle-self-driving-lab-advanced-materials.html",
+    "url": "https://doi.org/10.1021/acsnano.4c17504",
     "sources": [
       "https://doi.org/10.1021/acsnano.4c17504",
       "https://doi.org/10.1038/s41570-026-00847-2"
