@@ -221,9 +221,9 @@ const mini = [[-42, -22, 'decide'], [42, -22, 'make'], [42, 22, 'measure'], [-42
   .fl.has-choice .fl-token .is-on { display: block; }
   .fl.has-choice .fl-token-plain { display: none; }
   @media (prefers-reduced-motion: reduce) { .sk-label, .has-room :is(#stacks-labels, #stacks-crossings) .sk-label { transition: none; } }
-  /* For a finger the names in the room answer on 44 px and look as before; the rows under the room stand that far apart. */
+  /* For a finger the names answer on 44 px and look as before; the rows under the room stand that far apart. */
   @media (pointer: coarse) {
-    .has-room .sk-label::after { content: ""; position: absolute; inset: min(0px, calc((100% - 45px) / 2)); }
+    .sk-label::after { content: ""; position: absolute; inset: min(0px, calc((100% - 45px) / 2)); }
     .has-room #stacks-labels { row-gap: 8px; }
     .has-room.is-near #stacks-labels { gap: 8px 23px; }
   }

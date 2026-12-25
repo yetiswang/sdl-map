@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { N8AOPass } from 'n8ao';
 import * as three from 'three';
 import { atOnce } from './turns.js';
+import { webglOf } from '../webgl.js';
 
 export { three };
 
@@ -265,7 +266,7 @@ const SHARPNESS = [2, 1.5, 1.25, 1];
 
 /** @returns the stage, or null when the browser has no WebGL */
 export function createStage(canvas) {
-  const context = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  const context = webglOf(canvas);
   if (!context) return null;
   const small = Math.min(screen.width, innerWidth) < 640;
   const renderer = new three.WebGLRenderer({ canvas, context });

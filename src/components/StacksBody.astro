@@ -359,5 +359,10 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
     .sk-rows.is-brief li > span { margin-top: -12px; }
     .sk-panel a:not(.sk-rows a) { display: inline-block; padding: calc((44px - 1lh) / 2) 0; }
     .sk-panel .sk-close { margin-top: -8px; }
+    /* What stands by itself below the frame too. Links inside a sentence or in a line with a source keep their height. */
+    .sk-block > details > summary { padding-block: calc((44px - 1lh) / 2); }
+    #stacks-file a { min-height: 44px; }
+    .sk-letters a, .sk-foot > a { padding: calc((44px - 1lh) / 2) 0; }
+    .sk-letters li { padding: 0; }
   }
 </style>

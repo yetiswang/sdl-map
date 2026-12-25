@@ -6,6 +6,7 @@ import { showFlat, showLayers } from './flat.js';
 import { createMenus } from './menus.js';
 import { createDock } from './dock.js';
 import { createPanel, inView } from './panel.js';
+import { webglOf } from './webgl.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const stage = $('#stacks-stage'), panelElement = $('#stacks-panel'), list = $('#stacks-list');
@@ -199,6 +200,7 @@ function tapped(work) {
 const showDrawing = () => $('.sk-scene').classList.remove('is-loading');
 const letGo = () => { room = stage.room = null; showDrawing(); };
 async function fetchRoom() {
+  if (!webglOf($('#stacks-canvas'))) { letGo(); return; }
   const { createRoom } = await import('./room/index.js');
   stage.room = await createRoom(stage, { onLost: letGo, only: 'gaps' in stage.dataset ? cat : null }); // on the stage for the browser checks
   room = stage.room;

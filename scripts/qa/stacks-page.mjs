@@ -2204,6 +2204,41 @@ const CHECKS = {
     return seen.reduce((a, b) => a + b);
   },
 
+  // Round the panel too, on a phone: with the room and with the flat drawing. A name counts with the area that answers around
+  // it (`::after`). A link inside a sentence or in a line with a source may be smaller.
+  'the page: large enough for a finger on a phone': async (miss) => {
+    const counts = await Promise.all([true, false].flatMap((room) => ['en', 'zh', 'ja'].map((locale) => withPage({ room, viewport: PHONE, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, async (page) => {
+      await goRoom(page, ROUTES[locale]);
+      let n = 0;
+      for (const [what, hash, open] of [['at first', ''], ['the forms open', '', '.sk-forms .sk-head'], ['the views open', '', '.sk-views .sk-head'], ['the tools unfolded', '', '#stacks-tools summary'], ['the check unfolded', '', '#stacks-check summary'], ['a part', '#films-make'], ['computation', COMPUTATION[0]], ['between labs', BETWEEN]]) {
+        await address(page, hash || '#x');
+        if (open) await page.evaluate((s) => document.querySelector(s).click(), open);
+        await page.waitForTimeout(400);
+        const { found, faults } = await page.evaluate(() => {
+          const all = [...document.querySelectorAll('main :is(button, summary, input, a)')].filter((e) => !e.closest('#stacks-panel') && e.checkVisibility({ visibilityProperty: true, opacityProperty: true })), faults = [];
+          const inText = (e) => e.matches('p:not(.sk-foot, #stacks-file) a, .sk-source a, .sk-map a');
+          const boxes = all.filter((e) => !inText(e)).map((e) => {
+            const b = e.getBoundingClientRect(), after = getComputedStyle(e, '::after'), [top, bottom] = after.content !== 'none' && after.position === 'absolute' ? [after.top, after.bottom].map((v) => Math.min(0, parseFloat(v) || 0)) : [0, 0];
+            return { name: e.textContent.trim().slice(0, 30) || e.id, menu: !!e.closest('.sk-menu'), own: [b.left, b.right, b.top, b.bottom], high: b.height - top - bottom, top: b.top + top, bottom: b.bottom - bottom };
+          });
+          boxes.forEach((b, i) => {
+            if (b.high < 43.9) faults.push(`${b.name} is ${b.high.toFixed(0)} high`);
+            // What answers for one name never lies on another. An open filter lies over them on purpose.
+            for (const o of boxes) if (o !== b && !o.menu && !b.menu && Math.min(b.own[1], o.own[1]) - Math.max(b.own[0], o.own[0]) > 1 && Math.min(b.bottom, o.own[3]) - Math.max(b.top, o.own[2]) > 1) faults.push(`${b.name} lies on ${o.name}`);
+          });
+          return { found: boxes.length, faults };
+        });
+        if (open?.includes('sk-head')) await page.keyboard.press('Escape');
+        for (const f of new Set(faults)) miss(`${locale}, ${room ? 'room' : 'flat'}, ${what}: ${f}`);
+        n += found;
+      }
+      if (!await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) miss('this is no touch screen');
+      return n;
+    }))));
+    if (!counts.every(Boolean)) miss('nothing found on one of the pages');
+    return counts.reduce((a, b) => a + b);
+  },
+
   async 'layout and touch targets'(miss) {
     return perLocale(miss, (locale, route) => withPage({}, async (page) => {
       await go(page, route);
@@ -2971,6 +3006,15 @@ const CHECKS = {
       page.errors.forEach((e) => miss(`${when}: ${e}`));
     };
     await withPage({}, async (page) => { await goRoom(page, '/stacks/'); await hasFlat(page, 'without WebGL'); });
+    // Nobody waits for a room that cannot come: without WebGL its script, the largest file of the page, is not asked for.
+    await withPage({}, async (page) => {
+      let asked = 0;
+      await page.route('**/*.js', async (route) => { const answer = await route.fetch(), body = await answer.text(); if (/WebGLRenderer/.test(body)) { asked++; return; } await route.fulfill({ response: answer, body }); });
+      await load(page, '/stacks/');
+      await page.waitForSelector('.sk-scene:not(.is-loading)', { timeout: 5000 }).catch(() => {});
+      await hasFlat(page, 'without WebGL, on a slow line');
+      if (asked) miss('without WebGL the script of the room is asked for');
+    });
     await withPage({ room: true }, async (page) => {
       await goRoom(page, '/stacks/');
       if (await onStage(page) !== 'room') miss('there was no room to lose');
@@ -3001,7 +3045,7 @@ const CHECKS = {
       await hasFlat(page, `an error in ${from}`);
       if (await page.evaluate(() => document.querySelector('#stacks-stage').room)) miss(`an error in ${from}: the page holds on to the room`);
     });
-    return 4;
+    return 5;
   },
 
   'room: gives back what it took': (miss) => withPage({ room: true }, async (page) => {
