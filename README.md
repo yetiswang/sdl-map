@@ -35,8 +35,20 @@
 
 > Self-Driving Labs (SDLs) close the loop between AI-driven hypothesis, automated synthesis, and online characterisation. This list catalogues the people, programmes, and platforms doing the work. It captures the landscape as I read it, not as it indexes itself. Entries reflect public information as of December 2026 and are continuously revised through the [interactive map](https://sdl-map.discoverylabs.nl/).
 
+## 🆕 New: Stacks
+
+The [Stacks page](https://sdl-map.discoverylabs.nl/stacks/), live since 25 December 2026, shows how self-driving labs are being built globally, as an animated 3D lab. Click a part (decide, make, measure, analyse, sample transfer, orchestration, data management or instrument control) to see published options and the papers behind them. You can switch between seven sample forms, from films to drug discovery. Two more views cover computation and what can pass between connected labs, and all the data can be downloaded as CSV. The labs shown are virtual, and nothing on the page is a ranking or a recommendation.
+
+<p align="center">
+  <img src="public/stacks-room.jpg" alt="The Stacks page: a virtual lab in 3D with the parts Decide, Make, Measure, Analyse, Orchestration, Data management, Instrument control and Sample transfer, and a choice of seven sample forms" width="850">
+</p>
+
+How it was checked: Claude, an AI model, helped find and read the sources, and for 29 papers only the abstract could be read. Something wrong or missing? Please [open an issue](https://github.com/yetiswang/sdl-map/issues/new/choose).
+
 ## 📚 Contents
 
+- [🆕 New: Stacks](#-new-stacks)
+- [🧭 Pages on the site](#-pages-on-the-site)
 - [🌍 National Programmes & Consortia](#-national-programmes--consortia)
 - [🎓 Academic Groups](#-academic-groups)
 - [🏭 Commercial & Industrial](#-commercial--industrial)
@@ -46,6 +58,19 @@
 - [🛠 Local Development](#-local-development)
 - [🤝 Contributing](#-contributing)
 - [📜 License](#-license)
+
+---
+
+## 🧭 Pages on the site
+
+- [Map](https://sdl-map.discoverylabs.nl/): all entries on a globe or a flat map, with filters and export.
+- [List](https://sdl-map.discoverylabs.nl/list/): all entries as searchable cards, each with its own page and sources.
+- [Timeline](https://sdl-map.discoverylabs.nl/timeline/): growth by start year.
+- [Watch](https://sdl-map.discoverylabs.nl/watch/): a curated news feed, also as [RSS](https://sdl-map.discoverylabs.nl/watch.xml).
+- [Stacks](https://sdl-map.discoverylabs.nl/stacks/): published options for each part of a self-driving lab.
+- [About](https://sdl-map.discoverylabs.nl/about/): who keeps the map and what gets in.
+
+The site is in English, simplified and traditional Chinese, Japanese and Korean.
 
 ---
 
@@ -62,7 +87,7 @@ Large public-sector or trans-institutional SDL programmes with national or pan-r
 - [DiscoveryLabNL](https://discoverylabs.nl/) - Dutch national infrastructure for AI-driven materials discovery, coordinated by TU/e, with energy materials as the first priority domain (Eindhoven, Netherlands · €30M planned).
 - [Shenzhen Synthetic Biology Infrastructure](https://infrasynbio.siat.ac.cn/en) - CAS SIAT-led national major science infrastructure at Guangming Science City: modular fully-automated workcells running the synthetic-biology design-build-test-learn loop at high throughput, open to academic and industrial users (Shenzhen, China · national major RI · CNY 700M+ equipment).
 - [HELMA (Helmholtz Acceleration Alliance)](https://www.helma.kit.edu/) - KIT-led Helmholtz consortium positioning Germany's autonomous SDLs for health, energy storage, catalysis, and electronics in smart data centres (Karlsruhe, Germany · internal Helmholtz funding).
-- [Korea 500 SDL Initiative](https://www.motie.go.kr/en/main.do) - MOTIE's October 2024 AI+R&D Strategy commits Korea to 500 autonomous laboratories by 2030 across nanomaterials, catalysis, organic chemistry, and bioengineering (Seoul, Korea · a target, no committed budget published).
+- [Korea 500 SDL Initiative](https://english.motir.go.kr/) - MOTIE's October 2024 AI+R&D Strategy commits Korea to 500 autonomous laboratories by 2030 across nanomaterials, catalysis, organic chemistry, and bioengineering (Seoul, Korea · a target, no committed budget published).
 - [MARVEL-AI](https://www.meti.gov.sg/newsroom/delivered-speech-by-deputy-prime-minister-and-minister-for-energy--trade-and-industry--trade--gan-kim-yong-at-switch-2026-opening-ceremony/) - Singapore's national materials discovery platform, announced on 27 Oct 2026 with an initial S$150M government investment: AI models identify promising materials and design experiments, and self-driving laboratories synthesise and test them, for metal alloys, polymers and organics, ceramics and composites. Led by A*STAR and anchored at its Institute of Materials Research and Engineering, with access for companies including start-ups and SMEs (Singapore · S$150M).
 - [NUS AI for Science (AI4S)](https://news.nus.edu.sg/ai-for-science-nus-4-ai-based-projects/) - Singapore's National Research Foundation AI4S programme (launched June 2026); NUS leads four of eight inaugural projects, anchored by the Materials Data Foundry (Novoselov + Aspuru-Guzik, I-FIM) building an open AI-and-robotics autonomous lab to link synthesis protocols to real-world material performance (Singapore · S$120M NRF).
 - [PEPR DIADEM](https://www.pepr-diadem.fr/) - France 2030 programme run by CNRS, CEA, and seven academic partners, funding 51 projects that fuse AI with synthesis and characterisation across France (Paris, France · €85M / 8 yrs).
@@ -78,7 +103,7 @@ Large public-sector or trans-institutional SDL programmes with national or pan-r
 - [Ewha IMMS Self-Driving Lab](https://imms.ewha.ac.kr/en/) - Korea's MSIT / NRL 2.0 national research laboratory at Ewha Womans University (director Hoi Ri Moon); a 330 m² self-driving lab (a 1,650 m² lab announced Sep 2026) with ten function-based workstations across five material classes, a Bayesian-optimisation and LLM-agent decision layer, moving to open-access user operation from 2028 (Seoul, Korea · KRW 114B / 10 yrs).
 - [ARES (AFRL)](https://afresearchlab.com/) - The Air Force Research Laboratory's Autonomous Research System (Maruyama): ARES OS was the first major infrastructure package for SDL deployment, demonstrated on autonomous carbon-nanotube growth (Dayton, USA · AFRL).
 - [CAMEO (NIST)](https://www.nist.gov/) - NIST's closed-loop autonomous system (Kusne) running Bayesian phase mapping jointly with property optimisation live on synchrotron beamlines, with opt-in human collaboration (Gaithersburg, USA · NIST).
-- [MINERVA (BAM)](https://www.bam.de/Content/EN/Standard-Articles/About-us/Jobs-and-Careers/Young-Science/project-group-ruehle-self-driving-lab-advanced-materials.html) - BAM's modular robotic platform (Rühle group) for synthesis, purification, and in-line characterisation of nano- and advanced materials (seven materials across five classes), with ELN/LIMS integration via OpenBIS (Berlin, Germany · BAM).
+- [MINERVA (BAM)](https://doi.org/10.1021/acsnano.4c17504) - BAM's modular robotic platform (Rühle group) for synthesis, purification, and in-line characterisation of nano- and advanced materials (seven materials across five classes), with ELN/LIMS integration via OpenBIS (Berlin, Germany · BAM).
 - [Swiss Cat+](https://www.epfl.ch/research/facilities/swisscat/) - ETH Domain-funded national catalysis infrastructure jointly operated by EPFL and ETH Zurich, combining robotic high-throughput experimentation, AI-guided experimental design, and automated workflows to enable self-driving laboratories for catalyst discovery and optimization across homogeneous and heterogeneous catalysis
 - [BESSY III](https://www.helmholtz-berlin.de/forschung/quellen/bessy3/index_en.html) - HZB's 4th-generation soft-to-tender X-ray source for Berlin-Adlershof, planned from the ground up around intelligent autonomous experimentation, AI-supported sample synthesis and handling, and FAIR data, with synthesis and characterisation laboratories on the same integrated research campus; CDR due 2027, construction from 2032, operations mid-2030s (Berlin, Germany · ≈€900M construction estimate).
 - [HELIOS](https://amolf.nl/news/amolf-cwi-and-differ-launch-helios-project-with-nwo-i-funding) - AI-guided materials discovery facility for solar energy materials of three Dutch research institutes: AMOLF brings the functional-materials research, CWI leads the AI, and DIFFER the systems engineering, machine learning and data management, aiming at a halide perovskite solar cell of about twenty layers (Amsterdam, Netherlands · €3.71M NWO-I).
@@ -108,9 +133,9 @@ Single-institution or PI-led groups operating SDLs in the lab.
 - [Abolhasani Lab](https://www.abolhasanilab.com/) - Self-driving fluidic lab combining microreactor flow chemistry, robotics, and AI to accelerate perovskite quantum dots and energy-relevant materials (Raleigh, USA · NC State).
 - [AMADAP](https://www.solar.fau.de/) - Brabec group platform spanning high-throughput synthesis, SPINBOT spin-coating, and the AMANDA device line to autonomously discover emerging photovoltaic materials (Erlangen, Germany · FAU + HI-ERN + FZJ).
 - [Aurora (Empa)](https://www.empa.ch/econversion) - Battaglia Lab's autonomous robotic battery-materials platform automating electrolyte formulation, cell assembly, and cycling on >1200 cycler channels, with ontologized FAIR data management (Duebendorf, Switzerland · Empa).
-- [CMU Cloud Lab](https://cloudlab.cmu.edu/) - Remote-access 24/7 facility with 200+ instruments letting researchers anywhere design and run autonomous chemistry, biology, and materials experiments (Pittsburgh, USA · Carnegie Mellon).
+- [CMU Cloud Lab](https://www.cmu.edu/news/stories/archives/2021/august/first-academic-cloud-lab.html) - Remote-access 24/7 facility with 200+ instruments letting researchers anywhere design and run autonomous chemistry, biology, and materials experiments (Pittsburgh, USA · Carnegie Mellon).
 - [Cooper Group / MIF Liverpool](https://www.liverpool.ac.uk/materials-innovation-factory/) - Andy Cooper's mobile robot chemists roam the Materials Innovation Factory, autonomously running photocatalyst, porous-material, and CO₂-capture experiments; the £81M MIF opened in 2017, building on the robotic Centre for Materials Discovery running since 2007 (Liverpool, UK).
-- [Coscientist](https://www.cmu.edu/chemistry/news/2023/1220_ai-coscientist-automates-discovery.html) - LLM-driven agent from Gabe Gomes' group that reads literature, plans syntheses, and controls liquid-handling robots from natural-language prompts (Pittsburgh, USA · CMU).
+- [Coscientist](https://www.cmu.edu/news/stories/archives/2023/december/cmu-designed-artificially-intelligent-coscientist-automates-scientific-discovery) - LLM-driven agent from Gabe Gomes' group that reads literature, plans syntheses, and controls liquid-handling robots from natural-language prompts (Pittsburgh, USA · CMU).
 - [Cronin Group / Chemify](https://www.chem.gla.ac.uk/cronin/) - Glasgow group behind the Chemputer and chemputation: synthesis encoded as executable code on universal robotic platforms, commercialised through spinout Chemify (Glasgow, UK · U Glasgow).
 - [DeepH (Duan Group)](https://www.sciencedirect.com/science/article/pii/S2095927324004079) - Tsinghua physics group developing DeepH, a universal neural-network DFT Hamiltonian model accelerating electronic-structure prediction across arbitrary material structures (Beijing, China · Tsinghua).
 - [DIFFER Autonomous Energy Materials Discovery (Süleyman Er)](https://www.differ.nl/research/autonomous-energy-materials-discovery) - Computational group screening energy materials (redox-flow electrolytes, electrocatalysts) via high-throughput DFT plus ML over public chemical databases (Eindhoven, Netherlands · NWO institute).
@@ -202,7 +227,7 @@ For-profit SDL companies, pharma in-house programmes, and hardware/instrument ve
 - [Mattiq](https://mattiq.com) - Northwestern spinout running high-throughput combinatorial megalibrary synthesis of millions of nanomaterials per day to train AI for clean-energy catalysts (Chicago, USA · $15M seed).
 - [Dunia Innovations](https://dunia.ai) - Self-driving labs running the full design-make-test-analyse loop for electrocatalyst, battery, and CO2-conversion materials, scaling to a €280M Berlin GigaLab (Berlin, Germany · €10.6M seed; €280M GigaLab planned).
 - [ChemLex](https://chemlex.com) - 24/7 fully automated robotic synthesis line (~800 reactions/day) coupling AI to wet-lab chemistry for drug discovery (Singapore · $45M).
-- [MegaRobo 镁伽科技](https://en.megarobo.tech/) - China's largest smart-lab robotics company, building autonomous agents that run real experiments across life sciences, chemistry, and energy materials (Beijing, China · ≈$426M raised).
+- [MegaRobo 镁伽科技](https://en.megarobo.com/) - China's largest smart-lab robotics company, building autonomous agents that run real experiments across life sciences, chemistry, and energy materials (Beijing, China · ≈$426M raised).
 - [FutureHouse / Edison Scientific](https://www.futurehouse.org/) - AI-scientist agent stack (the Robin multi-agent discovery system) coupled to its own robotic wet lab; for-profit spinout Edison (San Francisco, USA · $70M).
 - [SOLVE Chemistry](https://www.solvechemistry.com/) - London SDL flow lab pairing online-UHPLC high-throughput experimentation with Bayesian optimisation for predictive process chemistry and right-first-time scale-up (London, UK · £4M seed).
 - [ABB Robotics](https://new.abb.com/products/robotics) - Industrial robotics arm supplying GoFa and YuMi collaborative arms plus AVR autonomous mobile robots for multi-vendor lab workcells (Zürich, Switzerland · Public).
@@ -254,14 +279,14 @@ Software platforms, scheduling layers, and instrument-connectivity standards tha
 Everything on the map can be taken with you:
 
 - **Dataset** — [`sdl-data.txt`](https://sdl-map.discoverylabs.nl/sdl-data.txt) (grouped plain text) · [`sdl-data.csv`](https://sdl-map.discoverylabs.nl/sdl-data.csv) · [`sdl-data.xlsx`](https://sdl-map.discoverylabs.nl/sdl-data.xlsx). Regenerated from `src/data/sdl_data.json` at every build, so they always match the live pins. Download buttons also sit on the [list page](https://sdl-map.discoverylabs.nl/list/).
-- **Stacks page**: the [Stacks page](https://sdl-map.discoverylabs.nl/stacks/) shows the options for each part of a self-driving lab with papers that report them; the data behind it is in [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv).
+- **Stacks data**: [`sdl-stacks.csv`](https://sdl-map.discoverylabs.nl/stacks/sdl-stacks.csv) holds everything on the [Stacks page](https://sdl-map.discoverylabs.nl/stacks/) in English, with links to the sources. It is made from `src/data/sdl_stacks.json` at every build.
 - **Map export** — the map's *Export map…* dialog renders the current filter selection (type, maturity, domain, characterisation, **country**) to SVG, PNG, JPEG, or a one-page PDF, in light or dark, with legend and attribution. Built for reports and slides.
 - **Analysis charts** — [`sdl-analytics.zip`](https://sdl-map.discoverylabs.nl/analytics/sdl-analytics.zip): seven matplotlib charts (country, tier, domain, maturity, AI-readiness distributions; growth by year; reported investment) as SVG + PNG, regenerated with `npm run analytics` on every dataset update.
 - **View toggle** — the map now offers a flat Natural Earth projection alongside the globe for a one-glance world overview.
 
 ## 📐 Data Schema
 
-Pin data is inline in [`index.html`](./index.html) (look for `window.SDL_DATA = [...]`). Each entry:
+The entries are in [`src/data/sdl_data.json`](./src/data/sdl_data.json). Each entry:
 
 ```js
 {
@@ -273,29 +298,57 @@ Pin data is inline in [`index.html`](./index.html) (look for `window.SDL_DATA = 
   flag: "🇬🇧",
   lat: 51.51, lon: -0.13,
   tier: "national",              // national | academic | commercial | labos
-  domain: "cross-domain",        // chemistry | materials | energy | biology | batteries | drug-discovery | orchestration | cross-domain
-  maturity: "prototype",         // concept | prototype | operational | industrial
-  charact: "single-technique",   // synthesis-only | single-technique | multi-technique | advanced-multimodal
+  domain: "cross-domain",        // chemistry | materials | energy | biology | batteries | drug-discovery | biomaterials | orchestration | cross-domain
+  maturity: "operational",       // concept | prototype | operational | industrial
+  charact: "—",                  // synthesis-only | single-technique | multi-technique | advanced-multimodal | integrated | — (unclear)
   ai: "strong",                  // strong | partial | planned | none
   scale: "national",
   invest: 8,                     // estimated investment in millions (drives salience)
   investLabel: "£6M",
   url: "https://aria.org.uk/",
-  sources: ["https://aria.org.uk/funding-opportunities/", ...]
+  sources: ["https://aria.org.uk/funding-opportunities/", ...],
+  start: 2025                    // start year
 }
 ```
+
+Each entry also has a `blurb`, the short description on its card.
+
+The other data files are in the same folder:
+
+- [`sdl_stacks.json`](./src/data/sdl_stacks.json): the Stacks page, with its sources, options, computation layers, links between labs, and tools and equipment. Names and labels in five languages are in [`src/i18n/stacks.json`](./src/i18n/stacks.json).
+- [`sdl_watch.json`](./src/data/sdl_watch.json): the items of the Watch feed.
+- [`sdl_evolution.json`](./src/data/sdl_evolution.json): eras and milestones on the timeline.
 
 ---
 
 ## 🛠 Local Development
 
+You need Node.js 22.12 or later. The site is built with [Astro](https://astro.build/).
+
 ```bash
 git clone https://github.com/yetiswang/sdl-map.git
 cd sdl-map
-python3 -m http.server 8000
+npm ci
+npm run dev        # http://127.0.0.1:4321
+npm test           # unit and data tests
+npm run build      # writes dist/, with the search index
+npm run preview    # serves the build
 ```
 
-Open `http://localhost:8000/` (loads `index.html`). Edit in place, commit, and push to deploy via GitHub Pages.
+| Folder | What is in it |
+|---|---|
+| `src/data/` | Entries, Stacks data, Watch items and timeline milestones |
+| `src/i18n/` | Texts in five languages |
+| `src/pages/` | Pages and generated downloads |
+| `src/components/`, `src/layouts/` | Page parts and the shared frame |
+| `src/scripts/stacks/` | The Stacks page in the browser; the 3D lab is in `room/` |
+| `public/` | The map (`map-legacy.html`, `map-*.js`), fonts, images and charts |
+| `scripts/` | Charts, README banner, logo files and checks |
+| `scripts/qa/` | Unit tests and browser checks |
+
+The browser checks use an installed Google Chrome and a running dev server. For the Stacks page: `node scripts/qa/stacks-page.mjs --base http://127.0.0.1:4321` and `node scripts/qa/stacks-connected.mjs --base http://127.0.0.1:4321`. Two more scripts check its sources: `links.mjs` looks for dead links and `preprints.mjs` for published versions of preprints.
+
+Pushing to `main` does not update the live site. GitHub Pages serves the `gh-pages` branch; the steps are in [`CLAUDE.md`](./CLAUDE.md), and the visual rules in [`DESIGN.md`](./DESIGN.md).
 
 ---
 
