@@ -5,7 +5,7 @@
  * can be unit-tested in Node (scripts/qa/clusters.test.mjs, `npm test`) and
  * reasoned about without a browser.
  *
- * Model (2026-09-20 redesign, plan in the vault: 30-Projects/SDL-Map/):
+ * Model (2026-09-20 redesign):
  *  - buildHierarchy(points) runs ONCE: agglomerative clustering on great-
  *    circle distance with centroid linkage. n ≈ 120 → a few ms.
  *  - cut(tree, thresholdKm) runs per frame: the displayed set is the tree

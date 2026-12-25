@@ -1,6 +1,6 @@
 /* glass.css — Vitrine: the one material for chrome that floats over the live
    map. Shared by the Astro shell (sticky header) and the iframe map.
-   Spec: vault 30-Projects/SDL-Map/2026-09-20-liquid-glass-motion-spec.md.
+   The rules are in DESIGN.md, "Glass".
 
    How it works: a surface opts in with class="glass" (or "glass glass-strong"
    when its whole job is to be read). Inside @supports the class sets five
