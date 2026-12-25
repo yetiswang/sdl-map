@@ -20,7 +20,7 @@
     "url": "https://acceleration.utoronto.ca/",
     "sources": [
       "https://acceleration.utoronto.ca/vision",
-      "https://acceleration.utoronto.ca/facilities",
+      "https://acceleration.utoronto.ca/ac-labs-and-facilities",
       "https://www.utoronto.ca/news/experts-say-200-million-grant-awarded-u-t-will-drive-big-science-acceleration-consortium",
       "https://news.engineering.utoronto.ca/new-acceleration-consortium-at-university-of-toronto-applies-artificial-intelligence-to-discovery-of-advanced-materials/"
     ],
@@ -1085,7 +1085,7 @@
     "investLabel": "Government",
     "url": "https://www.shlab.org.cn/",
     "sources": [
-      "https://open-sciencelab.github.io/index.html"
+      "https://www.shlab.org.cn/news/5444192"
     ],
     "start": 2020
   },
@@ -1613,7 +1613,7 @@
     "url": "https://atinary.com/",
     "sources": [
       "https://atinary.com/technology/sdlabs/",
-      "https://www.chemspeed.com/news/atinaryxchemspeed/"
+      "https://www.chemspeed.com/press/atinaryxchemspeed/"
     ],
     "start": 2019
   },
