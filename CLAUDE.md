@@ -78,8 +78,10 @@ Everything on the page stands in `src/data/sdl_stacks.json`; its names and label
 8. The Stacks components, `src/scripts/stacks/` and `src/utils/stacks-csv.js` are copied to a second site. They import only one another and
    take everything of a site from `site` (`src/scripts/stacks/site.js`, read by the build only). A researched text is printed through
    `StackText.astro` or `inLanguage`, never with `lang="en"` by hand, so that the other site can show it in Chinese
-   (`src/i18n/stacks-text.zh.json`, or `text_zh`, `short_zh`, `what_zh` beside the text). After a change that a visitor must not see:
-   `node scripts/qa/same-pages.mjs <older dist> dist`.
+   (`src/i18n/stacks-text.zh.json`, or `text_zh`, `short_zh`, `what_zh` beside the text). Nothing on this site reads that file yet, but the
+   three fields in the data would also show on this site's own zh page. After a change that a visitor must not see:
+   `node scripts/qa/same-pages.mjs <older dist> dist`. It also reports a page of which only an inlined script changed (the Stacks
+   search is one), so look at what differs.
 9. When an entry leaves the map, `npm test` reports "unknown entry": take its id out of `entries`. The paper itself can stay.
 
 ## Before a release

@@ -66,8 +66,8 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
           {g.name && <h4>{g.name}</h4>}
           {g.items.length > 0 ? (
             <ul class="sk-items">
-              {g.items.map((i: any) => (
-                <li data-item data-short={shortOf(site, i)['data-short']} data-translated={shortOf(site, i)['data-translated']}>
+              {g.items.map((i: any) => { const short = shortOf(site, i); return (
+                <li data-item data-short={short['data-short']} data-translated={short['data-translated']}>
                   <p><StackText tag="span" text={i.text} own={i.text_zh} site={site}><b lang={nameOf(site, i).lang}>{nameOf(site, i).text}.</b>{' '}</StackText>{i.learned && <span class="sk-tag is-learned">{t.learnedTag}</span>}</p>
                   {!namedByLab(i) && <Fragment>{!judged(i) && <span class="sk-kind">{t.namedIn}</span>}{' '}<StackSource id={i.source} site={site} role={judged(i) ? t.rolePaper : undefined} /></Fragment>}
                   <StackAlso item={i} site={site} />
@@ -78,7 +78,7 @@ const own = (i: any) => (i.lab ?? []).filter((u: any) => u.form === domain.id);
                   )}
                   {otherForms(i, domain.id).map((o) => <div class="sk-other sk-quiet"><span>{t.reportedOther}</span>{' '}<span class="sk-tag">{words.domains[o.form]}</span>{o.uses.map((u: any) => <div><StackSource id={u.source} site={site} /></div>)}</div>)}
                 </li>
-              ))}
+              ); })}
             </ul>
           ) : <p class="sk-quiet sk-no-lab">{t.noLabPaper}</p>}
         </div>

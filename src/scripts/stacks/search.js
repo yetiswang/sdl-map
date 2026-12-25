@@ -5,7 +5,8 @@ const MOST = 8;
 const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('\u03c7', 'x').toLowerCase();
 const tight = (text) => plain(text).replace(/[^\p{L}\p{N}+#]/gu, ''); // "OT2" finds OT-2, and "C++" is no C
 
-/** The items that hold every word of the query in their name, other names, maker or kind; those whose name begins with it come first. */
+/** The items that hold every word of the query in their name, other names, maker or kind; those whose name begins with it come first.
+ * A translated tool is also found by its English name, which stands among the other names. */
 export function find(items, query) {
   const words = plain(query).split(/\s+/).map(tight).filter(Boolean), whole = tight(query);
   if (!whole) return [];
