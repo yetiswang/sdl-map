@@ -229,6 +229,10 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
   .sk-unfold .sk-quiet { padding: 4px 0; }
   .sk-last { margin: 8px 12px 0; }
   .sk-last .sk-unfold .sk-unfold, .sk-last .sk-unfold .sk-more { padding-left: 12px; }
+  /* What only another view of the page has: one quiet row, in the panel under the last fold. */
+  .sk-worldwide { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 9px 0; font-size: 14px; color: var(--ink-2); }
+  .sk-last > .sk-worldwide { border-top: 1px solid var(--glass-rule); }
+  .sk-worldwide a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
   .sk-reading { display: grid; gap: 8px; padding: 2px 0 12px; font-size: 13.5px; color: var(--ink-2); }
   .sk .sk-reading > * { margin: 0 !important; padding: 0; font-size: inherit; }
   .sk-card { padding: 0 10px; }

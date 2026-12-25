@@ -27,7 +27,7 @@ if (root) {
   const [input, list, none, count, says] = ['input', 'ul', '[data-none]', '[data-count]', '[data-says]'].map((sel) => root.querySelector(sel));
   let items, found = [], at = -1;
   const read = () => [...document.querySelectorAll('#stacks-list .sk-tool')].map((card) => ({
-    id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent,
+    id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent, whatLang: card.querySelector('.sk-lead p').lang,
     more: [card.dataset.aka ?? '', card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
   }));
   const mark = (next) => {
@@ -35,9 +35,9 @@ if (root) {
     [...list.children].forEach((row, i) => row.setAttribute('aria-selected', i === at));
     if (at < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', list.children[at].id);
   };
-  const row = ({ name, what }, i) => {
-    const li = Object.assign(document.createElement('li'), { id: `stacks-found-${i}`, role: 'option', lang: 'en' });
-    li.append(Object.assign(document.createElement('b'), { textContent: name }), ' ', Object.assign(document.createElement('span'), { textContent: what }));
+  const row = ({ name, what, whatLang }, i) => {
+    const li = Object.assign(document.createElement('li'), { id: `stacks-found-${i}`, role: 'option' });
+    li.append(Object.assign(document.createElement('b'), { lang: 'en', textContent: name }), ' ', Object.assign(document.createElement('span'), { textContent: what, ...(whatLang && { lang: whatLang }) }));
     return li;
   };
   const show = (next) => {

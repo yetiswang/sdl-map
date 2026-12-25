@@ -1,0 +1,17 @@
+---
+// One use of a tool on its card: the sample form, how it ran, what was done and the paper.
+import StackSource from './StackSource.astro';
+import StackText from './StackText.astro';
+import type { Site } from '../scripts/stacks/site.js';
+
+interface Props { use: any; site: Site }
+const { use: u, site } = Astro.props;
+const stacks = site.stacks as any, words = site.words as any;
+const t = words.ui;
+const places = { inside: t.placeInside, apart: t.placeApart, unstated: t.placeUnstated } as Record<string, string>;
+---
+<li data-form={u.domain}>
+  <div class="sk-tags">{words.domains[u.domain] ? <span class="sk-tag">{words.domains[u.domain]}</span> : <StackText tag="span" class="sk-tag" text={u.domain} site={site} />}{u.place && <span class="sk-tag is-place">{places[u.place]}</span>}{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}{u.by && <span class="sk-tag">{stacks.sources[u.source].kind === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper}</span>}</div>
+  <StackText text={u.text} own={u.text_zh} site={site} />
+  <StackSource id={u.source} site={site} />
+</li>

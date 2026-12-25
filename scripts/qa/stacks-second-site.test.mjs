@@ -1,0 +1,165 @@
+// What the Stacks page shows only for a site that asks for it: translated texts, where a maker is from, uses elsewhere, a lab
+// without an entry, and the line on what only the other view has.
+// Run: npm test   (node --test scripts/qa/)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { makeSite, translator, inLanguage } from '../../src/scripts/stacks/site.js';
+import { worldwide } from '../../src/scripts/stacks/tools.js';
+import * as gaps from './stacks-gaps.mjs';
+import { load, container } from './stacks-render.mjs';
+
+const { default: stacks } = await load('/src/data/sdl_stacks.json');
+const { sdlSite } = await load('/src/utils/stacks-site.ts');
+const { default: StacksBody } = await load('/src/components/StacksBody.astro');
+const data = gaps.cut(stacks), WORDS = gaps.extras.words;
+// Without the marks that the dev server leaves on every element.
+const render = async (more = {}, lang = 'en') => (await container.renderToString(StacksBody, { props: { site: makeSite({ ...sdlSite(lang), ...more }) } })).replace(/ data-astro-source-(?:file|loc)="[^"]*"/g, '');
+const partOf = (html, tag, id) => html.match(new RegExp(`<${tag} id="${id}"[^]*?</${tag}>`))[0];
+const count = (text, what) => text.split(what).length - 1;
+const optionsOf = (d, domain, part) => d.lab[domain].find((p) => p.id === part).options;
+
+// ---- The rules ----
+test('a translation is found by its English, and no longer after a change of one letter', () => {
+  const translate = translator({ ba7816bf8f01: '\u5b57\u6bcd' }); // the published SHA-256 of "abc" begins with this
+  assert.equal(translate('abc'), '\u5b57\u6bcd');
+  assert.equal(translate('abd'), undefined);
+});
+
+test('a translation is used in Chinese only, and the one beside the text wins', () => {
+  const site = { lang: 'zh', translate: (english) => english === 'known' ? 'table' : undefined };
+  assert.deepEqual(inLanguage(site, 'known'), { text: 'table' });
+  assert.deepEqual(inLanguage(site, 'known', 'own'), { text: 'own' });
+  assert.deepEqual(inLanguage(site, 'new'), { text: 'new', lang: 'en' });
+  assert.deepEqual(inLanguage({ lang: 'zh' }, 'known'), { text: 'known', lang: 'en' });
+  for (const lang of ['en', 'zh-Hant', 'ja', 'ko']) assert.deepEqual(inLanguage({ ...site, lang }, 'known', 'own'), { text: 'known', lang: 'en' }, lang);
+});
+
+test('the other view has exactly the options that were taken out, in its own order', () => {
+  const ids = (list) => list.map((o) => o.id), make = ids(optionsOf(stacks, 'living', 'make'));
+  assert.deepEqual(ids(worldwide(data, stacks, 'living', 'record')), ids(optionsOf(stacks, 'living', 'record')));
+  assert.deepEqual(ids(worldwide(data, stacks, 'living', 'make')), [make[0], ...make.slice(2)]);
+  assert.deepEqual(worldwide(data, stacks, 'films', 'make'), []);
+  for (const [domain, parts] of Object.entries(stacks.lab)) for (const { id } of parts) assert.deepEqual(worldwide(stacks, stacks, domain, id), [], `${domain} ${id}`);
+  assert.deepEqual(worldwide(stacks, data, 'living', 'record'), []);
+});
+
+// ---- What a site must bring ----
+test('a site is refused by name when its data needs something that is missing', () => {
+  const site = (more) => () => makeSite({ ...sdlSite('en'), ...more }), full = gaps.labelled(stacks);
+  assert.throws(site({ first: 'nonsense' }), /first.*nonsense/);
+  assert.doesNotThrow(site({ first: 'living' }));
+  assert.throws(site({ stacks: data }), /extras\.words\.none/);
+  assert.throws(site({ stacks: data, extras: { words: {} } }), /extras\.words\.none/);
+  assert.doesNotThrow(site({ stacks: data, extras: gaps.extras }));
+  assert.throws(site({ stacks: full, extras: { words: { ...WORDS, elsewhere: '' } } }), /extras\.words\.elsewhere/);
+  assert.throws(site({ stacks: full, extras: { words: { ...WORDS, origin: { ...WORDS.origin, lab: undefined } } } }), /extras\.words\.origin\.lab/);
+  assert.throws(site({ extras: { ...gaps.beside(stacks, {}), words: { none: 'x' } } }), /extras\.words\.worldwide/);
+  full.tools.at(-1).origin = 'moon';
+  assert.throws(site({ stacks: full, extras: gaps.extras }), new RegExp(`${full.tools.at(-1).id}.*moon`));
+});
+
+// ---- The page with extras ----
+const en = sdlSite('en').words, whole = gaps.labelled(stacks), cutWhole = gaps.cut(whole);
+const extended = await render({ stacks: cutWhole, extras: gaps.beside(whole, en) });
+
+test('each origin stands word for word on the card, and only there where the data gives one', () => {
+  for (const [origin, label] of Object.entries(WORDS.origin)) {
+    const card = partOf(extended, 'article', `tool-example-${origin}`);
+    assert.equal(count(card, `>${label}<`), 1, origin);
+    assert.match(card, new RegExp(`^<article[^>]* data-origin="${label}"`), 'for the lists of the panel');
+  }
+  assert.equal(count(extended, 'class="sk-origin"'), 5);
+});
+
+test('uses elsewhere stand in a closed fold, and are not among the uses', () => {
+  const card = partOf(extended, 'article', 'tool-example-china'), fold = card.match(/<details[^]*?<\/details>/)[0];
+  assert.doesNotMatch(fold, /<details[^>]* open/);
+  assert.match(fold, new RegExp(`<summary>${WORDS.elsewhere}</summary>`));
+  assert.equal(count(fold, 'Used far away for a film.'), 1);
+  assert.equal(count(card, 'Used far away for a film.'), 1);
+  assert.equal(count(extended, `<summary>${WORDS.elsewhere}</summary>`), 5);
+});
+
+test('a lab without an entry stands beside its paper, without a link', async () => {
+  const card = partOf(extended, 'article', 'tool-example-china');
+  assert.match(card, /<span class="sk-map"><span data-lab[^>]*>Example Laboratory<\/span><\/span>/);
+  assert.doesNotMatch(extended, /<a[^>]*>Example Laboratory/);
+  const zh = await render({ stacks: whole, extras: gaps.extras }, 'zh');
+  assert.match(zh, /<span data-lab>\u793a\u4f8b\u5b9e\u9a8c\u5ba4<\/span>/);
+  assert.doesNotMatch(zh, /Example Laboratory/);
+  assert.match(await render({ stacks: whole, extras: gaps.extras }, 'ja'), /<span data-lab lang="en">Example Laboratory<\/span>/);
+});
+
+test('one line names what only the other view has, in an empty part too, and links there', () => {
+  for (const part of ['record', 'make']) {
+    const [line, ...more] = partOf(extended, 'section', `living-${part}`).match(/<p[^>]* data-worldwide[^]*?<\/p>/g);
+    assert.equal(more.length, 0);
+    const missing = worldwide(cutWhole, whole, 'living', part);
+    assert.ok(missing.length);
+    assert.deepEqual([...line.matchAll(/<a href="([^"]*)">([^<]*)</g)].map(([, href, name]) => [href, name]), missing.map(({ id }) => [`/worldwide/#living-${part}-${id}`, en.options[`living-${part}-${id}`]]));
+    assert.match(line, />Worldwide</);
+  }
+  assert.equal(count(extended, 'data-worldwide'), 2);
+});
+
+test('without extras the page shows none of this', async () => {
+  const html = await render();
+  for (const what of ['sk-origin', 'data-origin', 'data-lab', 'data-worldwide', 'data-says-more', WORDS.elsewhere, WORDS.worldwide, ...Object.values(WORDS.origin)]) assert.ok(!html.includes(`${what}"`) && !html.includes(`>${what}<`), what);
+});
+
+// ---- Translated texts ----
+// Every researched text gets a translation that names it: in the table, except for those that carry their own.
+const HAN = '\u8bd1';
+test('every researched text is translated or marked as English', async () => {
+  const translate = (english) => `${HAN}${createHash('sha256').update(english).digest('hex').slice(0, 6)}`;
+  const own = structuredClone(whole), plates = optionsOf(own, 'living', 'make')[0];
+  Object.assign(plates, { text_zh: '\u81ea\u5df1\u7684\u6587\u5b57', short_zh: '\u81ea\u5df1\u7684\u77ed\u6587' });
+  own.tools.at(-1).what_zh = '\u81ea\u5df1\u7684\u8bf4\u660e';
+  const html = await render({ stacks: own, extras: gaps.extras, translate }, 'zh');
+  // The texts themselves, wherever they stand: none is left in English.
+  const texts = [
+    ...Object.values(own.lab).flat().flatMap((p) => [p.text, ...p.options.flatMap((o) => [o.text, ...o.examples.flatMap((e) => [e.text, e.short])])]),
+    ...own.tools.flatMap((t) => [t.what, t.claim?.text, ...[...t.uses, ...(t.elsewhere ?? [])].map((u) => u.text)]),
+    ...own.computation.flatMap((c) => [...c.used.map((u) => u.text), ...c.layers.flatMap((l) => l.items.flatMap((i) => [i.text, ...(i.lab ?? []).filter((u) => u.form === c.id).map((u) => u.text)]))]),
+    ...own.crossings.flatMap((c) => [c.text, ...c.today.flatMap((n) => [n.text, n.short]), ...c.runs.map((r) => r.text)]), ...own.announced.map((n) => n.text),
+  ].filter(Boolean), plain = html.replaceAll('&#39;', "'").replaceAll('&#34;', '"').replaceAll('&quot;', '"').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+  assert.ok(texts.length > 1500, `${texts.length}`);
+  assert.deepEqual(texts.filter((text) => plain.includes(`>${text}<`) || plain.includes(` ${text}<`) || plain.includes(`"${text}"`)), []);
+  for (const text of [plates.text_zh, plates.short_zh, own.tools.at(-1).what_zh]) assert.ok(html.includes(text), text);
+  // What is marked as English holds no translation, and what is translated is not marked.
+  assert.doesNotMatch(html, new RegExp(`lang="en"[^>]*>[^<]*${HAN}`));
+  for (const [li] of html.matchAll(/<(?:li|article)[^>]* data-short="[^"]*"[^>]*>/g)) assert.equal(/ data-translated/.test(li), !/data-short="[ -~\u2010-\u2030]*"/.test(li), li);
+});
+
+test('a translation beside any researched text is used, without a table', async () => {
+  const own = structuredClone(whole), wanted = [];
+  // Beside every `text`, `short` and `what` in the data, wherever it stands; what the page never prints is left out.
+  const hidden = new Set(own.computation.flatMap((c) => c.layers.flatMap((l) => l.items.flatMap((i) => (i.lab ?? []).filter((u) => u.form !== c.id)))));
+  (function walk(node) {
+    if (!node || typeof node !== 'object' || hidden.has(node)) return;
+    Object.values(node).forEach(walk);
+    for (const field of ['text', 'short', 'what']) if (typeof node[field] === 'string') { node[`${field}_zh`] = `${HAN}${wanted.length}.`; wanted.push([node[`${field}_zh`], node[field]]); }
+  })({ ...own, sources: null });
+  const html = await render({ stacks: own, extras: gaps.extras }, 'zh');
+  assert.ok(wanted.length > 2000, `${wanted.length}`);
+  assert.deepEqual(wanted.filter(([chinese]) => !html.includes(chinese)), []);
+});
+
+test('what says more than its short text is decided by the English', async () => {
+  const own = structuredClone(stacks), [first, second] = optionsOf(own, 'living', 'make')[0].examples;
+  Object.assign(first, { text: 'A robot fed cells.', short: 'A robot fed cells.', text_zh: '\u673a\u5668\u4eba\u5582\u517b\u7ec6\u80de\uff0c\u5171 24 \u5c0f\u65f6' });
+  Object.assign(second, { text: 'A robot fed cells for 15 hours.', short: 'A robot fed cells.', short_zh: '\u5582\u517b' });
+  const article = partOf(await render({ stacks: own }, 'zh'), 'article', 'living-make-plates');
+  assert.deepEqual([...article.matchAll(/data-says-more="(\w+)"/g)].map(([, v]) => v), ['false', 'true']);
+});
+
+test('untranslated texts beside translated ones stay marked as English', async () => {
+  const [first] = optionsOf(stacks, 'living', 'make')[0].examples, own = structuredClone(stacks);
+  const item = own.computation[0].layers[0].items[0], today = own.crossings[0].today.find((n) => n.tool);
+  item.text_zh = today.text_zh = '\u8bd1\u6587';
+  const html = await render({ stacks: own }, 'zh');
+  assert.ok(html.includes(`<p lang="en">${first.text}</p>`));
+  assert.ok(html.includes(`<span><b lang="en">${item.name}.</b> \u8bd1\u6587</span>`), 'a name before a translated sentence');
+  assert.match(html, new RegExp(`<p><a href="#tool-${today.tool}" lang="en"><b>${today.name}</b></a><b>.</b> \u8bd1\u6587</p>`));
+});

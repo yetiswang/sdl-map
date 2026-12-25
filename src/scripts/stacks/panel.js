@@ -100,16 +100,19 @@ export function createPanel(panel, list, { opened }) {
   }
 
   // ---- Papers and tools -------------------------------------------------------------
+  // A text taken out of the list keeps the mark of a researched text that is still in English; a short one has it unless it is translated.
+  const said = (node, textContent = node.textContent) => ({ textContent, ...(node.closest('[lang]').lang === 'en' && { lang: 'en' }) });
+  const shortly = ({ dataset }) => ({ textContent: dataset.short, ...(!('translated' in dataset) && { lang: 'en' }) });
   // What was done in one sentence, and small below it where that stands.
   function paper(item, ...tags) {
-    const source = $('.sk-source', item), text = item.dataset.short ? make('p', { lang: 'en', textContent: item.dataset.short }) : clone($('p', item));
+    const source = $('.sk-source', item), text = item.dataset.short ? make('p', shortly(item)) : clone($('p', item));
     text.querySelectorAll('.sk-tag').forEach((n) => n.remove());
     const places = [...item.querySelectorAll('.sk-map a')].map((a) => {
       const link = clone(a), [before, after] = words.onMap.split('{name}'), name = make('span', { textContent: a.textContent });
       if (link.lang) { name.lang = link.lang; link.removeAttribute('lang'); }
       link.replaceChildren(before, name, after);
       return link;
-    });
+    }).concat(clones(item.querySelectorAll(':scope > .sk-map [data-lab]')));
     return make('li', { className: 'sk-paper' }, text, make('div', { className: 'sk-src' }, clone(source), clone($('.sk-form', item)), ...clones(item.querySelectorAll(':scope > .sk-also-source')),
       'loop' in item.dataset && make('span', { className: 'sk-loop', textContent: words.closedLoop }), ...tags, places.length && make('span', { className: 'sk-map' }, ...places)));
   }
@@ -122,17 +125,22 @@ export function createPanel(panel, list, { opened }) {
   // The full texts of an option, folded: what it is, and what each paper did, as far as the short texts leave something out.
   // Below them the day of the check; where there is nothing to fold, that day stands by itself.
   function details(article, items) {
-    const longer = (item) => saysMore($('p', item).textContent, item.dataset.short);
+    const longer = (item) => item.dataset.saysMore ? item.dataset.saysMore === 'true' : saysMore($('p', item).textContent, item.dataset.short);
     const full = ordered(items).filter(longer).map((item) => make('li', { className: 'sk-paper' }, clone($('p', item)), make('div', { className: 'sk-src' }, clone($('.sk-source', item)))));
     // Whether the description says more is decided against the English explainer, in every language (StacksList.astro).
-    const about = 'longer' in article.dataset && make('p', { lang: 'en', textContent: $('[data-text]', article).textContent });
+    const about = 'longer' in article.dataset && make('p', said($('[data-text]', article)));
     return about || full.length ? fold(words.details, make('div', { className: 'sk-details' }, about, full.length > 0 && make('ul', {}, ...full), clone($('.sk-checked', article)))) : [make('div', { className: 'sk-details' }, clone($('.sk-checked', article)))];
+  }
+  // Beside the name of a tool: its maker, or what it is, and where the maker is from, if the data says so.
+  function who({ by, maker, origin }) {
+    const name = { textContent: by, ...(maker !== undefined && { lang: 'en' }) };
+    return origin ? make('span', {}, make('span', name), `\u00a0\u00b7 ${origin}`) : make('span', name);
   }
   // Names on the left, which lead to the page of the tool; its maker, or what it is, on the right.
   function rows(ids) {
     return ids.length > 0 && make('ul', { className: 'sk-rows' }, ...ids.map((id) => {
       const card = listItem(`tool-${id}`);
-      return make('li', {}, make('a', { href: `#tool-${id}`, lang: 'en', textContent: $('[data-title]', card).textContent }), make('span', { textContent: card.dataset.by, ...('maker' in card.dataset && { lang: 'en' }) }));
+      return make('li', {}, make('a', { href: `#tool-${id}`, lang: 'en', textContent: $('[data-title]', card).textContent }), who(card.dataset));
     }));
   }
   const placed = (groups) => [['inside'], ['unstated', words.placeUnstated], ['apart', words.placeApart]].filter(([place]) => groups[place]?.length)
@@ -157,7 +165,7 @@ export function createPanel(panel, list, { opened }) {
   }
   const options = (...items) => make('ul', { className: 'sk-opts' }, ...items);
   const last = (...content) => content.length > 0 && make('div', { className: 'sk-last' }, ...content);
-  const explainer = (item, text) => item.dataset.short ? make('span', { textContent: item.dataset.short, ...('translated' in item.dataset ? {} : { lang: 'en' }) }) : make('span', { lang: 'en' }, ...text);
+  const explainer = (item, text) => item.dataset.short ? make('span', shortly(item)) : make('span', said(text));
   const asked = (text, lang) => make('p', { textContent: text, ...(lang && { lang }) });
 
   // What can pass between labs, read like a part: what works today, each with a few words; the full sentences and what was
@@ -166,11 +174,11 @@ export function createPanel(panel, list, { opened }) {
     const items = [...section.querySelectorAll('article')].map((article) => {
       const today = [...$('[data-today]', article).children], reported = ordered([...article.querySelectorAll('[data-papers] > li')]), standards = $(':scope > .sk-names', article);
       const heading = (text) => make('p', { className: 'sk-quiet', textContent: text }), list = (items) => make('ul', { className: 'sk-papers' }, ...items);
-      const brief = (item) => { const link = clone($('p > a', item)); if (link) link.textContent = link.textContent; return make('li', {}, link ?? make('b', { textContent: $('b', item).textContent }), make('span', { textContent: item.dataset.short })); };
+      const brief = (item) => { const link = $('p > a', item), name = said($('b', item)); return make('li', {}, link ? Object.assign(clone(link), name) : make('b', name), make('span', shortly(item))); };
       const full = (item) => { const whole = paper(item); $('p', whole).replaceWith(clone($('p', item))); return whole; };
       return option($('h3', article).textContent, explainer(article), [
-        heading(words.usableToday), make('ul', { className: 'sk-rows is-brief', lang: 'en' }, ...today.map(brief)),
-        ...fold(words.details, make('div', { className: 'sk-details' }, make('p', { lang: 'en', textContent: $('[data-text]', article).textContent }), list(today.map(full)),
+        heading(words.usableToday), make('ul', { className: 'sk-rows is-brief' }, ...today.map(brief)),
+        ...fold(words.details, make('div', { className: 'sk-details' }, make('p', said($('[data-text]', article))), list(today.map(full)),
           heading(words.publishedBetween), reported.length ? list(reported.map((item) => paper(item))) : clone($('h4 ~ .sk-quiet', article)), clone($('.sk-checked', article)))),
         ...(standards ? fold(words.toolsStandards, rows(idsIn(standards))) : []),
       ], { option: article.dataset.address.slice('between-'.length) });
@@ -193,13 +201,13 @@ export function createPanel(panel, list, { opened }) {
         for (const tool of [...named, ...equipment]) shown.add(tool);
         if (named.length || equipment.length) content.push(...fold(named.length ? words.toolsNamed : words.equipmentHere, rows(named), ...placed(groups)));
       }
-      return option($('h3', article).textContent, explainer(article, clones($('[data-text]', article).childNodes)), content, { option: article.dataset.address.slice(id.length + 1) });
+      return option($('h3', article).textContent, explainer(article, $('[data-text]', article)), content, { option: article.dataset.address.slice(id.length + 1) });
     });
     const { step, question, translated } = section.dataset;
     return {
       name: [step && make('i', { className: `sk-dot is-${step}`, ariaHidden: 'true' }), clone($('[data-title]', section))],
       lead: question ? [asked(question, translated === undefined && 'en')] : clones($('.sk-lead', section).children),
-      blocks: [items.length ? options(...items) : clone($('[data-none]', section)), last(...moreTools(section, shown))],
+      blocks: [items.length ? options(...items) : clone($('[data-none]', section)), last(...moreTools(section, shown), ...clones(section.querySelectorAll('[data-worldwide]')))],
     };
   }
 
@@ -226,14 +234,14 @@ export function createPanel(panel, list, { opened }) {
     const from = $(`[data-layer="${id}"]`, section), half = from.closest('[data-half]');
     const entry = (item) => {
       const [text, learned] = $('p', item).children, name = $('b', text).textContent.replace(/\.$/, ''), full = text.textContent.slice($('b', text).textContent.length).trim();
-      const labs = [...item.querySelectorAll('.sk-lab > li')], own = $(':scope > .sk-source', item), after = own?.nextElementSibling;
+      const labs = [...item.querySelectorAll('.sk-lab > li')], own = $(':scope > .sk-source', item);
       const content = [
-        item.dataset.short && make('p', { lang: 'en', textContent: full }),
+        item.dataset.short && make('p', said(text, full)),
         ...(labs.length ? papers(labs) : []),
-        own && make('div', { className: 'sk-src' }, clone($(':scope > .sk-kind', item)), clone(own), after?.matches('.sk-map') && clone(after), ...clones(item.querySelectorAll(':scope > .sk-also-source'))),
+        own && make('div', { className: 'sk-src' }, clone($(':scope > .sk-kind', item)), clone(own), ...clones(item.querySelectorAll(':scope > .sk-map')), ...clones(item.querySelectorAll(':scope > .sk-also-source'))),
         ...clones(item.querySelectorAll('.sk-other')),
       ];
-      return option(name, make('span', {}, make('span', { lang: 'en', textContent: item.dataset.short ?? full }), clone(learned)), content, { item: name });
+      return option(make('span', said($('b', text), name)), make('span', {}, make('span', item.dataset.short ? shortly(item) : said(text, full)), clone(learned)), content, { item: name });
     };
     const groups = [...from.querySelectorAll('[data-split]')].flatMap((group) => {
       const items = [...group.querySelectorAll('[data-item]')], empty = $('.sk-no-lab', group);

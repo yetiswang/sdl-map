@@ -7,7 +7,10 @@
 // "General purpose" leads to the page whose words it rests on (`general` in the data).
 // Equipment has a maker in place of an official page, says for each use whether it ran
 // in the automated workflow, and that a name here is no recommendation.
+// Only where the data says so: where the maker is from (`origin`), and uses elsewhere (`elsewhere`), folded and apart from the others.
 import StackSource from './StackSource.astro';
+import StackText from './StackText.astro';
+import StackUse from './StackUse.astro';
 import StackLoop from './StackLoop.astro';
 import { emptyUse } from '../scripts/stacks/tools.js';
 import type { Site } from '../scripts/stacks/site.js';
@@ -17,7 +20,6 @@ const { tool, site, domains, day } = Astro.props;
 const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
 const kinds = { standard: t.kindStandard, format: t.kindFormat, software: t.kindSoftware, platform: t.kindPlatform, equipment: t.kindEquipment } as Record<string, string>;
-const places = { inside: t.placeInside, apart: t.placeApart, unstated: t.placeUnstated } as Record<string, string>;
 const pages = { product: t.pageProduct, manual: t.pageManual, brochure: t.pageBrochure } as Record<string, string>;
 const { maker } = tool;
 const labs = tool.searched?.find((r: any) => r.scope === 'sdl');
@@ -26,31 +28,26 @@ const found = empty.filter((e) => e.says === 'none-in-form'), unlisted = empty.f
 const years = (search: any) => t.searchYears.replace('{years}', `${search.from}\u2013${search.to}`);
 // Who makes it, or what it is: beside its name in the lists of the panel.
 const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : maker === 'custom' ? t.customShort : maker.name;
+const origin = tool.origin && (site.extras as any).words.origin[tool.origin];
 ---
-<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-maker={maker?.name ? '' : undefined} class="sk-tool">
+<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-maker={maker?.name ? '' : undefined} data-origin={origin} class="sk-tool">
   <h3><span data-title lang="en">{tool.name}</span></h3>
-  <div class="sk-lead"><p lang="en">{tool.what}</p></div>
+  <div class="sk-lead"><StackText text={tool.what} own={tool.what_zh} site={site} /></div>
   <div class="sk-card">
     <p class="sk-tool-links"><span class="sk-tag">{kinds[tool.kind]}</span>{tool.official && <a href={tool.official} target="_blank" rel="noopener">{t.officialPage}</a>}{tool.general && <a class="sk-general" href={tool.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}{maker && (
       <span class="sk-maker">{maker === 'authors' ? <span>{t.builtByAuthors}</span> : maker === 'custom' ? <span>{t.customBuilt}</span> : <Fragment><span>{t.maker}</span>{' '}{maker.url ? <a href={maker.url} target="_blank" rel="noopener" lang="en">{maker.name}</a> : <span lang="en">{maker.name}</span>}</Fragment>}</span>
-    )}{tool.page && <a href={tool.page.url} target="_blank" rel="noopener">{pages[tool.page.kind]}</a>}{tool.computation && <a href={`#${tool.computation}-computation`}>{t.seeComputation}</a>}</p>
+    )}{origin && <span class="sk-origin">{origin}</span>}{tool.page && <a href={tool.page.url} target="_blank" rel="noopener">{pages[tool.page.kind]}</a>}{tool.computation && <a href={`#${tool.computation}-computation`}>{t.seeComputation}</a>}</p>
     {(tool.uses.length > 0 || labs) && <h4>{t.publishedUse}</h4>}
     {tool.uses.length > 0 && (
       <ul class="sk-items sk-uses">
-        {tool.uses.map((u: any) => (
-          <li data-form={u.domain}>
-            <div class="sk-tags">{words.domains[u.domain] ? <span class="sk-tag">{words.domains[u.domain]}</span> : <span class="sk-tag" lang="en">{u.domain}</span>}{u.place && <span class="sk-tag is-place">{places[u.place]}</span>}{u.loop && <span class="sk-tag is-loop">{t.closedLoop}</span>}{u.by && <span class="sk-tag">{stacks.sources[u.source].kind === 'preprint' ? t.claimMakersPreprint : t.claimMakersPaper}</span>}</div>
-            <p lang="en">{u.text}</p>
-            <StackSource id={u.source} site={site} />
-          </li>
-        ))}
+        {tool.uses.map((use: any) => <StackUse use={use} site={site} />)}
       </ul>
     )}
     {labs && <p class="sk-use-none"><span>{labs.of === 'loop' ? t.noUseLoop : t.noUseLabs}</span>{years(labs)}</p>}
     {found.map((e) => <p class="sk-use-none" data-no-use={e.d} hidden><span>{words.noUseIn[e.d]}</span>{years(e)}</p>)}
     {unlisted.length > 0 && <p class="sk-use-unlisted sk-quiet" data-unlisted={unlisted.join(' ')} hidden />}
-    {tool.claim && <div class="sk-claim"><h4>{t.makerSays}</h4><p lang="en">{tool.claim.text}</p><StackSource id={tool.claim.source} site={site} /></div>}
-    {(maker ? tool.uses.some((u: any) => u.loop) : tool.uses.length > 0) && <StackLoop site={site} />}
+    {tool.claim && <div class="sk-claim"><h4>{t.makerSays}</h4><StackText text={tool.claim.text} own={tool.claim.text_zh} site={site} /><StackSource id={tool.claim.source} site={site} /></div>}{tool.elsewhere?.length > 0 && <details class="sk-fold"><summary>{(site.extras as any).words.elsewhere}</summary><ul class="sk-items">{tool.elsewhere.map((use: any) => <StackUse use={use} site={site} />)}</ul></details>}
+    {((maker ? tool.uses.some((u: any) => u.loop) : tool.uses.length > 0) || tool.elsewhere?.some((u: any) => u.loop)) && <StackLoop site={site} />}
     {maker && <p class="sk-quiet" data-not-advice>{t.notAdvice}</p>}
     <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={tool.checked}>{day(tool.checked)}</time></p>
   </div>
@@ -61,6 +58,7 @@ const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : 
   .sk .sk-tool-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; font-size: 13.5px; }
   .sk-tool-links a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 3px; }
   .sk-maker { min-height: 36px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px; }
+  .sk-origin { color: var(--ink-2); }
   .sk-tag.is-place { white-space: normal; border-radius: 10px; }
   .sk-tag.is-loop { color: var(--ink); border-color: var(--ink-3); }
   .sk .sk-use-none { margin-top: 8px; padding: 10px 14px; font-size: 14px; border: 1px dashed var(--ink-4); border-radius: 10px; }

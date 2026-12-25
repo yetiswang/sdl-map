@@ -1,0 +1,10 @@
+---
+// A researched text in the language of the page where it has one, else in English and marked as such (scripts/stacks/site.js).
+// `own` is the translation that stands beside it in the data. What comes before it, such as a name, goes in the slot.
+import { inLanguage, type Site } from '../scripts/stacks/site.js';
+
+interface Props { text: string; site: Site; own?: string; tag?: string; [attribute: string]: any }
+const { text, site, own, tag: Tag = 'p', ...rest } = Astro.props;
+const shown = inLanguage(site, text, own);
+---
+<Tag {...rest} lang={shown.lang}><slot />{shown.text}</Tag>

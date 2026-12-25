@@ -62,6 +62,12 @@ export function emptyUse(tool, domain) {
   return search(domain) ? { says: 'none-in-form', ...search(domain) } : { says: 'not-listed' };
 }
 
+// The options that another view of the page (`other`, its data) has in this part and this one lacks, in the order of the other.
+export function worldwide(stacks, other, domain, part) {
+  const [here, there] = [stacks, other].map((d) => d.lab[domain]?.find((p) => p.id === part)?.options ?? []);
+  return there.filter(({ id }) => !here.some((o) => o.id === id)).map(({ id }) => ({ id }));
+}
+
 // Papers of which we could read only the abstract: the page counts them, the file names them.
 export const abstractOnly = (sources) => Object.keys(sources).filter((key) => sources[key].read === 'abstract');
 

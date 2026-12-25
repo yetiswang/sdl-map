@@ -75,7 +75,12 @@ Everything on the page stands in `src/data/sdl_stacks.json`; its names and label
 6. Some facts are listed a second time in the tests, so that nothing slips in unread: `scripts/qa/stacks-equipment-reviewed.mjs` (uses,
    makers, product pages, closed loops) and the lists at the top of `scripts/qa/stacks-data.test.mjs`. Add your line there after checking it.
 7. `npm test` names what is missing. A new option also needs a shape in the 3D room (`src/scripts/stacks/room/looks.js` and `parts/`).
-8. When an entry leaves the map, `npm test` reports "unknown entry": take its id out of `entries`. The paper itself can stay.
+8. The Stacks components, `src/scripts/stacks/` and `src/utils/stacks-csv.js` are copied to a second site. They import only one another and
+   take everything of a site from `site` (`src/scripts/stacks/site.js`, read by the build only). A researched text is printed through
+   `StackText.astro` or `inLanguage`, never with `lang="en"` by hand, so that the other site can show it in Chinese
+   (`src/i18n/stacks-text.zh.json`, or `text_zh`, `short_zh`, `what_zh` beside the text). After a change that a visitor must not see:
+   `node scripts/qa/same-pages.mjs <older dist> dist`.
+9. When an entry leaves the map, `npm test` reports "unknown entry": take its id out of `entries`. The paper itself can stay.
 
 ## Before a release
 In this order, one browser at a time with nothing else running, or the timing checks fail for no reason. A failure stops the release.

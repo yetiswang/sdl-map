@@ -4,20 +4,22 @@
 // without JavaScript this list is the page.
 // The panel is shorter: the short texts (`question`, `short`), and what it needs to put things in order, stand
 // in data attributes beside the full sentences, in the language of the page where it has them (`data-translated`). Where a short text is missing, the panel shows the full one.
-// A part without options says so in the words of the site (`extras`).
+// A part without options says so in the words of the site (`extras`), and where another view of the page has more, a last line names it.
 import StackSource from './StackSource.astro';
+import StackText from './StackText.astro';
 import StackNames from './StackNames.astro';
 import StackKits from './StackKits.astro';
 import StackTool from './StackTool.astro';
 import StacksComputation from './StacksComputation.astro';
-import { saysMore, toolsFor, toolsNamed, equipmentFor, namedInPapers, loopPapers, inLoop } from '../scripts/stacks/tools.js';
-import type { Site } from '../scripts/stacks/site.js';
+import { saysMore, toolsFor, toolsNamed, equipmentFor, namedInPapers, loopPapers, inLoop, worldwide } from '../scripts/stacks/tools.js';
+import { inLanguage, nameOf, shortOf, type Site } from '../scripts/stacks/site.js';
 
 interface Props { site: Site }
 const { site } = Astro.props;
 const { lang } = site;
 const stacks = site.stacks as any, words = site.words as any;
 const t = words.ui;
+const extras = site.extras as any;
 const cards = toolsNamed(stacks, stacks.tools.map((x) => x.id));
 
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -26,21 +28,30 @@ const day = (iso: string) => date.format(new Date(iso));
 const oldest = (items: { source: string }[]) => items.map((i) => stacks.sources[i.source].checked).sort()[0];
 
 const loops = loopPapers(stacks);
-const paper = (e: any) => ({ 'data-short': e.short, 'data-year': stacks.sources[e.source].year, 'data-loop': inLoop(e, loops) ? '' : undefined });
-const option = (section: string, part: string, o: any) => ({
-  id: `${section}-${o.id}`, short: words.shorts?.[`${section}-${o.id}`] ?? o.short, translated: !!words.shorts?.[`${section}-${o.id}`], longer: saysMore(o.text, o.short), cited: namedInPapers(stacks, part, o), title: words.options[`${section}-${o.id}`], text: o.text, checked: o.checked,
-  today: [], examples: o.examples, tools: o.tools, standards: [], crossing: false,
-});
+// Whether a text says more than its short one is decided by the English, so where the panel gets another language it is told.
+const paper = (e: any) => {
+  const short = shortOf(site, e), translated = short['data-translated'] === '' || !inLanguage(site, e.text, e.text_zh).lang;
+  return { ...short, 'data-says-more': translated ? String(saysMore(e.text, e.short)) : undefined, 'data-year': stacks.sources[e.source].year, 'data-loop': inLoop(e, loops) ? '' : undefined };
+};
+const briefly = (english: string, own?: string, word?: string) => { const { text, lang } = inLanguage(site, english, own, word); return { text, translated: !lang }; };
+const option = (section: string, part: string, o: any) => {
+  const short = briefly(o.short, o.short_zh, words.shorts?.[`${section}-${o.id}`]);
+  return {
+    id: `${section}-${o.id}`, short: short.text, translated: short.translated, longer: saysMore(o.text, o.short), cited: namedInPapers(stacks, part, o), title: words.options[`${section}-${o.id}`], text: o.text, own: o.text_zh, checked: o.checked,
+    today: [], examples: o.examples, tools: o.tools, standards: [], crossing: false,
+  };
+};
 const sections = [
-  ...Object.entries(stacks.lab).flatMap(([domain, parts]) => parts.map((p) => ({
-    id: `${domain}-${p.id}`, title: words.parts[p.id], group: words.domains[domain], domain, lead: p.text, question: words.questions?.[`${domain}-${p.id}`] ?? p.question, translated: !!words.questions?.[`${domain}-${p.id}`], step: p.step, tools: toolsFor(stacks, p.id, domain), kits: equipmentFor(stacks, p.id, domain),
+  ...Object.entries(stacks.lab).flatMap(([domain, parts]) => parts.map((p) => { const question = briefly(p.question, p.question_zh, words.questions?.[`${domain}-${p.id}`]); return {
+    id: `${domain}-${p.id}`, title: words.parts[p.id], group: words.domains[domain], domain, lead: p.text, own: p.text_zh, question: question.text, translated: question.translated, step: p.step, tools: toolsFor(stacks, p.id, domain), kits: equipmentFor(stacks, p.id, domain),
     items: p.options.map((o) => option(`${domain}-${p.id}`, p.id, o)),
-  }))),
+    others: extras?.other ? worldwide(stacks, extras.other.stacks, domain, p.id) : [],
+  }; })),
   ...stacks.computation.map((d) => ({ id: `${d.id}-computation`, title: words.domains[d.id], group: t.viewComputation, computation: d, tools: [], kits: [], items: [] })),
   {
     id: 'between', title: t.networkHeading, question: t.crossingQuestion, translated: true, tools: [], kits: [],
     items: stacks.crossings.map((c) => ({
-      id: `between-${c.id}`, short: words.crossingShorts[c.id], translated: true, longer: true, title: words.crossings[c.id], text: c.text, checked: oldest([...c.today, ...c.runs]),
+      id: `between-${c.id}`, short: words.crossingShorts[c.id], translated: true, longer: true, title: words.crossings[c.id], text: c.text, own: c.text_zh, checked: oldest([...c.today, ...c.runs]),
       today: c.today, examples: c.runs, tools: [], standards: c.standards, crossing: true,
     })),
   },
@@ -53,22 +64,22 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
   <section id={s.id} data-address={s.id} class="sk-section" data-question={s.question} data-translated={s.translated ? '' : undefined} data-step={s.step}>
     <h2><span data-title>{s.title}</span>{s.group && ' · '}{s.group && <span>{s.group}</span>}</h2>
     <div class="sk-lead">
-      {s.lead && <p lang="en">{s.lead}</p>}
+      {s.lead && <StackText text={s.lead} own={s.own} site={site} />}
       {s.computation && <Fragment><p>{t.computationMeans}</p><p>{t.computationWays}</p></Fragment>}
       {s.id === 'between' && <p><span>{t.networkSubheading}</span><StackSource id={stacks.networkSource} site={site} /></p>}
     </div>
     <div class="sk-named">{s.tools.length + s.kits.length > 0 && <Fragment><p class="sk-quiet">{s.kits.length ? t.toolsEquipment : t.toolsStandards}</p>{s.tools.length > 0 && <StackNames tools={s.tools} />}<StackKits kits={s.kits} words={words} /></Fragment>}</div>
     {s.computation && <div class="sk-computation"><StacksComputation domain={s.computation} site={site} day={day} /></div>}
-    {s.domain && !s.items.length && <p class="sk-used-empty" data-none>{(site.extras as any).words.none}</p>}
+    {s.domain && !s.items.length && <p class="sk-used-empty" data-none>{extras.words.none}</p>}
     {s.items.map((o: any) => (
       <article id={o.id} data-address={o.id} data-short={o.short} data-translated={o.translated ? '' : undefined} data-longer={o.longer ? '' : undefined} data-cited={o.cited && JSON.stringify(o.cited)}>
         <h3>{o.title}</h3>
-        <p data-text lang="en">{o.text}</p>
+        <StackText data-text="" text={o.text} own={o.own} site={site} />
         {o.today.length > 0 && <h4>{t.usableToday}</h4>}
         {o.today.length > 0 && (
           <ul class="sk-items" data-today>
             {o.today.map((n: any) => (
-              <li data-short={n.short}><p lang="en">{n.tool ? <a href={`#tool-${n.tool}`}><b>{n.name}</b></a> : <b>{n.name}</b>}<b>.</b>{` ${n.text}`}</p><StackSource id={n.source} site={site}>{form(n, s.domain) && <span class="sk-form" lang="en">{form(n, s.domain)}</span>}</StackSource></li>
+              <li {...shortOf(site, n)}><StackText text={n.text} own={n.text_zh} site={site}>{n.tool ? <a href={`#tool-${n.tool}`} lang={nameOf(site, n).lang}><b>{nameOf(site, n).text}</b></a> : <b lang={nameOf(site, n).lang}>{nameOf(site, n).text}</b>}<b>.</b>{' '}</StackText><StackSource id={n.source} site={site}>{form(n, s.domain) && <StackText tag="span" class="sk-form" text={form(n, s.domain)} site={site} />}</StackSource></li>
             ))}
           </ul>
         )}
@@ -77,8 +88,8 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
           <ul class="sk-items" data-papers>
             {o.examples.map((e: any) => (
               <li {...paper(e)}>
-                <p lang="en">{e.text}</p>
-                <StackSource id={e.source} site={site}>{form(e, s.domain) && <span class="sk-form" lang="en">{form(e, s.domain)}</span>}</StackSource>
+                <StackText text={e.text} own={e.text_zh} site={site} />
+                <StackSource id={e.source} site={site}>{form(e, s.domain) && <StackText tag="span" class="sk-form" text={form(e, s.domain)} site={site} />}</StackSource>
               </li>
             ))}
           </ul>
@@ -100,11 +111,11 @@ const form = (e: any, domain?: string) => e.form && e.form !== domain ? (e.form 
           <summary>{t.announced}</summary>
           <p class="sk-quiet">{t.announcedNote}</p>
           <ul class="sk-items">
-            {stacks.announced.map((n) => <li><p lang="en"><b>{n.name}.</b>{` ${n.text}`}</p><StackSource id={n.source} site={site} /></li>)}
+            {stacks.announced.map((n) => <li><StackText text={n.text} own={n.text_zh} site={site}><b lang={nameOf(site, n).lang}>{nameOf(site, n).text}.</b>{' '}</StackText><StackSource id={n.source} site={site} /></li>)}
           </ul>
           <p class="sk-checked"><span>{t.sourceChecked}</span>{' '}<time datetime={oldest(stacks.announced)}>{day(oldest(stacks.announced))}</time></p>
         </details>
-      )}
+      )}{s.others?.length > 0 && <p class="sk-worldwide" data-worldwide><span>{extras.words.worldwide}</span>{s.others.map(({ id }: any) => <Fragment>{' '}<a href={`${extras.other.href}#${s.id}-${id}`}>{extras.other.words.options[`${s.id}-${id}`]}</a></Fragment>)}</p>}
     </div>
   </section>
 ))}

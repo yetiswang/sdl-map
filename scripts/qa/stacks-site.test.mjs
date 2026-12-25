@@ -55,3 +55,10 @@ test('the copied files import nothing of this site: every relative import is cop
     .map((target) => `${f} imports ${target}`));
   assert.deepEqual(outside, []);
 });
+
+// It uses node:crypto, and what it makes of a site is all in the page already.
+test('site.js never reaches the browser: only the frontmatter of a component imports it', () => {
+  const scripts = sharedFiles.filter((f) => f.startsWith('scripts/'));
+  assert.deepEqual(scripts.filter((f) => importsOf(read(f)).some((path) => path.endsWith('/site.js'))), []);
+  for (const f of stackComponents) assert.doesNotMatch(read(f).split(/^---$/m).slice(2).join(), /site\.js['"]/, f);
+});
