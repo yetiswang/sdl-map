@@ -31,3 +31,14 @@ export function labelled(stacks) {
   data.lab.living.find((p) => p.id === 'make').options[0].examples.push({ text: 'An invented lab fed its cells.', short: 'Fed its cells.', source: 'example-paper', form: 'living', loop: false });
   return data;
 }
+
+// Connected labs where little is reported: nothing at all, nothing usable today, and nothing published. The other crossings stay.
+export const QUIET = { request: ['today', 'runs'], sample: ['today'], 'raw-data': ['runs'] };
+export const quiet = (stacks) => ({ ...stacks, crossings: stacks.crossings.map((c) => ({ ...c, ...Object.fromEntries((QUIET[c.id] ?? []).map((list) => [list, []])) })) });
+
+/** The same in a finished page, for the browser checks, which have only the published one. A test compares it with the list built from `quiet`. */
+export const quietPage = (html, noPublished) => Object.entries(QUIET).reduce((page, [id, lists]) => page.replace(new RegExp(`<article id="between-${id}"[^]*?</article>`), (article) => {
+  if (lists.includes('today')) article = article.replace(/<h4[^>]*>[^<]*<\/h4>\s*<ul[^>]* data-today[^>]*>[^]*?<\/ul>/, '');
+  if (lists.includes('runs')) article = article.replace(/<ul[^>]* data-papers[^>]*>[^]*?<\/ul>/, `<p class="sk-quiet">${noPublished}</p>`);
+  return lists.length === 2 ? article.replace(/<p class="sk-checked">[^]*?<\/p>/, '') : article;
+}), html);

@@ -110,6 +110,18 @@ test('one line names what only the other view has, in an empty part too, and lin
   assert.equal(count(extended, 'data-worldwide'), 2);
 });
 
+test('a crossing leaves out the list of what works today, and says once that nothing is published', async () => {
+  const { noPublished, usableToday } = en.ui, page = await render(), built = await render({ stacks: gaps.quiet(stacks) });
+  // The day of the check follows the sources that are left.
+  const plain = (html, id) => partOf(html, 'article', `between-${id}`).replace(/<time[^]*?<\/time>/, '').replace(/\s+/g, ' ');
+  for (const { id } of stacks.crossings) {
+    const lists = gaps.QUIET[id] ?? [], article = plain(built, id);
+    assert.equal(count(article, usableToday), lists.includes('today') ? 0 : 1, id);
+    assert.equal(count(article, noPublished), lists.includes('runs') ? 1 : 0, id);
+    assert.equal(plain(gaps.quietPage(page, noPublished), id), article, `${id}: what the browser checks get`);
+  }
+});
+
 test('without extras the page shows none of this', async () => {
   const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-says-more="/];
   const folded = (html) => html.match(/<article id="tool-[^]*?<\/article>/g).filter((card) => card.includes('<details'));

@@ -4,6 +4,7 @@
 import { chromium, webkit } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 import { ROOMS, look } from '../../src/scripts/stacks/room/looks.js';
+import { QUIET, quietPage } from './stacks-gaps.mjs';
 import { CROSSINGS, LIGHTS, TURN } from '../../src/scripts/stacks/room/crossings.js';
 
 const arg = (name) => { const at = process.argv.indexOf(`--${name}`); return at > 0 ? process.argv[at + 1] : null; };
@@ -16,7 +17,7 @@ const FORMS = stacks.computation.map((d) => d.id);
 const ENGINE = arg('browser') === 'webkit' ? 'webkit' : 'chrome';
 const browser = ENGINE === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome', headless: true });
 
-async function withRoom({ path = '/stacks/#between', width = 1512, height = 900, clock = true, setup, early, ...options }, use) {
+async function withRoom({ path = '/stacks/#between', width = 1512, height = 900, clock = true, setup, early, cut, ...options }, use) {
   const ctx = await browser.newContext({ viewport: { width, height }, ...options });
   try {
     const page = await ctx.newPage();
@@ -43,6 +44,8 @@ async function withRoom({ path = '/stacks/#between', width = 1512, height = 900,
       }
     });
     if (setup) await page.addInitScript(setup);
+    // `cut`: changes the page on its way to the browser.
+    if (cut) await page.route((url) => url.pathname.endsWith('/stacks/'), async (route) => { const response = await route.fetch(); await route.fulfill({ response, body: cut(await response.text()) }); });
     await page.goto(BASE + path, { waitUntil: 'load', timeout: 30000 });
     // `early`: the check itself waits for what it looks at. Otherwise all three views have been built.
     if (!early) await page.waitForFunction(() => document.querySelector('#stacks-stage')?.room?.info().whole, null, { timeout: 30000 });
@@ -338,6 +341,37 @@ const CHECKS = {
       for (const { text } of stacks.announced) if (!whole.text.includes(text) || whole.seen.includes(text)) miss(`${locale}: an announced programme is missing or not folded: ${text.slice(0, 50)}`);
       return CROSSINGS.length;
     });
+    return all;
+  },
+
+  // A site with fewer papers (stacks-gaps.mjs): no heading over nothing, and "no published case" once, only where none is.
+  async 'a crossing with little or nothing reported opens'(miss) {
+    let all = 0;
+    for (const [locale, route] of Object.entries(ROUTES)) for (const width of [1512, 390]) {
+      const t = words[locale].ui;
+      let opened = 0;
+      all += await withRoom({ path: route, width, reducedMotion: 'reduce', clock: false, early: true, cut: (html) => quietPage(html, (locale === 'zh-Hant' ? words.zh : words[locale]).ui.noPublished) }, async (page) => {
+        await page.waitForSelector('#stacks-stage[data-ready]', { state: 'attached' });
+        for (const { id, today, runs } of stacks.crossings) {
+          const at = `${locale} at ${width}, ${id}`, gone = QUIET[id] ?? [], has = { today: today.length && !gone.includes('today'), runs: runs.length && !gone.includes('runs') };
+          await page.evaluate((h) => { location.hash = h; }, `#between-${id}`);
+          await page.waitForTimeout(110); // Safari refuses more than 100 changes of address in 10 seconds
+          const seen = await page.evaluate(() => {
+            const open = document.querySelector('#stacks-panel .sk-opt.is-open');
+            return open && { text: open.textContent, first: open.innerText, hollow: open.querySelectorAll('ul:empty').length, sources: open.querySelectorAll('.sk-source').length };
+          });
+          if (!seen) { miss(`${at}: does not open`); continue; }
+          const times = (what) => seen.text.split(what).length - 1, wanted = { [t.usableToday]: has.today ? 1 : 0, [t.publishedBetween]: has.today || has.runs ? 1 : 0, [t.noPublished]: has.runs ? 0 : 1 };
+          for (const [what, n] of Object.entries(wanted)) if (times(what) !== n) miss(`${at}: "${what}" stands there ${times(what)} times, expected ${n}`);
+          if (!has.today && !has.runs && !seen.first.includes(t.noPublished)) miss(`${at}: that nothing is published is folded away`);
+          if (seen.hollow) miss(`${at}: ${seen.hollow} empty lists`);
+          if (seen.sources !== (has.today ? today.length : 0) + (has.runs ? runs.length : 0)) miss(`${at}: ${seen.sources} sources`);
+          opened++;
+        }
+        for (const error of page.errors) miss(`${locale} at ${width}: ${error}`);
+        return opened;
+      });
+    }
     return all;
   },
 

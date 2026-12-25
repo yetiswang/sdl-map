@@ -170,16 +170,17 @@ export function createPanel(panel, list, { opened }) {
 
   // What can pass between labs, read like a part: what works today, each with a few words; the full sentences and what was
   // published fold under "Details", the standards under their own name, and the announced programmes at the end.
+  // The list leaves out what has nothing in it (StacksList.astro); that nothing is published is said once, in sight where nothing works today either.
   function between(section) {
     const items = [...section.querySelectorAll('article')].map((article) => {
-      const today = [...$('[data-today]', article).children], reported = ordered([...article.querySelectorAll('[data-papers] > li')]), standards = $(':scope > .sk-names', article);
-      const heading = (text) => make('p', { className: 'sk-quiet', textContent: text }), list = (items) => make('ul', { className: 'sk-papers' }, ...items);
+      const today = [...article.querySelectorAll('[data-today] > li')], reported = ordered([...article.querySelectorAll('[data-papers] > li')]), standards = $(':scope > .sk-names', article);
+      const none = clone($('h4 ~ .sk-quiet', article)), heading = (text) => make('p', { className: 'sk-quiet', textContent: text }), list = (items) => make('ul', { className: 'sk-papers' }, ...items);
       const brief = (item) => { const link = $('p > a', item), name = said($('b', item)); return make('li', {}, link ? Object.assign(clone(link), name) : make('b', name), make('span', shortly(item))); };
       const full = (item) => { const whole = paper(item); $('p', whole).replaceWith(clone($('p', item))); return whole; };
       return option($('h3', article).textContent, explainer(article), [
-        heading(words.usableToday), make('ul', { className: 'sk-rows is-brief' }, ...today.map(brief)),
-        ...fold(words.details, make('div', { className: 'sk-details' }, make('p', said($('[data-text]', article))), list(today.map(full)),
-          heading(words.publishedBetween), reported.length ? list(reported.map((item) => paper(item))) : clone($('h4 ~ .sk-quiet', article)), clone($('.sk-checked', article)))),
+        ...(today.length ? [heading(words.usableToday), make('ul', { className: 'sk-rows is-brief' }, ...today.map(brief))] : reported.length ? [] : [none]),
+        ...fold(words.details, make('div', { className: 'sk-details' }, make('p', said($('[data-text]', article))),
+          ...(today.length ? [list(today.map(full))] : []), ...(today.length || reported.length ? [heading(words.publishedBetween), reported.length ? list(reported.map((item) => paper(item))) : none] : []), clone($('.sk-checked', article)))),
         ...(standards ? fold(words.toolsStandards, rows(idsIn(standards))) : []),
       ], { option: article.dataset.address.slice('between-'.length) });
     });
