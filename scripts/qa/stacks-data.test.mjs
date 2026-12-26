@@ -706,6 +706,27 @@ test('the search finds a tool by its name, other names, maker and kind', () => {
   for (const none of ['', '   ', '-', 'zzqq']) assert.deepEqual(ids(none), []);
 });
 
+test('the search looks into the descriptions last, in the language of the page', () => {
+  const tools = [
+    { id: 'jaka', name: 'JAKA \u673a\u68b0\u81c2', what: '\u516d\u8f74\u7684\u534f\u4f5c\u673a\u68b0\u81c2', more: ['JAKA robot arm', '\u8282\u5361\u673a\u5668\u4eba', 'JAKA'] },
+    { id: 'aubo', name: 'AUBO i5', what: '\u534f\u4f5c\u673a\u68b0\u81c2', more: ['\u9068\u535a\u667a\u80fd', 'AUBO'] },
+    { id: 'chi', name: 'CHI660E', what: '\u7535\u5316\u5b66\u5de5\u4f5c\u7ad9', more: ['CH Instruments'] },
+    { id: 'pump', name: 'KFS', what: '\u8815\u52a8\u6cf5', more: ['\u5361\u9ed8\u5c14'] },
+  ];
+  const ids = (query) => find(tools, query).map((x) => x.id);
+  assert.deepEqual(ids('\u673a\u68b0\u81c2'), ['jaka', 'aubo'], 'the name before the description');
+  assert.deepEqual([ids('\u7535\u5316\u5b66\u5de5\u4f5c\u7ad9'), ids('\u9068\u535a'), ids('\u8282\u5361'), ids('\u6cf5')], [['chi'], ['aubo'], ['jaka'], ['pump']]);
+  assert.deepEqual(ids('\u663e\u5fae\u955c'), []);
+  // In English the descriptions only add to what the names give, and only for whole beginnings of words.
+  const items = stacks.tools.map((x) => ({ id: x.id, name: x.name, more: [x.aka ?? '', x.maker?.name ?? ''], what: x.what })), named = items.map(({ what, ...x }) => x);
+  for (const query of ['ot2', 'robot', 'robot arm', 'camera', 'tecan', 'standard', 'an', 'the', 'laser', 'nmr']) {
+    const before = find(named, query).map((x) => x.id), now = find(items, query).map((x) => x.id);
+    assert.deepEqual(now.slice(0, before.length), before, query);
+  }
+  assert.ok(find(items, 'electrochemical').length > find(named, 'electrochemical').length);
+  assert.equal(find(items, 'lectrochemica').length, find(named, 'lectrochemica').length);
+});
+
 // A reader of its own, so that a fault in how the file is written is seen.
 function readCSV(text) {
   assert.equal(text[0], '\ufeff');
@@ -749,6 +770,12 @@ test('the file links the entries on the map where the site says', () => {
   const key = Object.keys(stacks.sources).find((k) => stacks.sources[k].entries?.length && table.some((r) => r.link === stacks.sources[k].url));
   const { entries, url } = stacks.sources[key];
   assert.equal(table.find((r) => r.link === url)['on the map'], entries.map((id) => `${labs.find((l) => l.id === id).name} (https://example.org/${id})`).join('; '));
+});
+
+test('the file names a lab without an entry too', () => {
+  const own = structuredClone(stacks), { source } = own.lab.films[0].options[0].examples[0], labs = read('data/sdl_data.json');
+  Object.assign(own.sources[source], { entries: [labs[0].id], labs: [{ zh: '\u793a\u4f8b', en: 'Example Laboratory' }] });
+  assert.equal(rows(own, i18n.en, labs, entryUrl).find((r) => r.link === own.sources[source].url)['on the map'], `${labs[0].name} (https://example.org/${labs[0].id}); Example Laboratory (not on the map)`);
 });
 
 test('the file tells a preprint by the makers from a paper, and names sample forms as the page does', () => {

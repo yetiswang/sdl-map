@@ -5,19 +5,25 @@ const MOST = 8;
 const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('\u03c7', 'x').toLowerCase();
 const tight = (text) => plain(text).replace(/[^\p{L}\p{N}+#]/gu, ''); // "OT2" finds OT-2, and "C++" is no C
 
+const HAN = /\p{Script=Han}/u;
+
 /** The items that hold every word of the query in their name, other names, maker or kind; those whose name begins with it come first.
- * A translated tool is also found by its English name, which stands among the other names. */
+ * A translated tool is also found by its English name and maker, which stand among the other names. Those that only say it in
+ * their description (`what`) come last: many names are codes, and only the description says that it is a robot arm. */
 export function find(items, query) {
   const words = plain(query).split(/\s+/).map(tight).filter(Boolean), whole = tight(query);
   if (!whole) return [];
-  const rank = ({ name, more }) => {
+  const rank = ({ name, more, what = '' }) => {
     if (tight(name).startsWith(whole)) return 0;
     const starts = (text) => plain(text).split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(whole));
     if (starts(name)) return 1;
     if (more.some((text) => tight(text).startsWith(whole) || starts(text))) return 2;
-    // One letter within a word says nothing.
+    // One letter within a word says nothing, but one Chinese character is a word.
+    if (whole.length < 2 && !HAN.test(whole)) return 9;
     const all = [name, ...more].map(tight);
-    return whole.length > 1 && (all.some((text) => text.includes(whole)) || words.every((word) => all.some((text) => text.includes(word)))) ? 3 : 9;
+    if (all.some((text) => text.includes(whole)) || words.every((word) => all.some((text) => text.includes(word)))) return 3;
+    const says = plain(what), heads = says.split(/[^\p{L}\p{N}]+/u);
+    return words.every((word) => HAN.test(word) ? tight(says).includes(word) : word.length > 2 && heads.some((head) => head.startsWith(word))) ? 4 : 9;
   };
   return items.map((item) => ({ item, at: rank(item) })).filter(({ at }) => at < 9)
     .sort((a, b) => a.at - b.at || a.item.name.localeCompare(b.item.name, 'en')).slice(0, MOST).map(({ item }) => item);

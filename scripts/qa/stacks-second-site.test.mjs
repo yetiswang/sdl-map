@@ -177,6 +177,39 @@ test('a site may have words of its own for a crossing without a case and for the
   assert.equal(count(asked, 'No case yet'), 2, 'in the crossings only');
 });
 
+test('a tool and its maker with a Chinese name beside them show it in Chinese only, and are still found in English', async () => {
+  const [TOOL, MAKER] = ['\u793a\u4f8b\u673a\u68b0\u81c2', '\u793a\u4f8b\u673a\u5668\u4eba'], own = structuredClone(whole), tool = own.tools.find((t) => t.maker?.url && t.uses.some((u) => u.place === 'inside')), { name } = tool, maker = tool.maker.name;
+  Object.assign(tool, { name_zh: TOOL, maker: { ...tool.maker, name_zh: MAKER } });
+  const zh = await render({ stacks: own, extras: gaps.extras }, 'zh'), card = partOf(zh, 'article', `tool-${tool.id}`), start = card.slice(0, card.indexOf('>'));
+  assert.ok(card.includes(`<span data-title>${TOOL}</span>`));
+  assert.match(card, new RegExp(`<a href="[^"]*"[^>]*>${MAKER}</a>`));
+  assert.doesNotMatch(card, new RegExp(`lang="en"[^>]*>${MAKER}`));
+  assert.ok(start.includes(` data-by="${MAKER}"`) && !start.includes(' data-maker'), 'in the panel it is not marked as English');
+  assert.ok(start.includes(` data-english="${name}, ${maker}"`), start);
+  for (const link of [`<a class="sk-pill" href="#tool-${tool.id}">${TOOL}</a>`, `<li><a href="#tool-${tool.id}">${TOOL}</a>`]) assert.ok(zh.includes(link), link);
+  const ja = partOf(await render({ stacks: own, extras: gaps.extras }, 'ja'), 'article', `tool-${tool.id}`);
+  assert.ok(ja.includes(`<span lang="en" data-title>${name}</span>`) || ja.includes(`<span data-title lang="en">${name}</span>`), ja.slice(0, 600));
+  assert.doesNotMatch(ja, new RegExp(MAKER));
+});
+
+test('a paper of which only the abstract was read says so beside its source, in every language', async () => {
+  const words = Object.fromEntries(['en', 'zh', 'zh-Hant', 'ja', 'ko'].map((lang) => [lang, sdlSite(lang).words.ui]));
+  assert.equal(new Set(Object.values(words).map((w) => w.abstractOnly)).size, 5);
+  const [id, paper] = Object.entries(stacks.sources).find(([, s]) => s.kind === 'paper' && s.read === 'abstract'), [, whole] = Object.entries(stacks.sources).find(([, s]) => s.kind === 'paper' && !s.read);
+  for (const [lang, w] of Object.entries(words)) {
+    const html = await render({}, lang), lines = (s) => [...html.matchAll(/<span class="sk-source"[^]*?<\/a>[^]*?<\/span>(?=<)/g)].map(([line]) => line).filter((line) => line.includes(`href="${s.url}"`));
+    assert.ok(lines(paper).length, id);
+    assert.ok(lines(paper).every((line) => line.includes(`<span class="sk-kind">${w.abstractOnly}</span>`)), `${lang} ${lines(paper)[0]}`);
+    assert.ok(lines(whole).every((line) => !line.includes(w.abstractOnly)));
+    // A conference abstract is what was published, not all we could read of it.
+    for (const s of Object.values(stacks.sources).filter((s) => s.kind === 'abstract')) assert.ok(lines(s).every((line) => line.includes(w.abstract) && !line.includes(`>${w.abstractOnly}<`)));
+  }
+  // A preprint of which we read the abstract has both.
+  const both = structuredClone(stacks), preprint = Object.values(both.sources).find((s) => s.kind === 'preprint' && !s.read);
+  preprint.read = 'abstract';
+  assert.ok((await render({ stacks: both })).includes(`${words.en.preprint}</span> <span class="sk-kind">${words.en.abstractOnly}</span>`));
+});
+
 test('without extras the page shows none of this', async () => {
   const marks = [/ class="sk-origin"/, / data-origin="/, / data-lab[ >]/, / data-worldwide[ >]/, / data-makers[ >]/, / data-says-more="/];
   const folded = (html) => html.match(/<article id="tool-[^]*?<\/article>/g).filter((card) => card.includes('<details'));

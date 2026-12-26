@@ -1128,15 +1128,15 @@ const CHECKS = {
     return n;
   })),
 
-  // A preprint and a conference abstract are marked at every example, wherever the source stands.
+  // A preprint, a conference abstract and a paper of which we read only the abstract are marked at every example, wherever the source stands.
   'preprints and abstracts are marked at every example': (miss) => perLocale(miss, (locale, route) => withPage({ reducedMotion: 'reduce' }, async (page) => {
-    const t = words[locale].ui, marks = Object.fromEntries(Object.values(stacks.sources).filter((s) => ['preprint', 'abstract'].includes(s.kind)).map((s) => [s.url, t[s.kind]]));
+    const t = words[locale].ui, marks = Object.fromEntries(Object.values(stacks.sources).map((s) => [s.url, [['preprint', 'abstract'].includes(s.kind) && t[s.kind], s.read === 'abstract' && s.kind !== 'abstract' && t.abstractOnly].filter(Boolean).join()]).filter(([, says]) => says));
     let n = 0;
     const marked = async (where, root) => {
       const v = await page.evaluate(([sel, m]) => {
         const shown = (e) => e.checkVisibility({ visibilityProperty: true });
         const seen = [...document.querySelectorAll(`${sel} .sk-source a`)].filter((a) => m[a.getAttribute('href')] && shown(a));
-        return { n: seen.length, bare: seen.filter((a) => { const k = a.closest('.sk-source').querySelector('.sk-kind'); return !k || !shown(k) || k.textContent !== m[a.getAttribute('href')]; }).map((a) => a.textContent) };
+        return { n: seen.length, bare: seen.filter((a) => [...a.closest('.sk-source').querySelectorAll('.sk-kind')].filter(shown).map((k) => k.textContent).join() !== m[a.getAttribute('href')]).map((a) => a.textContent) };
       }, [root, marks]);
       if (!v.n) miss(`${locale} ${where}: its preprint is not seen`);
       v.bare.forEach((x) => miss(`${locale} ${where}: ${x} is not marked`));

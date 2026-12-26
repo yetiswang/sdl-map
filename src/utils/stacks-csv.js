@@ -11,10 +11,10 @@ export function rows({ lab, computation, crossings, announced, tools, networkSou
   const names = (found) => found.map((x) => x.name).join('; ');
   const split = (found) => ({ tools: names(found.filter((x) => x.kind !== 'equipment')), equipment: names(found.filter((x) => x.kind === 'equipment')) });
   const from = (key) => {
-    const { label, url, year, kind, entries = [], checked } = sources[key];
+    const { label, url, year, kind, entries = [], labs: without = [], checked } = sources[key];
     return {
       source: label, 'kind of source': { maker: t.makerPage, abstract: t.abstract, official: t.officialPage }[kind] ?? kind, read: short.has(key) ? 'abstract only' : '', link: url, year: ['official', 'maker', 'standard'].includes(kind) ? '' : year,
-      'on the map': entries.map((id) => `${labs.find((l) => l.id === id).name} (${entryUrl(id)})`).join('; '), 'last checked': checked,
+      'on the map': [...entries.map((id) => `${labs.find((l) => l.id === id).name} (${entryUrl(id)})`), ...without.map(({ en }) => `${en} (not on the map)`)].join('; '), 'last checked': checked,
     };
   };
   // Criticism, a correction, or what it is about, with its link.

@@ -21,13 +21,19 @@ await container.renderToString(StacksBody, { props: { site: makeSite({ ...sdlSit
 const items = stacks.computation.flatMap((c) => c.layers.flatMap((l) => l.items.map((i) => ({ ...i, layer: l.id }))));
 const speaks = (name) => name !== 'RXN for Chemistry' && / /.test(name) && /(?<![\p{L}\d-])[a-z]{3,}(?![\p{L}\d-])/u.test(name);
 const names = new Set([
-  ...stacks.tools.map((t) => t.name),
+  ...stacks.tools.flatMap((t) => [t.name, t.maker?.name].filter(Boolean)),
   ...[...items.filter((i) => i.layer !== 'questions').map((i) => i.name), ...stacks.computation.flatMap((c) => c.used.flatMap((u) => u.software ?? [])), ...stacks.announced.map((n) => n.name), ...stacks.crossings.flatMap((c) => c.today.map((n) => n.name))].filter((name) => !speaks(name)),
 ]);
 
 test('every researched text that a Chinese page shows has its Chinese', () => {
   assert.ok(asked.size > 2000, `${asked.size}`);
   assert.deepEqual([...asked].filter((english) => !look(english) && !names.has(english)), []);
+});
+
+// Makers and services from China go by the Chinese names on their own pages. Those from elsewhere keep theirs.
+const FROM_CHINA = ['Daken Technology', 'Dobot', "Han's Laser", 'Mech-Mind', 'MegaRobo', 'Neware', 'SETCAS', 'UFACTORY', 'XtalPi', 'ZWO'];
+test('a maker from China has its Chinese name', () => {
+  assert.deepEqual(FROM_CHINA.filter((name) => !asked.has(name) || !/\p{Script=Han}/u.test(look(name) ?? '')), []);
 });
 
 test('no Chinese is left without its English', () => {

@@ -101,7 +101,7 @@ const panelWords = ['close', 'back', 'closedLoop', 'onMap', 'morePaper', 'morePa
     <details id="stacks-tools" open>
       <summary>{t.allTools}</summary>
       <div class="sk-letters">
-        {byLetter(stacks).map((g) => <div data-letter={g.letter}><h3>{g.letter}</h3><ul>{g.tools.map((x) => <li><StackText tag="a" href={`#tool-${x.id}`} text={x.name} site={site} />{x.kind === 'equipment' && <span class="sk-quiet">{t.kindEquipment}</span>}{x.general && <a class="sk-quiet sk-general" href={x.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}</li>)}</ul></div>)}
+        {byLetter(stacks).map((g) => <div data-letter={g.letter}><h3>{g.letter}</h3><ul>{g.tools.map((x) => <li><StackText tag="a" href={`#tool-${x.id}`} text={x.name} own={x.name_zh} site={site} />{x.kind === 'equipment' && <span class="sk-quiet">{t.kindEquipment}</span>}{x.general && <a class="sk-quiet sk-general" href={x.general.url} target="_blank" rel="noopener">{t.generalPurpose}</a>}</li>)}</ul></div>)}
       </div>
     </details>
     <details id="stacks-check" open>

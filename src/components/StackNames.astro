@@ -4,10 +4,10 @@
 import StackText from './StackText.astro';
 import type { Site } from '../scripts/stacks/site.js';
 
-interface Props { tools: { id: string; name: string }[]; site: Site }
+interface Props { tools: { id: string; name: string; name_zh?: string }[]; site: Site }
 const { tools, site } = Astro.props;
 ---
-<ul class="sk-names">{tools.map((x) => <li><StackText tag="a" class="sk-pill" href={`#tool-${x.id}`} text={x.name} site={site} /></li>)}</ul>
+<ul class="sk-names">{tools.map((x) => <li><StackText tag="a" class="sk-pill" href={`#tool-${x.id}`} text={x.name} own={x.name_zh} site={site} /></li>)}</ul>
 
 <style is:global>
   .sk .sk-names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
