@@ -2243,8 +2243,9 @@ const CHECKS = {
     return perLocale(miss, (locale, route) => withPage({}, async (page) => {
       await go(page, route);
       let targets = 0;
-      for (const [width, hash] of [[320, ''], [320, COMPUTATION[0]], ...[390, 768, 1024, 1512].flatMap((w) => ['', '#films-decide-bayesian', '#films-connect-workarounds', '#films-measure', '#tool-sila-2', '#tool-uvo-cleaner-42', '#tool-isoplane-pixis', COMPUTATION[0], COMPUTATION.at(-1), BETWEEN].map((h) => [w, h]))]) {
-        await page.setViewportSize({ width, height: 844 });
+      // In a low window the drawing is small, and two long names stand side by side in it.
+      for (const [width, hash, height = 844] of [...[981, 1366].flatMap((w) => [768, 600].flatMap((h) => ['', '#films-make'].map((hash) => [w, hash, h]))), [320, ''], [320, COMPUTATION[0]], ...[390, 768, 1024, 1512].flatMap((w) => ['', '#films-decide-bayesian', '#films-connect-workarounds', '#films-measure', '#tool-sila-2', '#tool-uvo-cleaner-42', '#tool-isoplane-pixis', COMPUTATION[0], COMPUTATION.at(-1), BETWEEN].map((h) => [w, h]))]) {
+        await page.setViewportSize({ width, height });
         await address(page, hash);
         // Everything unfolded in the panel, and the list A to Z below the room.
         if (hash === '#films-measure') await page.evaluate(() => {
@@ -2267,8 +2268,8 @@ const CHECKS = {
             if (b.left < stage.left || b.right > stage.right || b.top < stage.top || b.bottom > stage.bottom) faults.push(`${l.textContent} leaves the stage`);
             if (!panel.hidden && hit(b, box(panel))) faults.push(`${l.textContent} is under the panel`);
             labels.slice(i + 1).forEach((o) => { if (hit(b, box(o))) faults.push(`${l.textContent} touches ${o.textContent}`); });
-            // On the narrowest phone the names reach a few pixels over the small drawings between them.
-            if (innerWidth > 320) drawn.forEach((d) => { if (hit(b, box(d))) faults.push(`${l.textContent} covers the drawing of ${d.dataset.part}`); });
+            // On the narrowest phone and in a low window the names reach a few pixels over the small drawings between them.
+            if (innerWidth > 320 && innerHeight > 800) drawn.forEach((d) => { if (hit(b, box(d))) faults.push(`${l.textContent} covers the drawing of ${d.dataset.part}`); });
           });
           // The title stands above the first plate and touches nothing.
           const title = document.querySelector('#stacks-stack-title');
@@ -2305,7 +2306,7 @@ const CHECKS = {
             spill: [...document.querySelectorAll('main *')].filter((e) => !e.closest('svg') && shown(e) && box(e).right > innerWidth + 1).length,
           };
         });
-        const where = `${locale} ${width} ${hash || 'whole room'}`;
+        const where = `${locale} ${width} by ${height} ${hash || 'whole room'}`;
         targets += r.targets;
         if (r.wide > 0 || r.spill) miss(`${where}: ${r.wide} px too wide, ${r.spill} elements over the edge`);
         r.low.forEach((x) => miss(`${where}: only ${x} px high`));
@@ -3046,6 +3047,42 @@ const CHECKS = {
       if (await page.evaluate(() => document.querySelector('#stacks-stage').room)) miss(`an error in ${from}: the page holds on to the room`);
     });
     return 5;
+  },
+
+  // The page has its drawing surface before the script of the room is there, so the browser can take it away in between.
+  async 'room: WebGL is lost while the script of the room is loading'(miss) {
+    const CASES = { 'once': 'room', 'for good': 'flat', 'the script fails': 'flat' };
+    await Promise.all(Object.entries(CASES).map(([fate, wanted]) => withPage({ room: true }, async (page) => {
+      let asked, come;
+      const held = new Promise((done) => { asked = done; }), wait = new Promise((done) => { come = done; }), said = [];
+      page.on('console', (m) => { if (['warning', 'error'].includes(m.type())) said.push(m.text()); });
+      await page.route('**/*.js', async (route) => {
+        const answer = await route.fetch(), body = await answer.text();
+        if (/WebGLRenderer/.test(body)) { asked(); await wait; if (fate === 'the script fails') return route.abort(); }
+        return route.fulfill({ response: answer, body });
+      });
+      await load(page, '/stacks/');
+      await held;
+      await page.evaluate((all) => {
+        window.first = document.querySelector('#stacks-canvas').getContext('webgl2');
+        if (all === 'the script fails') return;
+        window.first.getExtension('WEBGL_lose_context').loseContext();
+        if (all === 'for good') HTMLCanvasElement.prototype.getContext = function () { return this === window.first.canvas ? window.first : null; };
+      }, fate);
+      come();
+      await page.waitForFunction((room) => { const stage = document.querySelector('#stacks-stage'); return room ? stage.room?.info().whole : 'room' in stage; }, wanted === 'room', { timeout: 20000 }).catch(() => miss(`${fate}: the page still waits after 20 s`));
+      await settle(page);
+      if (await onStage(page) !== wanted) miss(`${fate}: ${await onStage(page) || 'nothing'} on stage instead of ${wanted}`);
+      if (!await page.evaluate(() => window.first.isContextLost())) miss(`${fate}: the page keeps a context that nobody uses`);
+      const note = said.join(' | ');
+      if (fate === 'once' && note) miss(`${fate}: the console says "${note}"`);
+      if (fate === 'for good' && !/flat drawing takes its place.*WebGL was lost/s.test(note)) miss(`${fate}: the console says "${note}"`);
+      if (fate === 'the script fails' && !/could not be loaded; the flat drawing takes its place/.test(note)) miss(`${fate}: the console says "${note}"`);
+      await page.click('#stacks-labels [data-part="measure"]');
+      if (!(await look(page)).open) miss(`${fate}: the panel does not open`);
+      page.errors.forEach((e) => miss(`${fate}: ${e}`));
+    })));
+    return Object.keys(CASES).length;
   },
 
   'room: gives back what it took': (miss) => withPage({ room: true }, async (page) => {

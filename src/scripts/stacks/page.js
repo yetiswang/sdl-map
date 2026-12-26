@@ -6,7 +6,7 @@ import { showFlat, showLayers } from './flat.js';
 import { createMenus } from './menus.js';
 import { createDock } from './dock.js';
 import { createPanel, inView } from './panel.js';
-import { webglOf } from './webgl.js';
+import { webglOf, renewWebgl, freeWebgl } from './webgl.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const stage = $('#stacks-stage'), panelElement = $('#stacks-panel'), list = $('#stacks-list');
@@ -202,6 +202,7 @@ const letGo = () => { room = stage.room = null; showDrawing(); };
 async function fetchRoom() {
   if (!webglOf($('#stacks-canvas'))) { letGo(); return; }
   const { createRoom } = await import('./room/index.js');
+  renewWebgl($('#stacks-canvas'));
   stage.room = await createRoom(stage, { onLost: letGo, only: 'gaps' in stage.dataset ? cat : null }); // on the stage for the browser checks
   room = stage.room;
   if (!room) showDrawing();
@@ -212,7 +213,7 @@ function awaitRoom() {
   new IntersectionObserver((entries, sight) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     sight.disconnect();
-    fetchRoom().catch((e) => { letGo(); console.warn('The 3D room could not be loaded; the flat drawing takes its place.', e); });
+    fetchRoom().catch((e) => { letGo(); freeWebgl($('#stacks-canvas')); console.warn('The 3D room could not be loaded; the flat drawing takes its place.', e); });
   }).observe(stage);
 }
 
