@@ -3,11 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ROOM, VARIETY, CHANGES, ROUND, START, arrangement, vary, varied, standing, shownIn, PLATES, FEEDS, TRAVEL, STARTS, LANDED, LANDS_FED, plateAt, onItsWay, answerOf, framed } from '../../src/scripts/stacks/room/timing.js';
+import { ROOM, VARIETY, CHANGES, ROUND, START, arrangement, vary, varied, standing, shownIn, PLATES, FEEDS, TRAVEL, STARTS, LANDED, LANDS_FED, plateAt, onItsWay, answerOf, framed, PLACES, SPOTS, TOP } from '../../src/scripts/stacks/room/timing.js';
 import { ROOMS, VARIETIES, ELSEWHERE, INSIDE, BY_TUBE, look } from '../../src/scripts/stacks/room/looks.js';
 import { three } from '../../src/scripts/stacks/room/stage.js';
 import { buildLab } from '../../src/scripts/stacks/room/lab.js';
 import { atOnce } from '../../src/scripts/stacks/room/turns.js';
+import { createCamera } from '../../src/scripts/stacks/room/camera.js';
+import { createNames } from '../../src/scripts/stacks/room/names.js';
 
 const { lab, computation } = JSON.parse(readFileSync(new URL('../../src/data/sdl_stacks.json', import.meta.url), 'utf8'));
 const { films } = lab;
@@ -204,4 +206,29 @@ test('no sample form has a shape made for a film', () => {
   const film = new Set([...VARIETY.make, 'inline', 'apart', 'during']);
   for (const form of others) for (const part of ['make', 'measure']) for (const { id } of lab[form].find((p) => p.id === part).options) assert.ok(!film.has(look({ ...roomOf(form), [part]: id }, part)), `${form} ${part} ${id}`);
   for (const { id } of films.find((p) => p.id === 'measure').options) assert.equal(look({ ...ROOM, measure: id }, 'measure'), id);
+});
+
+// The name of Instrument control has a gap of about its own height, between the front of Make and the measuring head, which
+// stands highest over the row of spots at the back. The view leans with the mouse, and the gap with it. In pixels, as in a browser.
+test('Instrument control stays between Make and Measure however the view leans', (t) => {
+  t.after(() => { delete globalThis.devicePixelRatio; });
+  globalThis.devicePixelRatio = 1;
+  const pictures = [['768 x 900', 710, 426], ['1440 x 760', 1382, 560], ['1512 x 900', 1454, 690], ['1024 x 900', 966, 580]], tight = [];
+  for (const [size, width, height] of pictures) for (const across of [-0.9, 0, 0.9]) for (const down of [-0.9, 0, 0.9]) for (const lines of [30, 32]) {
+    const view = createCamera(), text = { offsetHeight: lines }, box = lines + 12;
+    view.size(width, height, { top: 0, bottom: 0 }, width);
+    view.aim({ view: 'lab' }, true);
+    view.lean([across, down]);
+    for (let i = 0; i < 200; i++) view.step(0.05);
+    let at = '';
+    const label = { dataset: { part: 'connect' }, querySelector: () => text, classList: { contains: () => false }, offsetWidth: 86, offsetHeight: box, style: { setProperty: (_, value) => { at = value; } } };
+    const row = { querySelectorAll: () => [label], querySelector: () => ({ classList: { toggle() {} }, setAttribute() {} }) };
+    createNames({ row, view, lab: {} }).place({ width, height, rows: {}, switches: [] });
+    const [left, top] = at.split(' ').map(parseFloat), first = top + 6, last = first + lines;
+    const front = [-1.7, 1.7].map((x) => view.onStage(PLACES.make[0] + x, 0, PLACES.make[1] + 1.2)), edge = front[0][1] + (front[1][1] - front[0][1]) * (left - front[0][0]) / (front[1][0] - front[0][0]);
+    const head = view.onStage(PLACES.measure[0] + SPOTS[1][0], TOP + 1.8, PLACES.measure[1] + SPOTS[1][1])[1];
+    // Above and below its letters a line of text has some 4 px of its own. Make may take more, because only its corner reaches down there.
+    if (last > head + 3 || first < edge - 16) tight.push(`${size}, ${across} ${down}, ${lines} px: ${Math.round(last - head)} px into Measure, ${Math.round(edge - first)} px into Make`);
+  }
+  assert.deepEqual(tight, []);
 });

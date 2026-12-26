@@ -64,7 +64,7 @@ After any data change, in the same session:
 ## Adding to the Stacks page
 Everything on the page stands in `src/data/sdl_stacks.json`; its names and labels in five languages in `src/i18n/stacks.json`.
 1. Read the paper or the official page first. Add it under `sources`: `label, url, year, checked, kind`; `read: "abstract"` if only
-   the abstract could be read, `entries` with ids from `sdl_data.json` if the lab is on the map.
+   the abstract could be read (the page then says so beside the link), `entries` with ids from `sdl_data.json` if the lab is on the map.
 2. An option stands under `lab`, by sample form and part: `id, text, short, checked, examples, tools`. Each example says in one sentence
    what was done (`text`, `short`, `source`, `form`, `loop`). Its name goes into `options` in all five languages.
 3. A tool or piece of equipment stands under `tools`: `id, name, kind, parts, what, uses, checked` and an `official` page or a `maker`.
@@ -79,8 +79,8 @@ Everything on the page stands in `src/data/sdl_stacks.json`; its names and label
 8. The Stacks components, `src/scripts/stacks/` and `src/utils/stacks-csv.js` are copied to a second site. They import only one another and
    take everything of a site from `site` (`src/scripts/stacks/site.js`, read by the build only). A researched text is printed through
    `StackText.astro` or `inLanguage`, never with `lang="en"` by hand, so that the other site can show it in Chinese
-   (`src/i18n/stacks-text.zh.json`, or `text_zh`, `short_zh`, `what_zh` beside the text). The keys of that file are made from the English (`translator` in `site.js`), so a text that
-   changes needs its Chinese again: `npm test` names it. Nothing on this site reads the file yet, but the three fields in the data would
+   (`src/i18n/stacks-text.zh.json`, or `text_zh`, `short_zh`, `what_zh`, `name_zh` beside the text). The keys of that file are made from the English (`translator` in `site.js`), so a text that
+   changes needs its Chinese again: `npm test` names it. Nothing on this site reads the file yet, but the four fields in the data would
    also show on this site's own zh page. After a change that a visitor must not see:
    `node scripts/qa/same-pages.mjs <older dist> dist`. It also reports a page of which only an inlined script changed (the Stacks
    search is one), so look at what differs.
@@ -92,8 +92,6 @@ In this order, one browser at a time with nothing else running, or the timing ch
 2. `stacks-page.mjs`, then `stacks-connected.mjs`, each with `--base http://127.0.0.1:4321`, in Chrome (about 27 and
    11 minutes) and again with `--browser webkit` (27 and 12). Every check must pass. In WebKit the checks of text on glass are skipped,
    because that engine leaves out the blur without a window: look at the header and the panel in Safari itself.
-   One known exception in WebKit: "every name holds on to its station" at 768 px, where Instrument control touches Measure with its
-   last letters while the view leans.
 3. `pin-clicks.mjs` and `pins.mjs` in both browsers and `small-phones.mjs`, if the map or the shell changed; `new-tag.mjs` (a minute) if the menu changed.
 4. `links.mjs` (about 11 minutes): nothing under "dead". Look at "refuses scripts" in a browser only if in doubt.
 5. `preprints.mjs` (several minutes): change a preprint that has been published to the published version, after reading it.

@@ -1,7 +1,7 @@
 // The names in the room, for all three views: each stands close to what it names, at the end of a fine line that ends in a dot
 // on it. The line holds on to that point at every moment; only the text goes to whole pixels. How the lines look stands in
 // StacksPlates.astro, how the names look in StacksFlat.astro.
-import { PLACES, PASSAGE } from './timing.js';
+import { PLACES, PASSAGE, SPOTS, TOP } from './timing.js';
 
 // Where the dot sits: at the upper edge of a plinth behind, at the lower edge in front, or at the side of a bench.
 const behind = (part) => [PLACES[part][0] - 1.68, 0.8, PLACES[part][1] - 1.02], before = (part) => [PLACES[part][0] - 1.5, 0.22, PLACES[part][1] + 1.16];
@@ -62,6 +62,8 @@ export function createNames({ row, view, lab }) {
     const [[x1, y1], [x2, y2]] = [-1.7, 1.7].map((aside) => view.onStage(PLACES.make[0] + aside, 0, PLACES.make[1] + 1.2));
     return Math.max(...[left, right].map((x) => y1 + (y2 - y1) * (Math.min(x2, Math.max(x1, x)) - x1) / (x2 - x1)));
   }
+  // The top of the head that measures a film, on its way along the row of spots at the back, where it stands highest.
+  const overMeasure = () => view.onStage(PLACES.measure[0] + SPOTS[1][0], TOP + 1.8, PLACES.measure[1] + SPOTS[1][1])[1];
   // Where a name stands when nothing is in its way, and where its line begins: seen from the middle of its box.
   function wish({ part, text }, dot, w, h) {
     const { side, to, at } = HOLDS[part], [x, y] = dot ?? [];
@@ -69,7 +71,12 @@ export function createNames({ row, view, lab }) {
     if (side === 'down') return [x + ASIDE, y + to - 7 - h / 2];
     // In a low frame Make comes down to this name, which then stands lower, by 10 px at most, and closer to its dot, clear of
     // the ways beside it.
-    if (side === 'near') { const down = Math.min(10, Math.max(0, underMake(x + 11, x + 11 + w) + text.offsetHeight / 2 + 8 - y)); return [x + 15 - Math.min(8, 1.4 * down), y - 13 - h / 2 + down]; }
+    // Where the view leans, the head of Measure comes up to it from below: it then moves up as far as it must, by the 4 px that
+    // a line of text has of its own above its letters, and a little under the corner of Make, by 10 px in all.
+    if (side === 'near') {
+      const half = text.offsetHeight / 2, clear = underMake(x + 11, x + 11 + w) + half - 5, down = Math.min(10, Math.max(0, clear + 13 - y)), middle = y - 13 + down;
+      return [x + 15 - Math.min(8, 1.4 * down), Math.max(Math.min(middle, clear - 10), Math.min(middle, overMeasure() + 2 - half)) - h / 2];
+    }
     if (side === 'left') { const [end, middle] = view.onStage(...AFTER); return [end - 5 - w, middle - h / 2]; }
     if (side === 'under') return GAP * view.scale() > w + 12 ? [x - w / 2, y + to] : [x - w / 2, view.onStage(...FRONT)[1]];
     // For Sample transfer the same place for every way, so that the name stays while the way changes.
