@@ -3428,7 +3428,7 @@
               },
               {
                 "text": "Each sputtered film held a gradient of compositions. Software chose which elements to vary in the next. A person moved samples between instruments.",
-                "short": "Each sputtered film held many compositions. Software chose the gradient of the next.",
+                "short": "Each sputtered film held many compositions. Software chose the next gradient; a person moved samples between instruments.",
                 "source": "toyama2025",
                 "form": "films",
                 "loop": true
@@ -3481,7 +3481,7 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "In molecular beam epitaxy, a model read electron diffraction live and adjusted the temperature during growth. A person opened the screen shutter.",
+                "text": "In molecular beam epitaxy, a model read electron diffraction live and adjusted the temperature during growth. A person opened the shutter of the fluorescent screen.",
                 "short": "A model read electron diffraction live and adjusted the temperature during growth.",
                 "source": "shen2026",
                 "form": "films",
@@ -4220,7 +4220,7 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "A language model chose the next experiments on an oscillating reaction, one that swings back and forth, and was compared with Bayesian optimisation.",
+                "text": "A language model chose the next experiments on an oscillating reaction, one whose state swings back and forth, and was compared with Bayesian optimisation.",
                 "short": "A language model chose experiments on an oscillating reaction, compared with Bayesian optimisation.",
                 "source": "agostini2026",
                 "form": "solution",
@@ -4435,7 +4435,7 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "An electrode in the vessel followed an oscillating reaction, one that swings back and forth, while it ran.",
+                "text": "An electrode in the vessel followed an oscillating reaction, one whose state swings back and forth, while it ran.",
                 "short": "An electrode in the vessel followed an oscillating reaction while it ran.",
                 "source": "agostini2026",
                 "form": "solution",
@@ -5971,8 +5971,8 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "Physical models of stability and conduction chose each next ceramic composition. They were updated with the X-ray results of earlier rounds.",
-                "short": "Physical models of stability and conduction, updated with X-ray results, chose each next ceramic composition.",
+                "text": "Physical models of stability and ion conduction chose each next ceramic composition. X-ray results of earlier rounds corrected the choice.",
+                "short": "Physical models of stability and ion conduction, corrected with X-ray results, chose each next ceramic composition.",
                 "source": "rendy2026",
                 "form": "solids",
                 "loop": true
@@ -6231,7 +6231,7 @@
             "examples": [
               {
                 "text": "Automated equipment made 144 catalysts for turning carbon dioxide into methanol. Bayesian optimisation picked each generation, with limited manual work.",
-                "short": "Automated equipment made 144 methanol catalysts, in generations picked by Bayesian optimisation.",
+                "short": "Automated equipment made 144 methanol catalysts, in generations picked by Bayesian optimisation, with limited manual work.",
                 "source": "ramirez2024",
                 "form": "solids",
                 "loop": true
@@ -6554,8 +6554,8 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "A team of language model agents ran a hardness instrument. Fixed rules set the limits on what they could do.",
-                "short": "Language model agents ran a hardness instrument within limits set by fixed rules.",
+                "text": "A team of language model agents ran a nanoindenter, an instrument that measures hardness. Fixed rules set the limits on what they could do.",
+                "short": "Language model agents ran a nanoindenter within limits set by fixed rules.",
                 "source": "nannory2026",
                 "form": "solids",
                 "loop": true
@@ -6745,8 +6745,8 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "A hardness instrument was operated with imitated keystrokes and mouse clicks, because no programming interface was available.",
-                "short": "Imitated keystrokes and mouse clicks operated a hardness instrument with no programming interface available.",
+                "text": "A nanoindenter, which measures hardness, was operated with imitated keystrokes and mouse clicks, because no programming interface was available.",
+                "short": "Imitated keystrokes and mouse clicks operated a nanoindenter with no programming interface available.",
                 "source": "nannory2026",
                 "form": "solids",
                 "loop": true
@@ -6853,8 +6853,8 @@
                 "loop": true
               },
               {
-                "text": "Particles of many alloy compositions were placed in one specimen, and an automated hardness instrument tested them one by one.",
-                "short": "An automated hardness instrument tested particles of many alloy compositions in one specimen.",
+                "text": "Particles of many alloy compositions were placed in one specimen, and an automated nanoindenter tested them one by one.",
+                "short": "An automated nanoindenter tested particles of many alloy compositions in one specimen.",
                 "source": "chawla2025",
                 "form": "solids",
                 "loop": false
@@ -7058,7 +7058,7 @@
           },
           {
             "id": "electrolyser-test",
-            "text": "An electrolyser runs while current, voltage and products are measured. Both examples convert carbon dioxide.",
+            "text": "An electrolyser runs while current, voltage and products are measured, for example while it converts carbon dioxide.",
             "short": "Current, voltage and products",
             "checked": "2026-12-24",
             "examples": [
@@ -7086,8 +7086,8 @@
             "checked": "2026-12-24",
             "examples": [
               {
-                "text": "Light from tiny ring lasers was measured automatically. A model proposed one new batch; its results were not yet fed back.",
-                "short": "A model proposed one new batch of ring lasers. Results were not fed back.",
+                "text": "Light from microring lasers was measured automatically. A model proposed one new batch; its results were not yet fed back.",
+                "short": "A model proposed one new batch of microring lasers. Results were not fed back.",
                 "source": "athavale2026",
                 "form": "devices",
                 "loop": false
@@ -7679,7 +7679,7 @@
               },
               {
                 "text": "Software planned yeast experiments to improve a cell model, and the robot Eve ran them. The cycles were not fully automated.",
-                "short": "Software planned yeast experiments to improve a cell model; the robot Eve ran them.",
+                "short": "Software planned yeast experiments to improve a cell model; the robot Eve ran them. The cycles were not fully automated.",
                 "source": "coutant2019",
                 "form": "living",
                 "loop": true
@@ -9286,8 +9286,8 @@
                 "loop": false
               },
               {
-                "text": "One arm served the synthesis platform. Purification was done by hand unless stated otherwise.",
-                "short": "One arm served a synthesis platform; purification was usually done by hand.",
+                "text": "One arm served the synthesis platform. The paper says purification was done by hand unless noted otherwise.",
+                "short": "One arm served a synthesis platform; purification was done by hand unless the paper notes otherwise.",
                 "source": "born2026",
                 "form": "drug",
                 "loop": false
@@ -10444,7 +10444,7 @@
           "items": [
             {
               "name": "Is the compound stable",
-              "text": "Whether a material is stable or would decompose, at zero temperature.",
+              "text": "Whether a material is stable or would decompose, at absolute zero.",
               "source": "synthesis2025"
             },
             {
@@ -11087,7 +11087,7 @@
                   "source": "wagner2023",
                   "form": "devices",
                   "loop": false,
-                  "text": "Drift-diffusion simulations, fitted to current-voltage curves of solar cells from an automated coating line, pointed to contact-layer gaps."
+                  "text": "Drift-diffusion simulations, fitted to current-voltage curves of solar cells from an automated coating line, pointed to places the contact layer did not cover."
                 }
               ]
             },
@@ -12556,7 +12556,7 @@
     },
     {
       "name": "Self-driving lab council (Korea)",
-      "text": "Council of industry, academia and research institutes, on shared infrastructure, data, standards and interfaces.",
+      "text": "Cooperation body of industry, academia and research institutes, on shared infrastructure, data, standards and interfaces.",
       "source": "digitaltoday2026"
     }
   ],
@@ -13692,7 +13692,7 @@
         {
           "domain": "devices",
           "loop": false,
-          "text": "Turned microscope images of ring lasers into outlines for analysis.",
+          "text": "Turned microscope images of microring lasers into outlines for analysis.",
           "source": "athavale2026"
         },
         {
@@ -14757,7 +14757,7 @@
       "parts": [
         "measure"
       ],
-      "what": "Instrument that shows which crystalline compounds a powder holds.",
+      "what": "Instrument that shows which crystalline phases (compounds) a powder holds.",
       "maker": {
         "name": "Malvern Panalytical",
         "url": "https://www.malvernpanalytical.com/en/about-us"
@@ -16694,7 +16694,7 @@
         {
           "domain": "films",
           "loop": false,
-          "text": "Designed recipes for two-dimensional materials. People ran and refined them; one structure still awaits confirmation.",
+          "text": "Designed growth recipes (gases, temperatures, times) for two-dimensional materials. People ran and refined them; one structure still awaits confirmation.",
           "source": "geminiscience2026"
         }
       ],
@@ -18467,7 +18467,7 @@
       "parts": [
         "analyse"
       ],
-      "what": "Trained model that recognises compounds in X-ray diffraction patterns.",
+      "what": "Trained model that recognises crystalline phases (compounds) in X-ray diffraction patterns.",
       "official": "https://github.com/njszym/XRD-AutoAnalyzer",
       "uses": [
         {
@@ -18486,7 +18486,7 @@
       "parts": [
         "analyse"
       ],
-      "what": "Software that finds and fits the compounds in an X-ray diffraction pattern.",
+      "what": "Software that finds and fits the crystalline phases (compounds) in an X-ray diffraction pattern.",
       "official": "https://github.com/CederGroupHub/dara",
       "uses": [
         {
@@ -18505,7 +18505,7 @@
       "parts": [
         "analyse"
       ],
-      "what": "Software that automatically identifies and fits compounds in many X-ray diffraction patterns.",
+      "what": "Software that automatically identifies and fits crystalline phases (compounds) in many X-ray diffraction patterns.",
       "official": "https://doi.org/10.1107/S1600576724006885",
       "uses": [
         {
@@ -19797,7 +19797,7 @@
           "domain": "drug",
           "loop": false,
           "place": "inside",
-          "text": "Prepared antibody samples for mass measurement, without a person.",
+          "text": "Prepared antibody samples for the measurement of molecular mass, without a person.",
           "source": "niu2024"
         }
       ],
