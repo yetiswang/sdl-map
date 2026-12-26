@@ -57,3 +57,15 @@ test('the numbers of the English stand in the Chinese', () => {
 test('the Chinese has no dashes', () => {
   assert.deepEqual(Object.values(table).filter((text) => !text.trim() || /[\u2013\u2014]/.test(text)), []);
 });
+
+// Words that the approved term list replaced (26 December 2026), in both scripts. 学习模型 is only wrong for a learned model: 机器学习模型, 主动学习模型 are right.
+const LABELS = JSON.parse(readFileSync(new URL('../../src/i18n/stacks.json', import.meta.url)));
+const REPLACED = /语言智能体|語言智慧體|語言智能體|語言代理|配方语言|配方語言|移液机器人|移液機器人|烧结|燒結|(?<!机器|主动|强化|深度)学习模型|(?<!機器|主動|強化|深度)學習模型|力规则|力規則|机器学习势|機器學習勢|原子间势|原子間勢|转运|轉運|线内|線內|薄膜材料库|薄膜材料庫|自编|自編|光束线|光束線|扫描电镜|掃描電鏡|衍射站|繞射站/;
+const strings = (value, path) => typeof value === 'string' ? [[path, value]] : Object.entries(value).flatMap(([k, v]) => strings(v, `${path}.${k}`));
+
+test('no label and no Chinese text uses a word that the term list replaced', () => {
+  assert.ok(REPLACED.test('学习模型') && !REPLACED.test('机器学习模型'));
+  const all = [...strings(LABELS.zh, 'zh'), ...strings(LABELS['zh-Hant'], 'zh-Hant'), ...strings(table, 'text')];
+  assert.ok(all.length > 3000, `${all.length}`);
+  assert.deepEqual(all.filter(([, text]) => REPLACED.test(text)), []);
+});
