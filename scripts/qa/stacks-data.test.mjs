@@ -955,3 +955,11 @@ test('a card says that no use was found only after a recorded search', () => {
     if (found.startsWith('none')) assert.ok(record.includes(found === 'none-in-form' ? d : 'sdl'), `${x.id} ${d}`);
   }
 });
+
+// 170 px is what the field holds on a phone of 320 px. At 15 px a Latin letter is 8 px wide at most on average, any other 15.
+test('the text in the search field fits on the smallest phone', () => {
+  const all = JSON.parse(readFileSync(new URL('../../src/i18n/stacks.json', import.meta.url), 'utf8'));
+  const width = (text) => [...text].reduce((sum, c) => sum + (/[\x20-\x7e]/.test(c) ? 8 : 15), 0);
+  for (const [locale, { ui }] of Object.entries(all)) assert.ok(ui.findShort && width(ui.findShort) <= 170, `${locale}: ${ui.findShort}`);
+  assert.match(readFileSync(new URL('../../src/components/StacksSearch.astro', import.meta.url), 'utf8'), /data-short=\{t\.findShort\}/);
+});

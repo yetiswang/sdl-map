@@ -5,7 +5,7 @@ const { t, suggest } = Astro.props;
 ---
 <div id="stacks-search" class="sk-search" hidden>
   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M10.3 10.3L13.5 13.5" /></svg>
-  <input type="text" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stacks-found" aria-label={t.findLabel} placeholder={t.findLabel} autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <input type="text" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="stacks-found" aria-label={t.findLabel} placeholder={t.findLabel} data-short={t.findShort} autocomplete="off" autocapitalize="off" spellcheck="false" />
   <ul id="stacks-found" role="listbox" aria-label={t.findLabel} hidden></ul>
   <span data-count hidden>{t.findCount}</span>
   <div role="status"><span data-says class="sk-heard"></span><p data-none hidden><span>{t.findNone}</span>{' '}<a href={suggest} target="_blank" rel="noopener">{t.suggestIt}</a></p></div>

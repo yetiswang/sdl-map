@@ -72,6 +72,7 @@ if (root) {
   };
 
   root.hidden = false; // no field without this script
+  if (innerWidth < 480) input.placeholder = input.dataset.short; // the whole label would be cut; it stays the name of the field
   input.addEventListener('input', look);
   input.addEventListener('focus', look);
   input.addEventListener('blur', () => show([]));
