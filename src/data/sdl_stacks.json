@@ -9183,11 +9183,11 @@
                 "loop": false
               },
               {
-                "text": "The code of the discovery workflow was kept under version control in a public repository.",
-                "short": "A public repository holds the code of the discovery workflow under version control.",
+                "text": "The authors kept their reaction and test data under version control on GitHub, and published the data and code on Zenodo.",
+                "short": "Reaction and test data were kept on GitHub; data and code are on Zenodo.",
                 "source": "piticari2026",
                 "form": "drug",
-                "loop": true
+                "loop": false
               }
             ],
             "tools": []

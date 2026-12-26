@@ -963,3 +963,10 @@ test('the text in the search field fits on the smallest phone', () => {
   for (const [locale, { ui }] of Object.entries(all)) assert.ok(ui.findShort && width(ui.findShort) <= 170, `${locale}: ${ui.findShort}`);
   assert.match(readFileSync(new URL('../../src/components/StacksSearch.astro', import.meta.url), 'utf8'), /data-short=\{t\.findShort\}/);
 });
+
+// Data that authors keep or deposit chooses no next experiment, unless the paper makes the store a part of the loop.
+test('no public deposit carries a loop mark', () => {
+  const examples = Object.values(stacks.lab).flat().flatMap((p) => p.options).filter((o) => o.id === 'public-deposit').flatMap((o) => o.examples);
+  assert.ok(examples.length > 5, `${examples.length}`);
+  assert.deepEqual(examples.filter((e) => e.loop).map((e) => e.source), []);
+});

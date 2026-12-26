@@ -9,6 +9,7 @@ test('Shanghai AI Laboratory: a research institute, with its platform under the 
   const entry = entries.find((e) => e.id === 'shailab'), line = read('README.md').split('\n').find((l) => l.startsWith(`- [${entry.name}]`));
   assert.equal(entry.org, 'AI research institute');
   assert.match(entry.blurb, /Intern InkStone \(formerly Intern-Discovery\)/);
+  assert.match(entry.blurb, /^Develops the Intern-S AI models /); // the family: the laboratory leads with a new number each time
   assert.ok(line.includes(entry.blurb.replace(/\.$/, '')) && line.endsWith(`(Shanghai, China · ${entry.org}).`), line);
   for (const text of [entry.org, entry.blurb, line]) assert.doesNotMatch(text, /National|AGI/);
   const map = read('public/map-i18n.js').match(/shailab: [\s\S]*?\} \},/)[0];
