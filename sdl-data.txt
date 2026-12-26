@@ -1,5 +1,5 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-172 initiatives · 15 countries and the EU · dataset of 2026-12-25
+172 initiatives · 15 countries and the EU · dataset of 2026-12-26
 https://sdl-map.discoverylabs.nl
 CC BY 4.0. Please cite: Wang, Y., Global Self-Driving Lab Landscape, https://sdl-map.discoverylabs.nl
 
@@ -97,10 +97,10 @@ Jiageng Innovation Lab 嘉庚创新实验室 — Xiamen University / Fujian Prov
   Provincial mega-institute building China's first dedicated energy-storage research infrastructure, spanning low-carbon energy, displays, and graphene.
   https://www.ikkem.com/
 
-Shanghai AI Laboratory — National AI Lab
+Shanghai AI Laboratory — AI research institute
   Shanghai, China
   domain: cross-domain · maturity: operational · ai: strong · since: 2020 · investment: Government
-  National AGI lab whose AGI4S programme builds Intern-S1 scientific foundation models and the Intern-Discovery agent-plus-instrument platform.
+  Develops the Intern-S AI models for science and the research platform Intern InkStone (formerly Intern-Discovery), which links models, analysis tools, experimental data and automated equipment, first for the life sciences and materials.
   https://www.shlab.org.cn/
 
 MMLI / Burke Group — UIUC
