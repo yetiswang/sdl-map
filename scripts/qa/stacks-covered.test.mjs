@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ROOMS, VARIETIES, COVERED, POURED, isCovered, restrictTo } from '../../src/scripts/stacks/room/looks.js';
+import { ROOMS, VARIETIES, ELSEWHERE, COVERED, POURED, isCovered, restrictTo } from '../../src/scripts/stacks/room/looks.js';
 import { ROUND, CHANGES, arrangement, vary, standing, shownIn } from '../../src/scripts/stacks/room/timing.js';
 import { cues } from '../../src/scripts/stacks/room/sound.js';
 import { three } from '../../src/scripts/stacks/room/stage.js';
@@ -99,6 +99,24 @@ test('the room begins with the option that the page opens', () => {
     }
   }
   assert.ok(looked > 100, `${looked} marks`);
+});
+
+test('an option that only this site has comes by in its rounds, stays when its part is closed, and may be the marked one', () => {
+  for (const [form, parts] of Object.entries(ELSEWHERE)) for (const [part, ids] of Object.entries(parts)) for (const id of ids) {
+    const data = having({ [form]: { [part]: [...full[form][part], id] } }), what = `${form} ${part} ${id}`;
+    restrict(data);
+    assert.deepEqual(ROOMS, before.ROOMS, what);
+    assert.ok(rounds(12, roomOf(form)).some((room) => room[part] === id), `${what} comes by`);
+    assert.equal(standing(arrangement(part, id, roomOf(form)))[part], id, `${what} stays`);
+    assert.equal(shownIn(arrangement(part, id, roomOf(form)), part), id, `${what}: a click opens it`);
+    restrict(data, { ...marks(data), [form]: { ...marks(data)[form], [part]: id } });
+    assert.equal(ROOMS[form][part], id, `${what} is marked`);
+    runs(build(), form, [], 0.25);
+    // Alone, and with sounds of its own part.
+    restrict(having({ [form]: { [part]: [id] } }));
+    assert.equal(ROOMS[form][part], id);
+    assert.ok(cues(arrangement(part, id, roomOf(form)), 1).length, `${what} is silent`);
+  }
 });
 
 test('a lab with nothing in it runs four whole rounds, in every sample form', () => {

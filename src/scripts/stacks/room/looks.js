@@ -38,6 +38,10 @@ export const VARIETIES = {
   drug: { decide: ['bayesian', 'generative-synthesis', 'active-learning', 'language-models'], make: ['vials', 'solid-phase', 'steady-flow', 'protein-expression', 'plates'], analyse: ['fitting', 'images', 'quality-checks', 'ai-analysts'], move: ['arm', 'compound-store', 'between-sites'] },
 };
 
+// Options that only the data of another site has. Their shapes are drawn as all others are, but only `restrictTo` brings them
+// into the rounds, after those above.
+export const ELSEWHERE = { living: { make: ['sample-preparation'] } };
+
 // Instruments that liquid reaches through a tube. To the others a robot brings a vial or a plate, and a tube that is chosen
 // leads to the first of these instead.
 export const BY_TUBE = ['inline', 'auto-sample'];
@@ -73,7 +77,7 @@ export function restrictTo({ lab, shown }) {
     // Measured inside Make, or for a film in line with it, Measure has left its place: only a choice shows that.
     begin('measure', ids('measure').filter((o) => o !== INSIDE[form]?.[0] && !(form === 'films' && o === 'inline')));
     for (const [part, all] of Object.entries(varied)) {
-      const list = all.filter((o) => ids(part).includes(o) && (o !== 'tubing' || byTube(room.measure))), alone = list.filter((o) => part !== 'move' || o !== 'vacuum');
+      const list = [...all, ...ELSEWHERE[form]?.[part] ?? []].filter((o) => ids(part).includes(o) && (o !== 'tubing' || byTube(room.measure))), alone = list.filter((o) => part !== 'move' || o !== 'vacuum');
       begin(part, alone);
       varied[part] = alone.length ? list : ['covered', ...list]; // a transfer under vacuum stands only beside a film made in vacuum
     }

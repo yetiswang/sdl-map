@@ -270,5 +270,61 @@ export function liquidMakers(kit) {
         band.position.y = mix(1.05, 0.52, smooth(inMake(t), 5.4, 7.1)); band.visible = t > 5.3;
       };
     },
+    // Samples are made ready for a measurement: a row of tips takes them from a rack to small columns, a wash follows, and
+    // what comes out clean drips into tubes of its own.
+    'sample-preparation'(g) {
+      const FOUR = [0, 1, 2, 3], GAP = 0.215, LEFT = -0.98, RIGHT = 0.2, Z = -0.12, SHELF = 0.56, murky = of('make', 'filmDark'), wash = of('make', 'cool');
+      const X = (middle, k) => middle + (k - 1.5) * GAP, tubes = [0.12, 0.42];
+      // On the left the samples as they come, and a trough for the wash behind them.
+      place(g, box(0.96, 0.16, 0.66, dark, 0.05), LEFT, 0.15, tubes[0] + 0.15);
+      const samples = tubes.flatMap((z) => FOUR.map((k) => {
+        place(g, cylinder(0.075, 0.075, 0.34, ware.clear, 24), X(LEFT, k), 0.37, z);
+        place(g, ring(0.076, 0.012, metal), X(LEFT, k), 0.54, z);
+        return { level: ware.fill(g, 0.064, 0.3, X(LEFT, k), 0.21, z, murky), taken: z === tubes[0] };
+      }));
+      place(g, box(0.96, 0.24, 0.26, shell, 0.05), LEFT, 0.19, -0.4);
+      place(g, box(0.86, 0.02, 0.17, wash, 0.008), LEFT, 0.312, -0.4);
+      // On the right the columns in their stand, and the tubes under them.
+      for (const side of [-1, 1]) place(g, box(0.06, SHELF - 0.04, 0.3, shell, 0.025), RIGHT + side * 0.49, 0.07 + (SHELF - 0.04) / 2, Z);
+      place(g, box(1.04, 0.05, 0.32, shell, 0.02), RIGHT, SHELF, Z);
+      place(g, box(0.86, 0.09, 0.28, dark, 0.03), RIGHT, 0.115, Z);
+      const columns = FOUR.map((k) => {
+        const x = X(RIGHT, k);
+        place(g, turned([[0.02, 0], [0.024, 0.08], [0.08, 0.13], [0.08, 0.42]], ware.clear), x, SHELF - 0.1, Z);
+        place(g, ring(0.081, 0.012, metal), x, SHELF + 0.32, Z);
+        place(g, cylinder(0.07, 0.07, 0.07, metal, 24), x, SHELF + 0.075, Z);
+        place(g, cylinder(0.072, 0.072, 0.24, ware.clear, 24), x, 0.28, Z);
+        return { x, sample: ware.fill(g, 0.068, 0.2, x, SHELF + 0.112, Z, murky), rinse: ware.fill(g, 0.068, 0.2, x, SHELF + 0.112, Z, wash), clean: ware.fill(g, 0.062, 0.2, x, 0.17, Z, glow('make', 'make', 0.9)) };
+      });
+      const drops = swarm(4, glow('make', 'make', 1.2), g), spot = v(0, 0, 0), held = [];
+      const move = ware.bridge(g, (hand) => {
+        place(hand, box(0.84, 0.12, 0.17, shell, 0.04), 0, 0.34, 0);
+        place(hand, cylinder(0.035, 0.035, 0.6, metal, 16), 0, 0.68, 0);
+        for (const k of FOUR) {
+          place(hand, turned([[0.012, 0], [0.04, 0.22], [0.04, 0.29]], ware.clear), (k - 1.5) * GAP, 0, 0);
+          held.push([murky, wash].map((material) => { const inside = place(hand, live(turned([[0.001, 0.01], [0.01, 0.01], [0.031, 0.17], [0.001, 0.17]], material)), (k - 1.5) * GAP, 0, 0); inside.castShadow = false; return inside; }));
+        }
+      }, { x: -0.42, wide: 2.12, high: 1.42 });
+      // Where the tips are: over the rack, into the samples, to the columns, back to the wash, and to the columns again.
+      const HIGH = 0.95, REST = [LEFT, 0.72, 0.12], OVER = [RIGHT, HIGH, Z];
+      const WAY = [[4, REST], [4.3, [LEFT, 0.28, 0.12]], [4.45, [LEFT, 0.28, 0.12]], [4.75, [LEFT, HIGH, 0]], [5.15, OVER], [5.4, OVER], [5.75, [LEFT, HIGH, -0.4]], [5.95, [LEFT, 0.36, -0.4]], [6.05, [LEFT, 0.36, -0.4]], [6.25, [LEFT, HIGH, -0.4]], [6.6, OVER], [6.8, OVER], [7.3, REST]];
+      return (t) => {
+        const at = inMake(t), back = smooth(at, 10, 10.6), next = WAY.findIndex(([when]) => when > at), [from, a] = WAY.at(next < 0 ? -1 : Math.max(0, next - 1)), [to, b] = WAY[Math.max(0, next)];
+        const p = next > 0 ? smooth(at, from, to) : 0, [x, y, z] = next === 0 || next < 0 ? REST : a.map((from, i) => mix(from, b[i], p));
+        move(x, y, z);
+        const sample = share(at, 4.3, 4.45) - share(at, 5.15, 5.4), rinse = share(at, 5.95, 6.05) - share(at, 6.6, 6.8);
+        for (const [first, second] of held) { first.visible = sample > 0.01; second.visible = rinse > 0.01; }
+        for (const { level, taken } of samples) level(0.85 - (taken ? 0.7 * share(at, 4.3, 4.45) * (1 - back) : 0));
+        const flows = [[5.45, 6.4], [6.85, 7.4]].some(([begin, end]) => at > begin && at < end);
+        columns.forEach((column, k) => {
+          column.sample(0.95 * (share(at, 5.15, 5.4) - share(at, 5.45, 6.4)));
+          column.rinse(0.95 * (share(at, 6.6, 6.8) - share(at, 6.85, 7.4)));
+          column.clean((0.62 * share(at, 5.6, 6.5) + 0.28 * share(at, 6.95, 7.5)) * (1 - back));
+          const fall = (at * 3.2 + k * 0.27) % 1;
+          drops.set(k, spot.set(column.x, mix(SHELF - 0.11, 0.33, fall * fall), Z), 0.021);
+        });
+        drops.show(flows ? 4 : 0);
+      };
+    },
   };
 }

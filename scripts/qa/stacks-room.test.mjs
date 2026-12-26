@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ROOM, VARIETY, CHANGES, ROUND, START, arrangement, vary, varied, standing, shownIn, PLATES, FEEDS, TRAVEL, STARTS, LANDED, LANDS_FED, plateAt, onItsWay, answerOf, framed } from '../../src/scripts/stacks/room/timing.js';
-import { ROOMS, VARIETIES, INSIDE, BY_TUBE, look } from '../../src/scripts/stacks/room/looks.js';
+import { ROOMS, VARIETIES, ELSEWHERE, INSIDE, BY_TUBE, look } from '../../src/scripts/stacks/room/looks.js';
 import { three } from '../../src/scripts/stacks/room/stage.js';
 import { buildLab } from '../../src/scripts/stacks/room/lab.js';
 import { atOnce } from '../../src/scripts/stacks/room/turns.js';
@@ -168,7 +168,10 @@ test('every option in the data has a shape that stands in the room', () => {
   const materials = { colour: () => new three.Color(), glowOf: () => 1, of: plain, glow: plain, glass: plain, beam: (part, role, { uniforms, ...shader }) => new three.ShaderMaterial({ ...shader, uniforms: { color: { value: new three.Color() }, on: { value: 1 }, ...uniforms } }), focus() {}, hover() {}, pixels() {}, step: () => false };
   const room = atOnce(buildLab(three, materials, Object.keys(lab))), empty = [];
   let looked = 0;
-  for (const [form, parts] of Object.entries(lab)) for (const { id: part, options } of parts.filter((p) => p.id in ROOMS[form])) for (const { id } of options) {
+  const choices = Object.entries(lab).flatMap(([form, parts]) => parts.filter((p) => p.id in ROOMS[form]).flatMap(({ id: part, options }) => options.map(({ id }) => [form, part, id])));
+  const further = Object.entries(ELSEWHERE).flatMap(([form, parts]) => Object.entries(parts).flatMap(([part, ids]) => ids.map((id) => [form, part, id])));
+  assert.ok(further.length);
+  for (const [form, part, id] of [...choices, ...further]) {
     room.show(part, id, true, { form });
     room.rest();
     room.step(0, Infinity);
@@ -180,6 +183,13 @@ test('every option in the data has a shape that stands in the room', () => {
   }
   assert.deepEqual(empty, []);
   assert.ok(looked > 140, `${looked} options`);
+});
+
+test('an option that only the data of another site has is not in this data, and never comes by here', () => {
+  for (const [form, parts] of Object.entries(ELSEWHERE)) for (const [part, ids] of Object.entries(parts)) for (const id of ids) {
+    assert.ok(!lab[form].find((p) => p.id === part).options.some((o) => o.id === id), `${form} ${part} ${id}`);
+    assert.ok(!VARIETIES[form][part].includes(id), `${form} ${part} ${id}, in its rounds`);
+  }
 });
 
 test('a tube leads to an instrument in line, in every sample form', () => {

@@ -75,6 +75,7 @@ Everything on the page stands in `src/data/sdl_stacks.json`; its names and label
 6. Some facts are listed a second time in the tests, so that nothing slips in unread: `scripts/qa/stacks-equipment-reviewed.mjs` (uses,
    makers, product pages, closed loops) and the lists at the top of `scripts/qa/stacks-data.test.mjs`. Add your line there after checking it.
 7. `npm test` names what is missing. A new option also needs a shape in the 3D room (`src/scripts/stacks/room/looks.js` and `parts/`).
+   An option that only a second site's data has stands in `ELSEWHERE` there: its shape is drawn and tested here, and this site never shows it.
 8. The Stacks components, `src/scripts/stacks/` and `src/utils/stacks-csv.js` are copied to a second site. They import only one another and
    take everything of a site from `site` (`src/scripts/stacks/site.js`, read by the build only). A researched text is printed through
    `StackText.astro` or `inLanguage`, never with `lang="en"` by hand, so that the other site can show it in Chinese
