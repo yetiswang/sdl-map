@@ -1068,8 +1068,8 @@
   {
     "id": "shailab",
     "name": "Shanghai AI Laboratory",
-    "org": "National AI Lab",
-    "blurb": "National AGI lab whose AGI4S programme builds Intern-S1 scientific foundation models and the Intern-Discovery agent-plus-instrument platform.",
+    "org": "AI research institute",
+    "blurb": "Develops the Intern-S1 AI models for science and the research platform Intern InkStone (formerly Intern-Discovery), which links models, analysis tools, experimental data and automated equipment, first for the life sciences and materials.",
     "city": "Shanghai",
     "country": "China",
     "flag": "🇨🇳",
@@ -1085,6 +1085,11 @@
     "investLabel": "Government",
     "url": "https://www.shlab.org.cn/",
     "sources": [
+      "https://www.shlab.org.cn/aboutus",
+      "https://github.com/InternLM/Intern-S1",
+      "https://discovery.intern-ai.org.cn/",
+      "https://www.shlab.org.cn/news/5444176",
+      "https://www.news.cn/tech/20260717/27808e18b83d47cd9b8236bdc4593691/c.html",
       "https://news.qq.com/rain/a/20250816A06HVB00",
       "https://shanghaiopen.org.cn/en/blog/2026/02/05/towards-ai4s-2-0-shanghai-ai-lab-open-sources-intern-s1-pro-the-1-trillion-parameter-moe-scientific-large-model/"
     ],

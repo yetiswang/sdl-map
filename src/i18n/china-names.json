@@ -32,8 +32,8 @@
     "zh-Hant": { "name": "嘉庚創新實驗室", "org": "廈門大學 / 福建省" }
   },
   "shailab": {
-    "zh-Hans": { "name": "上海人工智能实验室", "org": "国家人工智能实验室" },
-    "zh-Hant": { "name": "上海人工智能實驗室", "org": "國家人工智能實驗室" }
+    "zh-Hans": { "name": "上海人工智能实验室", "org": "人工智能科研机构" },
+    "zh-Hant": { "name": "上海人工智能實驗室", "org": "人工智能科研機構" }
   },
   "bytedance": {
     "zh-Hans": { "name": "字节跳动 Seed AI4S", "org": "字节跳动" },
