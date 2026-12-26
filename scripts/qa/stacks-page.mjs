@@ -18,6 +18,7 @@ import { splitLayer, otherForms, namedByLab } from '../../src/scripts/stacks/com
 import { saysMore, toolsFor, toolsNamed, namedIn, equipmentFor, inLoop, namedInPapers, inReadingOrder, loopPapers, byLetter } from '../../src/scripts/stacks/tools.js';
 import { rows, toCSV } from '../../src/utils/stacks-csv.js';
 import { makers, makersPage } from './stacks-gaps.mjs';
+import { HAS_TO_FIND } from './stacks-usual-reviewed.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).flatMap((a, i, arr) =>
   a.startsWith('--') ? [[a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : []));
@@ -1080,15 +1081,18 @@ const CHECKS = {
     if (await field.getAttribute('aria-label') !== t.findLabel || await field.getAttribute('placeholder') !== t.findLabel || !await page.getByRole('combobox', { name: t.findLabel }).count()) miss(`${locale}: the field has another name`);
     await field.fill('o');
     const one = await now();
-    if (!one.open || one.says !== 'true' || !one.names.length || one.names.length > 8 || one.on !== 0 || one.many !== 1 || one.active !== one.onId) miss(`${locale}: after one letter ${JSON.stringify(one)}`);
+    if (!one.open || one.says !== 'true' || one.names.length < 9 || one.on !== 0 || one.many !== 1 || one.active !== one.onId) miss(`${locale}: after one letter ${JSON.stringify(one)}`);
+    // More than fit are reached by scrolling: a cut row shows that there are more, and the marked one is always in sight.
+    const marked = () => page.evaluate(() => { const list = document.querySelector('#stacks-found').getBoundingClientRect(), on = document.querySelector('#stacks-found [aria-selected="true"]').getBoundingClientRect(); return on.top >= list.top && on.bottom <= list.bottom + 0.5; });
+    if (!await page.locator('#stacks-found').evaluate((ul) => ul.scrollHeight > ul.clientHeight && [...ul.children].some((li) => li.offsetTop < ul.clientHeight - 8 && li.offsetTop + li.offsetHeight > ul.clientHeight + 8))) miss(`${locale}: nothing shows that there are more than fit`);
     const heard = await page.innerText('#stacks-search [data-says]');
     if (heard !== t.findCount.replace('{n}', one.names.length)) miss(`${locale}: a screen reader hears "${heard}"`);
     one.names.forEach((name, i) => { if (stacks.tools.find((x) => x.name === name)?.what !== one.what[i]) miss(`${locale}: "${name}" is explained as "${one.what[i]}"`); });
-    if (await rows.last().evaluate((e) => e.getBoundingClientRect().bottom > document.querySelector('.site-footer').getBoundingClientRect().top)) miss(`${locale}: the suggestions end below the footer`);
+    if (await page.locator('#stacks-found').evaluate((e) => e.getBoundingClientRect().bottom > document.querySelector('.site-footer').getBoundingClientRect().top)) miss(`${locale}: the suggestions end below the footer`);
     // Up from the first goes to the last, and down from there to the first.
     for (const [key, at] of [['ArrowDown', 1], ['ArrowUp', 0], ['ArrowUp', one.names.length - 1], ['ArrowDown', 0]]) {
       await page.keyboard.press(key); const v = await now(); n++;
-      if (v.on !== at || v.many !== 1 || v.active !== v.onId || !v.focus) miss(`${locale}: ${key} goes to ${v.on}, expected ${at}, named to a screen reader as ${v.active}`);
+      if (v.on !== at || v.many !== 1 || v.active !== v.onId || !v.focus || !await marked()) miss(`${locale}: ${key} goes to ${v.on}, expected ${at}, named to a screen reader as ${v.active}`);
     }
     await page.keyboard.press('Escape');
     if ((await now()).open || await field.inputValue() !== 'o') miss(`${locale}: Escape does not close the suggestions alone`);
@@ -1112,7 +1116,12 @@ const CHECKS = {
     if (await field.inputValue() !== 'sila' || await page.evaluate(() => location.hash) || !(await now()).open) miss(`${locale}: Enter of an input method opens a card`);
     // The card that is open already takes the focus too.
     await page.keyboard.press('Enter'); await settle(page); await field.fill('sila'); await page.keyboard.press('Enter'); await opened('the same card again', sila);
+    for (const { queries, ids } of HAS_TO_FIND) for (const query of queries) {
+      await field.fill(query); const { names } = await now(); n++;
+      for (const id of ids) if (!names.includes(stacks.tools.find((x) => x.id === id).name)) miss(`${locale}: "${query}" does not find ${id}`);
+    }
     const none = page.locator('#stacks-search [data-none]');
+    await field.fill('sila');
     if (await none.isVisible()) miss(`${locale}: says that nothing was found beside suggestions`);
     await field.fill('zzqq');
     if (await none.innerText() !== `${t.findNone} ${t.suggestIt}` || !/issues\/new/.test(await none.locator('a').getAttribute('href')) || (await now()).says !== 'false') miss(`${locale}: without a result it says "${await none.innerText()}"`);

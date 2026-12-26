@@ -1,14 +1,14 @@
 // The search below the frame, over the cards of all tools and equipment. A combobox: the focus stays in the field, and
 // the arrow keys go through the suggestions. A choice follows the link of that name in the list A to Z, so the card opens
 // as it does from every other name (page.js).
-const MOST = 8;
 const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('\u03c7', 'x').toLowerCase();
 const tight = (text) => plain(text).replace(/[^\p{L}\p{N}+#]/gu, ''); // "OT2" finds OT-2, and "C++" is no C
 
 const HAN = /\p{Script=Han}/u;
 
 /** The items that hold every word of the query in their name, other names, maker or kind; those whose name begins with it come first.
- * A translated tool is also found by its English name and maker, which stand among the other names. Those that only say it in
+ * A translated tool is also found by its English name and maker, and every tool by the usual names of its kind (usual-names.js):
+ * all these stand among the other names. Those that only say it in
  * their description (`what`) come last: many names are codes, and only the description says that it is a robot arm. */
 export function find(items, query) {
   const words = plain(query).split(/\s+/).map(tight).filter(Boolean), whole = tight(query);
@@ -26,7 +26,7 @@ export function find(items, query) {
     return words.every((word) => HAN.test(word) ? tight(says).includes(word) : word.length > 2 && heads.some((head) => head.startsWith(word))) ? 4 : 9;
   };
   return items.map((item) => ({ item, at: rank(item) })).filter(({ at }) => at < 9)
-    .sort((a, b) => a.at - b.at || a.item.name.localeCompare(b.item.name, 'en')).slice(0, MOST).map(({ item }) => item);
+    .sort((a, b) => a.at - b.at || a.item.name.localeCompare(b.item.name, 'en')).map(({ item }) => item);
 }
 
 const root = globalThis.document?.querySelector('#stacks-search');
@@ -36,12 +36,15 @@ if (root) {
   const langOf = (node) => node.lang && { lang: node.lang }; // none on a translated text
   const read = () => [...document.querySelectorAll('#stacks-list .sk-tool')].map((card) => ({
     id: card.dataset.address, name: card.querySelector('[data-title]').textContent, what: card.querySelector('.sk-lead').textContent, nameLang: langOf(card.querySelector('[data-title]')), whatLang: langOf(card.querySelector('.sk-lead p')),
-    more: [card.dataset.english ?? '', card.dataset.aka ?? '', card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
+    more: [card.dataset.english ?? '', card.dataset.aka ?? '', ...card.dataset.usual?.split(', ') ?? [], card.dataset.by, card.querySelector('.sk-tool-links .sk-tag').textContent],
   }));
   const mark = (next) => {
     at = next;
     [...list.children].forEach((row, i) => row.setAttribute('aria-selected', i === at));
     if (at < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', list.children[at].id);
+    // Only the list scrolls, never the page.
+    const row = list.children[at], edge = 6;
+    if (row) list.scrollTop = Math.min(row.offsetTop - edge, Math.max(list.scrollTop, row.offsetTop + row.offsetHeight + edge - list.clientHeight));
   };
   const row = ({ name, what, nameLang, whatLang }, i) => {
     const li = Object.assign(document.createElement('li'), { id: `stacks-found-${i}`, role: 'option' });

@@ -13,6 +13,7 @@ import StackText from './StackText.astro';
 import StackUse from './StackUse.astro';
 import StackLoop from './StackLoop.astro';
 import { emptyUse } from '../scripts/stacks/tools.js';
+import { usualNames } from '../scripts/stacks/usual-names.js';
 import { inLanguage, type Site } from '../scripts/stacks/site.js';
 
 interface Props { tool: any; site: Site; domains: string[]; day: (iso: string) => string }
@@ -33,7 +34,7 @@ const english = [!title.lang && tool.name, madeBy && !madeBy.lang && maker.name]
 const by = !maker ? kinds[tool.kind] : maker === 'authors' ? t.builtByAuthors : maker === 'custom' ? t.customShort : madeBy!.text;
 const origin = tool.origin && (site.extras as any).words.origin[tool.origin];
 ---
-<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-english={english} data-maker={madeBy?.lang && ''} data-origin={origin} class="sk-tool">
+<article id={`tool-${tool.id}`} data-address={`tool-${tool.id}`} data-by={by} data-aka={tool.aka} data-usual={usualNames(tool).join(', ') || undefined} data-english={english} data-maker={madeBy?.lang && ''} data-origin={origin} class="sk-tool">
   <h3><StackText tag="span" data-title="" text={tool.name} own={tool.name_zh} site={site} /></h3>
   <div class="sk-lead"><StackText text={tool.what} own={tool.what_zh} site={site} /></div>
   <div class="sk-card">

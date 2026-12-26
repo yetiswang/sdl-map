@@ -9,6 +9,8 @@ import { SPLIT, splitLayer, otherForms, namedByLab } from '../../src/scripts/sta
 import { toolsOf, namedIn, emptyUse, equipmentOf, inReadingOrder, saysMore, abstractOnly, namedInPapers, loopPapers, byLetter, KITS } from '../../src/scripts/stacks/tools.js';
 import { rows, toCSV, COLUMNS } from '../../src/utils/stacks-csv.js';
 import { find } from '../../src/scripts/stacks/search.js';
+import { USUAL, usualNames } from '../../src/scripts/stacks/usual-names.js';
+import { HAS_TO_FIND, NOT_TO_FIND, ABSTRACT_ONLY } from './stacks-usual-reviewed.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../../src/${p}`, import.meta.url), 'utf8'));
 const stacks = read('data/sdl_stacks.json');
@@ -245,6 +247,8 @@ function problems(data, t, entryIds, uiTexts = ui) {
     if (!TOOL_KINDS.includes(x.kind)) out.push(`${where}: unknown kind ${x.kind}`);
     if (!x.parts.length || !x.parts.every((p) => [...PARTS, 'between'].includes(p))) out.push(`${where}: no part, or an unknown one`);
     if (x.parts.includes('between') && !data.crossings.some((c) => namedIn(c).includes(x.id))) out.push(`${where}: no crossing names it`);
+    if (x.kind === 'equipment' ? !Array.isArray(x.usual) : x.usual !== undefined && !x.usual.length) out.push(`${where}: "usual" does not say what people call it (usual-names.js)`);
+    for (const kind of x.usual ?? []) if (!USUAL[kind]) out.push(`${where}: no usual names for ${kind}`);
     if (x.kind === 'equipment') equipment(x, where);
     else {
       if (!HTTPS.test(x.official)) out.push(`${where}: no official link`);
@@ -604,6 +608,8 @@ const cases = {
   'tool without text': [(d) => { delete d.tools[0].what; }, /tool sila-2: no what/],
   'tool without a part': [(d) => { d.tools[0].parts = []; }, /tool sila-2: no part/],
   'tool of an unknown part': [(d) => { d.tools[0].parts = ['x']; }, /tool sila-2: no part/],
+  'equipment without its usual names': [(d) => { delete tool(d, 'd8').usual; }, /tool d8: "usual" does not say what people call it/],
+  'usual names that nobody wrote down': [(d) => { tool(d, 'd8').usual = ['xrdd']; }, /tool d8: no usual names for xrdd/],
   'tool of an unknown kind': [(d) => { d.tools[0].kind = 'x'; }, /tool sila-2: unknown kind/],
   'tool without check date': [(d) => { delete d.tools[0].checked; }, /tool sila-2: no check date/],
   'tool use without a source': [(d) => { delete d.tools[0].uses[0].source; }, /tool sila-2: unknown source/],
@@ -702,9 +708,22 @@ test('the search finds a tool by its name, other names, maker and kind', () => {
   for (const [query, id] of [['ot2', 'ot-2'], ['OT-2', 'ot-2'], ['opentrons ot-2', 'ot-2'], ['  sila ', 'sila-2'], ['standardization in lab', 'sila-2'], ['LADS', 'opc-ua'], ['xdl', 'xdl'], ['oasis', 'nomad-oasis']]) assert.equal(ids(query)[0], id, query);
   assert.ok(ids('Chemspeed').includes('isynth'), 'by its maker');
   assert.ok(ids('standard').every((id) => tool(stacks, id).kind === 'standard'), 'by its kind');
-  for (const letter of 'abcdefghijklmnopqrstuvwxyz') { const n = ids(letter).length; assert.ok(n > 0 && n <= 8, `${letter}: ${n}`); }
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') { const n = ids(letter).length; assert.ok(n > 0, letter); }
+  assert.ok(ids('a').length > 8, 'all of them: the list scrolls');
   for (const none of ['', '   ', '-', 'zzqq']) assert.deepEqual(ids(none), []);
 });
+
+test('the usual names of an instrument, in both languages, find every one of its kind', () => {
+  const items = stacks.tools.map((x) => ({ id: x.id, name: x.name, more: [x.aka ?? '', ...usualNames(x), x.maker?.name ?? ''], what: x.what })), ids = (query) => find(items, query).map((x) => x.id);
+  const missed = HAS_TO_FIND.flatMap(({ queries, ids: wanted }) => queries.flatMap((query) => { const found = ids(query); return wanted.filter((id) => !found.includes(id)).map((id) => `${query}: ${id}`); }));
+  assert.deepEqual(missed, []);
+  for (const [query, id] of NOT_TO_FIND) { assert.ok(tool(stacks, id), id); assert.ok(!ids(query).includes(id), `${query}: ${id}`); }
+  // A word of a kind that no tool has any more, or that is written in Latin letters twice, says nothing.
+  for (const [kind, names] of Object.entries(USUAL)) assert.ok(/\p{Script=Han}/u.test(names) && /[A-Za-z]/.test(names) && new Set(names.toLowerCase().split(', ')).size === names.split(', ').length, kind);
+  assert.throws(() => usualNames({ name: 'X', usual: ['nothing'] }), /X: no usual names for nothing/);
+});
+
+test('the papers read only as an abstract are those of the reviewed list', () => assert.deepEqual(abstractOnly(stacks.sources).toSorted(), ABSTRACT_ONLY.toSorted()));
 
 test('the search looks into the descriptions last, in the language of the page', () => {
   const tools = [

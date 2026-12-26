@@ -13130,6 +13130,7 @@
     {
       "id": "ares-os",
       "name": "ARES OS",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -13160,6 +13161,7 @@
     {
       "id": "cellario",
       "name": "Cellario",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run",
@@ -13193,6 +13195,7 @@
     {
       "id": "chemos",
       "name": "ChemOS",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -13328,6 +13331,7 @@
     {
       "id": "nimo",
       "name": "NIMO",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -13389,6 +13393,7 @@
     {
       "id": "uni-lab-os",
       "name": "Uni-Lab-OS",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -13420,6 +13425,7 @@
     {
       "id": "wei",
       "name": "WEI",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -13445,6 +13451,7 @@
     {
       "id": "autogen",
       "name": "AG2 (formerly AutoGen)",
+      "usual": ["agents"],
       "kind": "software",
       "parts": [
         "decide"
@@ -13468,6 +13475,7 @@
     {
       "id": "ax",
       "name": "Ax",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -13503,6 +13511,7 @@
     {
       "id": "botorch",
       "name": "BoTorch",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -13587,6 +13596,7 @@
     {
       "id": "phoenics",
       "name": "Phoenics",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -13622,6 +13632,7 @@
     {
       "id": "recipe-language-model",
       "name": "Recipe Language Model",
+      "usual": ["llm"],
       "kind": "software",
       "parts": [
         "decide"
@@ -13647,6 +13658,7 @@
     {
       "id": "mmdetection",
       "name": "MMDetection",
+      "usual": ["segmentation"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -13670,6 +13682,7 @@
     {
       "id": "opencv",
       "name": "OpenCV",
+      "usual": ["vision"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -13717,6 +13730,7 @@
     {
       "id": "autohotkey",
       "name": "AutoHotkey",
+      "usual": ["gui-automation"],
       "kind": "software",
       "parts": [
         "connect"
@@ -13797,6 +13811,7 @@
     {
       "id": "shearing-coater",
       "name": "Shearing coater",
+      "usual": ["blade-coater"],
       "kind": "equipment",
       "kit": "coating",
       "parts": [
@@ -13818,6 +13833,7 @@
     {
       "id": "north-spin-coater",
       "name": "Spin coater from North Robotics",
+      "usual": ["spin-coater"],
       "kind": "equipment",
       "kit": "coating",
       "parts": [
@@ -13842,6 +13858,7 @@
     {
       "id": "public-spin-coater",
       "name": "Spin coater with public build instructions",
+      "usual": ["spin-coater"],
       "kind": "equipment",
       "kit": "coating",
       "parts": [
@@ -13863,6 +13880,7 @@
     {
       "id": "kw-4l",
       "name": "KW-4L spin coater",
+      "usual": ["spin-coater"],
       "kind": "equipment",
       "kit": "coating",
       "parts": [
@@ -13894,6 +13912,7 @@
     {
       "id": "combinatorial-pld",
       "name": "Combinatorial PLD system with RHEED",
+      "usual": ["pld", "pvd"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -13918,6 +13937,7 @@
     {
       "id": "pascal-sputtering",
       "name": "Sputtering chambers",
+      "usual": ["sputtering", "pvd"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -13942,6 +13962,7 @@
     {
       "id": "self-driving-pvd",
       "name": "Self-driving PVD system",
+      "usual": ["pvd"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -13963,6 +13984,7 @@
     {
       "id": "effusion-cell",
       "name": "Effusion cell",
+      "usual": ["evaporation-source"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -13987,6 +14009,7 @@
     {
       "id": "sputtering-reactor",
       "name": "Automated sputtering reactor",
+      "usual": ["sputtering", "pvd"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -14008,6 +14031,7 @@
     {
       "id": "lpx-305f",
       "name": "LPX 305F excimer laser",
+      "usual": ["laser", "excimer-laser"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -14032,6 +14056,7 @@
     {
       "id": "ulvac-sputtering",
       "name": "Sputtering platform with a robot arm",
+      "usual": ["sputtering", "pvd"],
       "kind": "equipment",
       "kit": "vapour",
       "parts": [
@@ -14056,6 +14081,7 @@
     {
       "id": "robotic-boxes",
       "name": "Eleven robotic boxes",
+      "usual": [],
       "kind": "equipment",
       "kit": "boxes",
       "parts": [
@@ -14084,6 +14110,7 @@
     {
       "id": "ot-2",
       "name": "OT-2 liquid handler",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "kit": "liquids",
       "parts": [
@@ -14157,6 +14184,7 @@
     {
       "id": "daken-pipetting",
       "name": "Automated pipetting system",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "kit": "liquids",
       "parts": [
@@ -14188,6 +14216,7 @@
     {
       "id": "tecan-evo",
       "name": "Evo workstation",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "kit": "liquids",
       "parts": [
@@ -14233,6 +14262,7 @@
     {
       "id": "heat-gun-750",
       "name": "Model 750 heat gun",
+      "usual": ["heat-gun"],
       "kind": "equipment",
       "kit": "heating",
       "parts": [
@@ -14257,6 +14287,7 @@
     {
       "id": "c-mag-hs-7",
       "name": "C-MAG HS 7 control heating plate",
+      "usual": ["hotplate-stirrer"],
       "kind": "equipment",
       "kit": "heating",
       "parts": [
@@ -14281,6 +14312,7 @@
     {
       "id": "f48055-60",
       "name": "F48055-60 box furnaces",
+      "usual": ["furnace"],
       "kind": "equipment",
       "kit": "heating",
       "parts": [
@@ -14305,6 +14337,7 @@
     {
       "id": "isynth",
       "name": "ISynth synthesis platform",
+      "usual": ["synthesis"],
       "kind": "equipment",
       "kit": "synthesis",
       "parts": [
@@ -14329,6 +14362,7 @@
     {
       "id": "big-kahuna",
       "name": "Big Kahuna",
+      "usual": ["sample-platform"],
       "kind": "equipment",
       "kit": "synthesis",
       "parts": [
@@ -14360,6 +14394,7 @@
     {
       "id": "labman-station",
       "name": "Inertisation and capping station",
+      "usual": ["capper"],
       "kind": "equipment",
       "kit": "synthesis",
       "parts": [
@@ -14384,6 +14419,7 @@
     {
       "id": "meca500",
       "name": "meca500 robot arms",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "kit": "cells",
       "parts": [
@@ -14408,6 +14444,7 @@
     {
       "id": "msk-160e",
       "name": "MSK-160E crimping machine",
+      "usual": ["crimper"],
       "kind": "equipment",
       "kit": "cells",
       "parts": [
@@ -14439,6 +14476,7 @@
     {
       "id": "mg400",
       "name": "MG400 robot arms",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "kit": "cells",
       "parts": [
@@ -14470,6 +14508,7 @@
     {
       "id": "cytomat-2",
       "name": "Cytomat 2 C Tos incubator",
+      "usual": ["incubator"],
       "kind": "equipment",
       "kit": "culture",
       "parts": [
@@ -14498,6 +14537,7 @@
     {
       "id": "labdroid-maholo",
       "name": "LabDroid Maholo",
+      "usual": ["dual-arm"],
       "kind": "equipment",
       "kit": "culture",
       "parts": [
@@ -14522,6 +14562,7 @@
     {
       "id": "uvo-cleaner-42",
       "name": "UVO-Cleaner Model 42",
+      "usual": ["uv-ozone"],
       "kind": "equipment",
       "kit": "cleaning",
       "parts": [
@@ -14546,6 +14587,7 @@
     {
       "id": "pv-hl0303",
       "name": "PV-HL0303 laser marking machine",
+      "usual": ["laser-marker"],
       "kind": "equipment",
       "kit": "cleaning",
       "parts": [
@@ -14570,6 +14612,7 @@
     {
       "id": "f40",
       "name": "F40 film thickness instrument",
+      "usual": ["film-thickness"],
       "kind": "equipment",
       "kit": "thickness",
       "parts": [
@@ -14594,6 +14637,7 @@
     {
       "id": "p-7",
       "name": "P-7 stylus profiler",
+      "usual": ["profilometer"],
       "kind": "equipment",
       "kit": "thickness",
       "parts": [
@@ -14618,6 +14662,7 @@
     {
       "id": "dimension-icon",
       "name": "Dimension Icon atomic force microscope",
+      "usual": ["afm"],
       "kind": "equipment",
       "kit": "thickness",
       "parts": [
@@ -14649,6 +14694,7 @@
     {
       "id": "afm-5000",
       "name": "Digital Instruments 5000 atomic force microscope",
+      "usual": ["afm"],
       "kind": "equipment",
       "kit": "thickness",
       "parts": [
@@ -14673,6 +14719,7 @@
     {
       "id": "smartlab",
       "name": "SmartLab X-ray diffractometer",
+      "usual": ["xrd"],
       "kind": "equipment",
       "kit": "diffraction",
       "parts": [
@@ -14704,6 +14751,7 @@
     {
       "id": "d8",
       "name": "D8 X-ray diffractometer",
+      "usual": ["xrd"],
       "kind": "equipment",
       "kit": "diffraction",
       "parts": [
@@ -14728,6 +14776,7 @@
     {
       "id": "anton-paar-xrd",
       "name": "X-ray diffractometer from Anton Paar",
+      "usual": ["xrd"],
       "kind": "equipment",
       "kit": "diffraction",
       "parts": [
@@ -14752,6 +14801,7 @@
     {
       "id": "aeris-minerals",
       "name": "Aeris Minerals X-ray diffractometer",
+      "usual": ["xrd"],
       "kind": "equipment",
       "kit": "diffraction",
       "parts": [
@@ -14776,6 +14826,7 @@
     {
       "id": "jsm-it700hr",
       "name": "JSM-IT700HR/LA electron microscope",
+      "usual": ["sem", "eds"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14800,6 +14851,7 @@
     {
       "id": "talos-f200x",
       "name": "Talos F200X electron microscope",
+      "usual": ["tem"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14828,6 +14880,7 @@
     {
       "id": "neoarm",
       "name": "NEOARM electron microscope",
+      "usual": ["tem"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14852,6 +14905,7 @@
     {
       "id": "vitrobot",
       "name": "Vitrobot Mark IV",
+      "usual": ["plunge-freezer"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14880,6 +14934,7 @@
     {
       "id": "helios-g3",
       "name": "Helios G3 DualBeam",
+      "usual": ["fib"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14904,6 +14959,7 @@
     {
       "id": "nanomill-1040",
       "name": "1040 NanoMill",
+      "usual": ["ion-mill"],
       "kind": "equipment",
       "kit": "electron",
       "parts": [
@@ -14928,6 +14984,7 @@
     {
       "id": "black-comet",
       "name": "BLACK-Comet and DWARF-Star spectrometers",
+      "usual": ["spectrometer", "uv-vis"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -14952,6 +15009,7 @@
     {
       "id": "ihr320",
       "name": "iHR320 Raman spectrometer",
+      "usual": ["spectrometer", "raman"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -14976,6 +15034,7 @@
     {
       "id": "uv-2600i",
       "name": "UV-2600i spectrometer",
+      "usual": ["spectrometer", "uv-vis", "spectrophotometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15000,6 +15059,7 @@
     {
       "id": "emicon-mc",
       "name": "Emicon MC spectrometer",
+      "usual": ["spectrometer", "oes"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15024,6 +15084,7 @@
     {
       "id": "isoplane-pixis",
       "name": "IsoPlane SCT 320 spectrometer and PIXIS 256e camera",
+      "usual": ["camera", "spectrometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15048,6 +15109,7 @@
     {
       "id": "sm1pd1b",
       "name": "SM1PD1B photodiode",
+      "usual": ["photodiode"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15072,6 +15134,7 @@
     {
       "id": "stellarnet-slit",
       "name": "Slit grating spectrometer",
+      "usual": ["spectrometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15096,6 +15159,7 @@
     {
       "id": "inline-optics",
       "name": "In-line optics",
+      "usual": ["photoluminescence"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15117,6 +15181,7 @@
     {
       "id": "v-770",
       "name": "V-770 spectrophotometer",
+      "usual": ["uv-vis", "spectrophotometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15141,6 +15206,7 @@
     {
       "id": "avaspec-3648",
       "name": "AvaSpec-3648 spectrometer",
+      "usual": ["spectrometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15165,6 +15231,7 @@
     {
       "id": "cary-7000",
       "name": "Cary 7000 spectrophotometer",
+      "usual": ["uv-vis", "spectrophotometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15189,6 +15256,7 @@
     {
       "id": "plqy-system",
       "name": "Photoluminescence quantum yield system",
+      "usual": ["photoluminescence", "plqy"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15210,6 +15278,7 @@
     {
       "id": "qe-pro",
       "name": "QE Pro spectrometer",
+      "usual": ["spectrometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15241,6 +15310,7 @@
     {
       "id": "woollam-ellipsometer",
       "name": "Ellipsometer from J.A. Woollam",
+      "usual": ["ellipsometer"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15265,6 +15335,7 @@
     {
       "id": "epl-375-fls980",
       "name": "EPL-375 laser and FLS980 spectrometer",
+      "usual": ["laser", "spectrometer", "photoluminescence", "fluorescence"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15289,6 +15360,7 @@
     {
       "id": "pherastar-fsx",
       "name": "PHERAstar FSX plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "kit": "optical",
       "parts": [
@@ -15320,6 +15392,7 @@
     {
       "id": "mic-209",
       "name": "MIC-209 ring light",
+      "usual": ["lamp"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15344,6 +15417,7 @@
     {
       "id": "stingray",
       "name": "StingRay lasers",
+      "usual": ["laser"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15368,6 +15442,7 @@
     {
       "id": "cobolt-samba",
       "name": "Cobolt Samba laser",
+      "usual": ["laser"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15392,6 +15467,7 @@
     {
       "id": "hrs015b",
       "name": "HRS015B laser",
+      "usual": ["laser"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15416,6 +15492,7 @@
     {
       "id": "thorlabs-pl-lasers",
       "name": "632 nm and 450 nm lasers",
+      "usual": ["laser"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15440,6 +15517,7 @@
     {
       "id": "qth10-m405l4",
       "name": "QTH10 lamp and M405L4 LED",
+      "usual": ["lamp"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15464,6 +15542,7 @@
     {
       "id": "srl-12-wt",
       "name": "SRL-12-WT-s ring light",
+      "usual": ["lamp"],
       "kind": "equipment",
       "kit": "lights",
       "parts": [
@@ -15488,6 +15567,7 @@
     {
       "id": "blackfly-s",
       "name": "Blackfly S camera",
+      "usual": ["camera", "industrial-camera"],
       "kind": "equipment",
       "kit": "cameras",
       "parts": [
@@ -15512,6 +15592,7 @@
     {
       "id": "pi-max-4",
       "name": "PI-MAX 4 camera",
+      "usual": ["camera"],
       "kind": "equipment",
       "kit": "cameras",
       "parts": [
@@ -15536,6 +15617,7 @@
     {
       "id": "asi294mc",
       "name": "ASI294MC camera",
+      "usual": ["camera"],
       "kind": "equipment",
       "kit": "cameras",
       "parts": [
@@ -15560,6 +15642,7 @@
     {
       "id": "photon-etc-microscope",
       "name": "Wide-field microscope from Photon etc.",
+      "usual": ["microscope"],
       "kind": "equipment",
       "kit": "cameras",
       "parts": [
@@ -15584,6 +15667,7 @@
     {
       "id": "orca-flash",
       "name": "ORCA-Flash 4.0 V3 camera",
+      "usual": ["camera"],
       "kind": "equipment",
       "kit": "cameras",
       "parts": [
@@ -15608,6 +15692,7 @@
     {
       "id": "keithley-4200a",
       "name": "4200A-SCS parameter analyser",
+      "usual": ["parameter-analyser"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15632,6 +15717,7 @@
     {
       "id": "keithley-2636b",
       "name": "K2636B SourceMeter",
+      "usual": ["smu"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15656,6 +15742,7 @@
     {
       "id": "sp4-probe",
       "name": "SP4 four-point probe head",
+      "usual": ["four-point-probe"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15680,6 +15767,7 @@
     {
       "id": "fp-01",
       "name": "FP-01 resistance instrument",
+      "usual": ["resistance-meter"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15704,6 +15792,7 @@
     {
       "id": "keithley-2450",
       "name": "2450 source measure unit",
+      "usual": ["smu"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15735,6 +15824,7 @@
     {
       "id": "mso64",
       "name": "MSO64 oscilloscope",
+      "usual": ["oscilloscope"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15759,6 +15849,7 @@
     {
       "id": "arbin-cycler",
       "name": "Automated battery cycler",
+      "usual": ["battery-cycler"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15783,6 +15874,7 @@
     {
       "id": "r50-4pp",
       "name": "R50-4PP four-point probe",
+      "usual": ["four-point-probe"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15807,6 +15899,7 @@
     {
       "id": "keithley-2400",
       "name": "2400 source meter",
+      "usual": ["smu"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15838,6 +15931,7 @@
     {
       "id": "multistat-1470e",
       "name": "Multistat 1470E potentiostat",
+      "usual": ["potentiostat"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15862,6 +15956,7 @@
     {
       "id": "chi1040c",
       "name": "CHI1040C multi-potentiostat",
+      "usual": ["potentiostat"],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15886,6 +15981,7 @@
     {
       "id": "device-tester",
       "name": "Automated device tester",
+      "usual": [],
       "kind": "equipment",
       "kit": "electrical",
       "parts": [
@@ -15907,6 +16003,7 @@
     {
       "id": "mpms-xl",
       "name": "MPMS-XL magnetometer",
+      "usual": ["magnetometer"],
       "kind": "equipment",
       "kit": "magnetic",
       "parts": [
@@ -15931,6 +16028,7 @@
     {
       "id": "n9",
       "name": "N9 robot arm",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -15955,6 +16053,7 @@
     {
       "id": "svcr3190",
       "name": "SVCR3190 robot",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -15979,6 +16078,7 @@
     {
       "id": "cobotta",
       "name": "COBOTTA and COBOTTA PRO 900 arms",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -16010,6 +16110,7 @@
     {
       "id": "gp7",
       "name": "GP7 robot arm",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -16034,6 +16135,7 @@
     {
       "id": "ls10-b602s",
       "name": "LS10-B602S robot",
+      "usual": ["robot-arm", "scara"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -16069,6 +16171,7 @@
     {
       "id": "ur5e",
       "name": "UR5e robot arms",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "kit": "arms",
       "parts": [
@@ -16107,6 +16210,7 @@
     {
       "id": "kuka-mobile",
       "name": "KUKA mobile robots",
+      "usual": ["robot-arm", "mobile-robot", "mobile-manipulator"],
       "kind": "equipment",
       "kit": "mobile",
       "parts": [
@@ -16152,6 +16256,7 @@
     {
       "id": "substrate-wheel",
       "name": "Substrate exchange wheel",
+      "usual": [],
       "kind": "equipment",
       "kit": "changers",
       "parts": [
@@ -16173,6 +16278,7 @@
     {
       "id": "mech-eye-nano",
       "name": "Mech-Eye NANO ULTRA-GL camera",
+      "usual": ["camera", "depth-camera"],
       "kind": "equipment",
       "kit": "guidance",
       "parts": [
@@ -16204,6 +16310,7 @@
     {
       "id": "c9-controller",
       "name": "C9 controller",
+      "usual": [],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16228,6 +16335,7 @@
     {
       "id": "raspberry-pi-3",
       "name": "Raspberry Pi 3 Model B+",
+      "usual": ["single-board-computer"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16252,6 +16360,7 @@
     {
       "id": "arduino-due",
       "name": "Arduino Due",
+      "usual": ["microcontroller"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16276,6 +16385,7 @@
     {
       "id": "mks-647c",
       "name": "647C gas controller",
+      "usual": ["gas-controller"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16300,6 +16410,7 @@
     {
       "id": "cdaq-9108",
       "name": "cDAQ-9108 chassis with NI modules",
+      "usual": ["daq"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16324,6 +16435,7 @@
     {
       "id": "graphite-edge",
       "name": "Graphite Edge controller",
+      "usual": [],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16348,6 +16460,7 @@
     {
       "id": "s7-1500",
       "name": "S7-1500 controller",
+      "usual": ["plc"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16372,6 +16485,7 @@
     {
       "id": "pilz-safety",
       "name": "Safety system from Pilz",
+      "usual": [],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16396,6 +16510,7 @@
     {
       "id": "eurotherm-temperature",
       "name": "Temperature controllers from Eurotherm",
+      "usual": ["temperature-controller"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16420,6 +16535,7 @@
     {
       "id": "omega-temperature",
       "name": "Temperature controllers from Omega",
+      "usual": ["temperature-controller"],
       "kind": "equipment",
       "kit": "controllers",
       "parts": [
@@ -16444,6 +16560,7 @@
     {
       "id": "overlord",
       "name": "Overlord",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run",
@@ -16470,6 +16587,7 @@
     {
       "id": "momentum",
       "name": "Momentum",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run",
@@ -16596,6 +16714,7 @@
     {
       "id": "green-button-go",
       "name": "Green Button Go",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run",
@@ -16664,6 +16783,7 @@
     {
       "id": "coscientist",
       "name": "Coscientist",
+      "usual": ["agents"],
       "kind": "software",
       "parts": [
         "run",
@@ -16684,6 +16804,7 @@
     {
       "id": "google-co-scientist",
       "name": "Google Co-Scientist",
+      "usual": ["agents"],
       "kind": "software",
       "parts": [
         "decide"
@@ -16707,6 +16828,7 @@
     {
       "id": "chemcrow",
       "name": "ChemCrow",
+      "usual": ["agents"],
       "kind": "software",
       "parts": [
         "run"
@@ -16726,6 +16848,7 @@
     {
       "id": "edbo-plus",
       "name": "EDBO+",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -16780,6 +16903,7 @@
     {
       "id": "emerald-cloud-lab",
       "name": "Emerald Cloud Lab",
+      "usual": ["cloud-lab"],
       "kind": "platform",
       "parts": [
         "between"
@@ -16851,6 +16975,7 @@
     {
       "id": "atlas",
       "name": "Atlas",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -16874,6 +16999,7 @@
     {
       "id": "vapourtec",
       "name": "Vapourtec",
+      "usual": ["flow-reactor"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -16898,6 +17024,7 @@
     {
       "id": "science-jubilee",
       "name": "Science Jubilee",
+      "usual": [],
       "kind": "equipment",
       "parts": [
         "make"
@@ -16947,6 +17074,7 @@
     {
       "id": "gryffin",
       "name": "Gryffin",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -16970,6 +17098,7 @@
     {
       "id": "syrdos-2-syringe-pumps",
       "name": "SyrDos 2 syringe pumps",
+      "usual": ["syringe-pump"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -16994,6 +17123,7 @@
     {
       "id": "azura-hplc-pumps",
       "name": "Azura HPLC pumps",
+      "usual": ["hplc-pump"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17018,6 +17148,7 @@
     {
       "id": "swing-platform",
       "name": "Swing platform",
+      "usual": ["synthesis"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17049,6 +17180,7 @@
     {
       "id": "pal-dhr-system",
       "name": "PAL DHR system",
+      "usual": ["autosampler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17073,6 +17205,7 @@
     {
       "id": "spinsolve-benchtop-nmr",
       "name": "Spinsolve benchtop NMR",
+      "usual": ["nmr"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17097,6 +17230,7 @@
     {
       "id": "reactir-15-infrared-spectrometer",
       "name": "ReactIR 15 infrared spectrometer",
+      "usual": ["ftir"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17121,6 +17255,7 @@
     {
       "id": "1260-infinity-ii",
       "name": "1260 Infinity II liquid chromatograph",
+      "usual": ["hplc"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17145,6 +17280,7 @@
     {
       "id": "dynapro-plate-reader-iii",
       "name": "DynaPro Plate Reader III",
+      "usual": ["dls"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17169,6 +17305,7 @@
     {
       "id": "biotek-cytation-5-plate-reader",
       "name": "BioTek Cytation 5 plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17193,6 +17330,7 @@
     {
       "id": "fourier-80-benchtop-nmr",
       "name": "Fourier 80 benchtop NMR",
+      "usual": ["nmr"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17297,6 +17435,7 @@
     {
       "id": "mongodb",
       "name": "MongoDB",
+      "usual": ["database"],
       "kind": "software",
       "parts": [
         "record"
@@ -17326,6 +17465,7 @@
     {
       "id": "openbis",
       "name": "openBIS",
+      "usual": ["eln"],
       "kind": "platform",
       "parts": [
         "record"
@@ -17401,6 +17541,7 @@
     {
       "id": "xarm-robot-arms",
       "name": "xArm robot arms",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -17425,6 +17566,7 @@
     {
       "id": "cr5-robot-arm",
       "name": "CR5 robot arm",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -17449,6 +17591,7 @@
     {
       "id": "baybe",
       "name": "BayBE",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -17478,6 +17621,7 @@
     {
       "id": "dragonfly",
       "name": "Dragonfly",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -17507,6 +17651,7 @@
     {
       "id": "gpyopt",
       "name": "GPyOpt",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -17555,6 +17700,7 @@
     {
       "id": "cetoni-syringe-pumps-and-rotary-valves",
       "name": "Cetoni syringe pumps and rotary valves",
+      "usual": ["syringe-pump"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17579,6 +17725,7 @@
     {
       "id": "fluid-metering-pumps",
       "name": "Fluid Metering pumps",
+      "usual": ["metering-pump"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17603,6 +17750,7 @@
     {
       "id": "quantos-qs30",
       "name": "Quantos QS30",
+      "usual": ["balance", "powder-dispenser"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -17627,6 +17775,7 @@
     {
       "id": "palmsens4",
       "name": "PalmSens4",
+      "usual": ["potentiostat"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17655,6 +17804,7 @@
     {
       "id": "pilatus-300k-detector",
       "name": "Pilatus 300K detector",
+      "usual": ["x-ray-detector"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17679,6 +17829,7 @@
     {
       "id": "clariostar-plus-plate-reader",
       "name": "CLARIOstar Plus plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17707,6 +17858,7 @@
     {
       "id": "infinite-m1000-plate-reader",
       "name": "Infinite M1000 plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17731,6 +17883,7 @@
     {
       "id": "absorbance-96-automate",
       "name": "Absorbance 96 Automate",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17759,6 +17912,7 @@
     {
       "id": "brookfield-viscometer",
       "name": "Brookfield viscometer",
+      "usual": ["viscometer"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17783,6 +17937,7 @@
     {
       "id": "7890b-gc",
       "name": "7890B gas chromatograph with 7697A headspace sampler",
+      "usual": ["gc"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17807,6 +17962,7 @@
     {
       "id": "avance-iii-400-mhz-nmr",
       "name": "Avance III 400 MHz NMR",
+      "usual": ["nmr"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -17850,6 +18006,7 @@
     {
       "id": "sasmodels",
       "name": "sasmodels",
+      "usual": ["small-angle"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -17894,6 +18051,7 @@
     {
       "id": "scikit-image",
       "name": "scikit-image",
+      "usual": ["vision"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -17923,6 +18081,7 @@
     {
       "id": "pytorch",
       "name": "PyTorch",
+      "usual": ["deep-learning"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -17977,6 +18136,7 @@
     {
       "id": "sqlite",
       "name": "SQLite",
+      "usual": ["database"],
       "kind": "software",
       "parts": [
         "record"
@@ -18000,6 +18160,7 @@
     {
       "id": "big-map-archive",
       "name": "BIG-MAP Archive",
+      "usual": ["data-repository"],
       "kind": "platform",
       "parts": [
         "record"
@@ -18137,6 +18298,7 @@
     {
       "id": "arduino-mega",
       "name": "Arduino Mega",
+      "usual": ["microcontroller"],
       "kind": "equipment",
       "parts": [
         "connect"
@@ -18168,6 +18330,7 @@
     {
       "id": "c8-a901s-robot-arm",
       "name": "C8-A901S robot arm",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -18234,6 +18397,7 @@
     {
       "id": "gpt-5",
       "name": "GPT-5",
+      "usual": ["llm"],
       "kind": "software",
       "parts": [
         "decide"
@@ -18263,6 +18427,7 @@
     {
       "id": "quantos-automatic-dispenser-balance",
       "name": "Quantos automatic dispenser balance",
+      "usual": ["balance", "powder-dispenser"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -18287,6 +18452,7 @@
     {
       "id": "smart-dac250-centrifugal-mixer",
       "name": "Smart DAC250 centrifugal mixer",
+      "usual": ["mixer"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -18311,6 +18477,7 @@
     {
       "id": "m3-id-3d-printers",
       "name": "M3-ID 3D printers",
+      "usual": ["3d-printer"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -18335,6 +18502,7 @@
     {
       "id": "am-400-arc-melting-chamber-modified",
       "name": "AM-400 arc melting chamber, modified",
+      "usual": ["arc-melter"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -18359,6 +18527,7 @@
     {
       "id": "5965-universal-testing-machine",
       "name": "5965 universal testing machine",
+      "usual": ["universal-tester"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18383,6 +18552,7 @@
     {
       "id": "imicro-nanoindenter",
       "name": "iMicro nanoindenter",
+      "usual": ["nanoindenter"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18411,6 +18581,7 @@
     {
       "id": "phenom-xl-g2-electron-microscope",
       "name": "Phenom XL G2 electron microscope",
+      "usual": ["sem", "eds"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18439,6 +18610,7 @@
     {
       "id": "sp-300-electrochemical-workstation",
       "name": "SP-300 electrochemical workstation",
+      "usual": ["potentiostat"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18463,6 +18635,7 @@
     {
       "id": "xrd-autoanalyzer",
       "name": "XRD-AutoAnalyzer",
+      "usual": ["xrd-software"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -18482,6 +18655,7 @@
     {
       "id": "dara",
       "name": "Dara",
+      "usual": ["xrd-software", "rietveld"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -18501,6 +18675,7 @@
     {
       "id": "fullprofapp",
       "name": "FullProfAPP",
+      "usual": ["xrd-software", "rietveld"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -18539,6 +18714,7 @@
     {
       "id": "gsas-ii",
       "name": "GSAS-II",
+      "usual": ["xrd-software", "rietveld"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -18558,6 +18734,7 @@
     {
       "id": "alabos",
       "name": "AlabOS",
+      "usual": ["orchestrator"],
       "kind": "software",
       "parts": [
         "run"
@@ -18577,6 +18754,7 @@
     {
       "id": "elabftw",
       "name": "eLabFTW",
+      "usual": ["eln"],
       "kind": "software",
       "parts": [
         "record"
@@ -18644,6 +18822,7 @@
     {
       "id": "ros-2",
       "name": "ROS 2",
+      "usual": ["ros"],
       "kind": "software",
       "parts": [
         "connect"
@@ -18690,6 +18869,7 @@
     {
       "id": "ur10e-robot-arm",
       "name": "UR10e robot arm",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -18714,6 +18894,7 @@
     {
       "id": "magician-e6-robot-arm",
       "name": "Magician E6 robot arm",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -18742,6 +18923,7 @@
     {
       "id": "yumi-dual-arm-robot",
       "name": "YuMi dual-arm robot",
+      "usual": ["robot-arm", "cobot", "dual-arm"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -18766,6 +18948,7 @@
     {
       "id": "rcs-and-pcp-electric-sliders",
       "name": "RCS and PCP electric sliders",
+      "usual": ["linear-stage"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -18790,6 +18973,7 @@
     {
       "id": "scikit-optimize",
       "name": "scikit-optimize",
+      "usual": ["bayesian-optimisation"],
       "kind": "software",
       "parts": [
         "decide"
@@ -18819,6 +19003,7 @@
     {
       "id": "swing-xl-platform",
       "name": "Swing XL platform",
+      "usual": ["sample-platform"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -18843,6 +19028,7 @@
     {
       "id": "bts-4008tn-battery-tester",
       "name": "BTS 4008Tn battery tester",
+      "usual": ["battery-cycler"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18867,6 +19053,7 @@
     {
       "id": "mpg2-potentiostat",
       "name": "MPG2 potentiostat",
+      "usual": ["potentiostat", "battery-cycler"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -18910,6 +19097,7 @@
     {
       "id": "aiida",
       "name": "AiiDA",
+      "usual": ["workflow-engine"],
       "kind": "software",
       "parts": [
         "run"
@@ -18948,6 +19136,7 @@
     {
       "id": "nx102-9000-logic-controller",
       "name": "NX102-9000 logic controller",
+      "usual": ["plc"],
       "kind": "equipment",
       "parts": [
         "connect"
@@ -19075,6 +19264,7 @@
     {
       "id": "xarm-6-robot-arm",
       "name": "xArm 6 robot arm",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -19118,6 +19308,7 @@
     {
       "id": "franka-robot-arm",
       "name": "Franka robot arm",
+      "usual": ["robot-arm", "cobot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -19142,6 +19333,7 @@
     {
       "id": "ambr-250-bioreactors",
       "name": "ambr 250 bioreactors",
+      "usual": ["bioreactor"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19166,6 +19358,7 @@
     {
       "id": "48-bioreactor",
       "name": "48 BioReactor",
+      "usual": ["bioreactor"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19190,6 +19383,7 @@
     {
       "id": "echo-650-acoustic-liquid-handler",
       "name": "Echo 650 acoustic liquid handler",
+      "usual": ["acoustic-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19214,6 +19408,7 @@
     {
       "id": "spectramax-id3-plate-reader",
       "name": "SpectraMax iD3 plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19238,6 +19433,7 @@
     {
       "id": "clariostar-plate-reader",
       "name": "CLARIOstar plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19262,6 +19458,7 @@
     {
       "id": "absorbance-96-plate-reader",
       "name": "Absorbance 96 plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19286,6 +19483,7 @@
     {
       "id": "bioprofile-flex2-analyser",
       "name": "BioProfile FLEX2 analyser",
+      "usual": ["culture-analyser"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19310,6 +19508,7 @@
     {
       "id": "lcms-8060nx-mass-spectrometer",
       "name": "LCMS-8060NX mass spectrometer",
+      "usual": ["lc-ms"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19334,6 +19533,7 @@
     {
       "id": "guava-easycyte-14ht-flow-cytometer",
       "name": "Guava EasyCyte 14HT flow cytometer",
+      "usual": ["flow-cytometer"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19358,6 +19558,7 @@
     {
       "id": "cellpose",
       "name": "Cellpose",
+      "usual": ["segmentation"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -19377,6 +19578,7 @@
     {
       "id": "segment-anything-model",
       "name": "Segment Anything Model",
+      "usual": ["segmentation"],
       "kind": "software",
       "parts": [
         "analyse"
@@ -19458,6 +19660,7 @@
     {
       "id": "apache-airflow",
       "name": "Apache Airflow",
+      "usual": ["workflow-engine"],
       "kind": "software",
       "parts": [
         "run"
@@ -19565,6 +19768,7 @@
     {
       "id": "pyautogui",
       "name": "PyAutoGUI",
+      "usual": ["gui-automation"],
       "kind": "software",
       "parts": [
         "connect"
@@ -19588,6 +19792,7 @@
     {
       "id": "pf400-robot-arm",
       "name": "PF400 robot arm",
+      "usual": ["robot-arm"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -19612,6 +19817,7 @@
     {
       "id": "mir100-mobile-platform",
       "name": "MiR100 mobile platform",
+      "usual": ["mobile-robot"],
       "kind": "equipment",
       "parts": [
         "move"
@@ -19655,6 +19861,7 @@
     {
       "id": "autoflex39-platform",
       "name": "AUTOFLEX platform",
+      "usual": ["synthesis"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19679,6 +19886,7 @@
     {
       "id": "zinsser-liquid-handling-platform",
       "name": "Zinsser liquid handling platform",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19703,6 +19911,7 @@
     {
       "id": "microlab-star-liquid-handler",
       "name": "Microlab STAR",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19734,6 +19943,7 @@
     {
       "id": "echo-acoustic-liquid-handler",
       "name": "Echo acoustic liquid handler",
+      "usual": ["acoustic-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19758,6 +19968,7 @@
     {
       "id": "micro-xl-high-content-imaging-system",
       "name": "ImageXpress Micro XL",
+      "usual": ["microscope", "high-content"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19782,6 +19993,7 @@
     {
       "id": "lynx-liquid-handling-system",
       "name": "Lynx liquid handling system",
+      "usual": ["liquid-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19806,6 +20018,7 @@
     {
       "id": "echo-655-liquid-handler",
       "name": "Echo 655 liquid handler",
+      "usual": ["acoustic-handler"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19830,6 +20043,7 @@
     {
       "id": "infinite-f200-pro-plate-reader",
       "name": "Infinite F200 Pro plate reader",
+      "usual": ["plate-reader"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -19854,6 +20068,7 @@
     {
       "id": "d300e-digital-dispenser",
       "name": "D300e digital dispenser",
+      "usual": ["liquid-dispenser"],
       "kind": "equipment",
       "parts": [
         "make"
@@ -19939,6 +20154,7 @@
     {
       "id": "benchling",
       "name": "Benchling",
+      "usual": ["eln"],
       "kind": "software",
       "parts": [
         "record"
@@ -19964,6 +20180,7 @@
     {
       "id": "sapio-lims",
       "name": "SAPIO laboratory information management system",
+      "usual": ["lims"],
       "kind": "software",
       "parts": [
         "record"
@@ -20002,6 +20219,7 @@
     {
       "id": "zenodo",
       "name": "Zenodo",
+      "usual": ["data-repository"],
       "kind": "platform",
       "parts": [
         "record"
@@ -20080,6 +20298,7 @@
     {
       "id": "htz-selecta-workstation",
       "name": "HTZ Selecta workstation",
+      "usual": [],
       "kind": "equipment",
       "parts": [
         "make"
@@ -20104,6 +20323,7 @@
     {
       "id": "laboratory-automation-system",
       "name": "Laboratory automation system",
+      "usual": [],
       "kind": "equipment",
       "parts": [
         "make"
@@ -20128,6 +20348,7 @@
     {
       "id": "chi760e-bipotentiostat",
       "name": "CHI760e bipotentiostat",
+      "usual": ["potentiostat"],
       "kind": "equipment",
       "parts": [
         "measure"
@@ -20218,6 +20439,7 @@
     {
       "id": "chemputer",
       "name": "Chemputer",
+      "usual": ["synthesis"],
       "kind": "equipment",
       "kit": "synthesis",
       "parts": [

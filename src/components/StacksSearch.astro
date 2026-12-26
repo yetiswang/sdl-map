@@ -20,7 +20,7 @@ const { t, suggest } = Astro.props;
   /* 16 px, or a phone zooms in on it. */
   .sk-search input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 40px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg-2); border: 1px solid var(--ink-4); border-radius: 10px; text-overflow: ellipsis; }
   .sk-search input::placeholder { color: var(--ink-2); opacity: 1; font-size: 15px; }
-  .sk .sk-search ul { position: absolute; inset: 50px 0 auto; z-index: 5; padding: 6px; background: var(--bg); border: 1px solid var(--ink-4); border-radius: 12px; scroll-margin-bottom: calc(var(--shell-bottom, 0px) + 12px); }
+  .sk .sk-search ul { position: absolute; inset: 50px 0 auto; z-index: 5; padding: 6px; background: var(--bg); border: 1px solid var(--ink-4); border-radius: 12px; /* Seven rows and a half: the cut one says that there are more. */ max-height: 362px; overflow-y: auto; overscroll-behavior: contain; scroll-margin-bottom: calc(var(--shell-bottom, 0px) + 12px); }
   .sk-search li { display: block; min-height: 44px; box-sizing: border-box; padding: 6px 10px; line-height: 1.35; border-radius: 8px; cursor: pointer; }
   .sk-search li:is(:hover, [aria-selected="true"]) { background: var(--mark-bg); }
   .sk-search li[aria-selected="true"] { box-shadow: inset 0 0 0 1px var(--mark-ring); }

@@ -189,7 +189,8 @@ test('a tool and its maker with a Chinese name beside them show it in Chinese on
   for (const link of [`<a class="sk-pill" href="#tool-${tool.id}">${TOOL}</a>`, `<li><a href="#tool-${tool.id}">${TOOL}</a>`]) assert.ok(zh.includes(link), link);
   const ja = partOf(await render({ stacks: own, extras: gaps.extras }, 'ja'), 'article', `tool-${tool.id}`);
   assert.ok(ja.includes(`<span lang="en" data-title>${name}</span>`) || ja.includes(`<span data-title lang="en">${name}</span>`), ja.slice(0, 600));
-  assert.doesNotMatch(ja, new RegExp(MAKER));
+  assert.doesNotMatch(ja.slice(ja.indexOf('>')), new RegExp(MAKER));
+  assert.match(ja.slice(0, ja.indexOf('>')), new RegExp(` data-usual="[^"]*${TOOL}, ${MAKER}"`), 'only the search knows it there');
 });
 
 test('a paper of which only the abstract was read says so beside its source, in every language', async () => {

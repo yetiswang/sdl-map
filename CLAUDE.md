@@ -64,11 +64,13 @@ After any data change, in the same session:
 ## Adding to the Stacks page
 Everything on the page stands in `src/data/sdl_stacks.json`; its names and labels in five languages in `src/i18n/stacks.json`.
 1. Read the paper or the official page first. Add it under `sources`: `label, url, year, checked, kind`; `read: "abstract"` if only
-   the abstract could be read (the page then says so beside the link), `entries` with ids from `sdl_data.json` if the lab is on the map.
+   the abstract could be read (the page then says so beside the link, and `ABSTRACT_ONLY` in `scripts/qa/stacks-usual-reviewed.mjs` lists it), `entries` with ids from `sdl_data.json` if the lab is on the map.
 2. An option stands under `lab`, by sample form and part: `id, text, short, checked, examples, tools`. Each example says in one sentence
    what was done (`text`, `short`, `source`, `form`, `loop`). Its name goes into `options` in all five languages.
 3. A tool or piece of equipment stands under `tools`: `id, name, kind, parts, what, uses, checked` and an `official` page or a `maker`.
-   Copy the shape of an entry that is there already.
+   Copy the shape of an entry that is there already. `usual` names its kinds (`xrd`, `plate-reader`), whose usual names in English and
+   Chinese stand in `src/scripts/stacks/usual-names.js` for the search; each must be true of the tool. Put it into its line in
+   `scripts/qa/stacks-usual-reviewed.mjs`, too.
 4. Never write what a lab has, or that something is best. Say what a paper reports.
 5. `loop: true` (the "Closed loop" mark) only if the results guided the next round of automated experiments and this item was part of
    that loop. The page gives this definition under "How we check", after [Tom et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11363023).
