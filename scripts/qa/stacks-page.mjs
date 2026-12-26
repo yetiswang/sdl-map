@@ -1084,7 +1084,7 @@ const CHECKS = {
     if (!one.open || one.says !== 'true' || one.names.length < 9 || one.on !== 0 || one.many !== 1 || one.active !== one.onId) miss(`${locale}: after one letter ${JSON.stringify(one)}`);
     // More than fit are reached by scrolling: a cut row shows that there are more, and the marked one is always in sight.
     const marked = () => page.evaluate(() => { const list = document.querySelector('#stacks-found').getBoundingClientRect(), on = document.querySelector('#stacks-found [aria-selected="true"]').getBoundingClientRect(); return on.top >= list.top && on.bottom <= list.bottom + 0.5; });
-    if (!await page.locator('#stacks-found').evaluate((ul) => ul.scrollHeight > ul.clientHeight && [...ul.children].some((li) => li.offsetTop < ul.clientHeight - 8 && li.offsetTop + li.offsetHeight > ul.clientHeight + 8))) miss(`${locale}: nothing shows that there are more than fit`);
+    if (!await page.locator('#stacks-found').evaluate((ul) => ul.scrollHeight > ul.clientHeight && [...ul.children].some((li) => li.offsetTop < ul.clientHeight - 20 && li.offsetTop + li.offsetHeight > ul.clientHeight + 8))) miss(`${locale}: nothing shows that there are more than fit`);
     const heard = await page.innerText('#stacks-search [data-says]');
     if (heard !== t.findCount.replace('{n}', one.names.length)) miss(`${locale}: a screen reader hears "${heard}"`);
     one.names.forEach((name, i) => { if (stacks.tools.find((x) => x.name === name)?.what !== one.what[i]) miss(`${locale}: "${name}" is explained as "${one.what[i]}"`); });
