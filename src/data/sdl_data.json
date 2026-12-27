@@ -1696,7 +1696,8 @@
     "sources": [
       "https://www.chemify.io/",
       "https://www.chemify.io/about",
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10858227/"
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10858227/",
+      "https://doi.org/10.1126/science.adk9227"
     ],
     "start": 2018
   },
@@ -1745,7 +1746,8 @@
     "url": "https://moleculemaker.org/",
     "sources": [
       "https://burke-group.chemistry.illinois.edu/about/",
-      "https://chemistry.illinois.edu/news/2025-07-30/nsf-reinvests-molecule-maker-lab-institute-ai-tools-solve-chemistrys-challenges"
+      "https://chemistry.illinois.edu/news/2025-07-30/nsf-reinvests-molecule-maker-lab-institute-ai-tools-solve-chemistrys-challenges",
+      "https://doi.org/10.1126/science.adk9227"
     ],
     "start": 2020
   },
@@ -1770,7 +1772,8 @@
     "url": "https://telescopeinnovations.com/",
     "sources": [
       "https://telescopeinnovations.com/",
-      "http://hein.chem.ubc.ca/"
+      "http://hein.chem.ubc.ca/",
+      "https://doi.org/10.1126/science.adk9227"
     ],
     "start": 2019
   },
@@ -2427,7 +2430,8 @@
     "sources": [
       "https://mission-innovation.net/press-release-materials-workshop-report/",
       "https://www.science.org/doi/10.1126/scirobotics.aat5559",
-      "https://pubs.acs.org/acscii/article/4/2/144/733253/The-Matter-Simulation-R-evolution"
+      "https://pubs.acs.org/acscii/article/4/2/144/733253/The-Matter-Simulation-R-evolution",
+      "https://doi.org/10.1126/science.adk9227"
     ],
     "start": 2017,
     "claimed": {

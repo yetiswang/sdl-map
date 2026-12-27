@@ -74,7 +74,7 @@ const reviewedTag = (x, u) => [...REVIEWED_USES, ...REVIEWED_TOOL_USES].find((li
 // The sample form of each paper that stands under no option, as the paper itself gives it. A paper on several names them all.
 const FORMS = {
   sawatzki2018: ['living'], yoshikawa2026: ['formulations'], du2026: ['imaging'], chandrasekhar2026: ['catalysts, computed'], takahara2026: ['films'],
-  lim2026: ['microscopy'], gauthier2025: ['solution'], rauschen2024: ['solution'], cornell2026: ['metal parts'], intersectreport: ['several sample forms'],
+  lim2026: ['microscopy'], gauthier2025: ['solution'], rauschen2024: ['solution'], acdclaser2023: ['solution'], cornell2026: ['metal parts'], intersectreport: ['several sample forms'],
   tamura2026: ['several sample forms', 'formulations', 'solution'], vescovi2023: ['several sample forms', 'living'], zhang2025: ['devices'], yik2023: ['devices'], langner2019: ['films'],
   lei2025: ['films'], sloan2026: ['carbon nanotubes'], unlu2025: ['films'], culka2026: ['living'],
   wang2025b: ['living'], sharma2026: ['living'], bennett2026: ['solution'], mcclymont2025: ['living'],

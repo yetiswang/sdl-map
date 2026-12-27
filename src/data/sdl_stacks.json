@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-27",
   "sources": {
     "abed2024": {
       "label": "Abed et al., arXiv",
@@ -3266,6 +3266,16 @@
       "year": 2023,
       "checked": "2026-12-24",
       "kind": "paper"
+    },
+    "acdclaser2023": {
+      "label": "Code of the laser molecule campaign, GitHub",
+      "url": "https://github.com/the-matter-lab/acdc_laser",
+      "year": 2023,
+      "checked": "2026-12-27",
+      "kind": "repository",
+      "entries": [
+        "matter"
+      ]
     }
   },
   "lab": {
@@ -12377,6 +12387,14 @@
           "short": "Publishes materials datasets",
           "source": "mdf",
           "form": "materials"
+        },
+        {
+          "name": "Molar",
+          "text": "Open-source database server from Toronto. It held the shared data of a closed loop across laboratories.",
+          "short": "Database server used across laboratories",
+          "source": "acdclaser2023",
+          "form": "organic synthesis",
+          "tool": "molar"
         }
       ],
       "runs": [
@@ -17435,6 +17453,27 @@
         }
       ],
       "checked": "2026-12-24"
+    },
+    {
+      "id": "molar",
+      "name": "Molar",
+      "usual": ["database"],
+      "kind": "software",
+      "parts": [
+        "record",
+        "between"
+      ],
+      "what": "Open-source database server for experiments, reached over the web. Its public code was last changed in 2022.",
+      "official": "https://github.com/the-matter-lab/molar",
+      "uses": [
+        {
+          "domain": "solution",
+          "loop": true,
+          "text": "Held the experiments, stock and results that laboratories shared in a closed loop for laser molecules.",
+          "source": "acdclaser2023"
+        }
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "mongodb",

@@ -624,6 +624,7 @@ methodscript lei2025 | films | no-loop
 micro-manager hinderling2025 | living | no-loop
 mmdetection liang2026films | films | loop
 modbus fei2024 | solids | no-loop
+molar acdclaser2023 | solution | loop
 momentum sharma2026 | living | no-loop
 momentum singh2025 | living | loop
 momentum wang2025b | living | no-loop
@@ -771,7 +772,7 @@ vitrobot | manual | https://assets.thermofisher.com/TFS-Assets/MSD/manuals/vitro
 // The sources that show a closed loop: the results guide the next round of automated experiments. Each was checked at the source
 // for this question, 24 Dec 2026. Only these may carry the mark, and only where the item or example itself was part of the loop.
 export const LOOP_SOURCES = `
-abdelrehim2025 agostini2026 alghalayini2026 angello2022 anker2026 attia2020 bai2024 bennett2026 bielawski2026
+abdelrehim2025 acdclaser2023 agostini2026 alghalayini2026 angello2022 anker2026 attia2020 bai2024 bennett2026 bielawski2026
 boyall2024 brocklehurst2024 brunnsaker2026 burger2020 chen2026 chen2026b christensen2021 cornell2026 coutant2019
 craig2026 dahms2025 dai2025 dankloff2025 dave2022 deneault2021 desai2013 febba2023 fei2026 fratarcangeli2026
 freiesleben2026 fushimi2025 gao2025 gao2026 gongora2020 grace2025 grizou2020 gutierrez2014 ha2023 halder2025
