@@ -46,7 +46,7 @@
   function clicked(e) {
     if (e.type === 'auxclick' && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || typeof a.pathname !== 'string') return; // a link in an SVG has no such parts
     var name = a.getAttribute('download'), file = a.pathname.split('/').pop();
     if (name && /^(blob|data):$/.test(a.protocol)) send('file/map-picture.' + name.split('.').pop(), 'Picture of the map', true);
     else if (!/^https?:$/.test(a.protocol)) return;
