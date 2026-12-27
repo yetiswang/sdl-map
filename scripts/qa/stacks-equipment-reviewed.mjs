@@ -40,6 +40,7 @@ cdaq-9108 yanguasgil2026 inside no-loop
 cetoni-syringe-pumps-and-rotary-valves vogler2024 inside loop
 chemputer steiner2019 inside no-loop
 chemputer leonov2024 inside loop
+chemputer striethkalthoff2024 inside no-loop
 chi1040c gao2026 apart no-loop
 chi760e-bipotentiostat lai2026 inside loop
 clariostar-plate-reader zhang2025protein inside loop
@@ -181,6 +182,7 @@ svcr3190 nishio2025 inside loop
 swing-platform christensen2021 inside loop
 swing-platform le2026 inside no-loop
 swing-xl-platform svalutoferro2025 inside no-loop
+swing-xl-platform striethkalthoff2024 inside loop
 syrdos-2-syringe-pumps sagmeister2022 inside no-loop
 talos-f200x wang2025 apart no-loop
 tecan-evo hans2020 inside no-loop
@@ -542,6 +544,8 @@ botorch qin2026 | formulations | loop
 botorch yik2025 | devices | loop
 botorch lee2026 | solids | loop
 botorch fushimi2025 | living | loop
+botorch striethkalthoff2024 | solution | loop
+gpytorch striethkalthoff2024 | solution | loop
 calibr8 helleckes2024 | living | loop
 cameo kusne2020 | films | loop
 cellario culka2026 | living | no-loop
@@ -560,6 +564,8 @@ chemspeed-software christensen2021 | solution | loop
 chemspeed-software le2026 | drug | no-loop
 chemspeed-software lunt2024 | solids | no-loop
 chemspeed-software svalutoferro2025 | devices | no-loop
+chemspeed-software striethkalthoff2024 | solution | loop
+chemspyd striethkalthoff2024 | solution | loop
 citrine-platform du2026b | devices | no-loop
 citrine-platform fong2021 | solution | no-loop
 coscientist boiko2023 | solution | no-loop
@@ -624,7 +630,8 @@ methodscript lei2025 | films | no-loop
 micro-manager hinderling2025 | living | no-loop
 mmdetection liang2026films | films | loop
 modbus fei2024 | solids | no-loop
-molar acdclaser2023 | solution | loop
+molar striethkalthoff2024 | solution | loop
+mzml striethkalthoff2024 | solution | no-loop
 momentum sharma2026 | living | no-loop
 momentum singh2025 | living | loop
 momentum wang2025b | living | no-loop
@@ -708,6 +715,7 @@ xdl badmos2026 | drug | no-loop
 xdl leonov2024 | solution | loop
 xdl nagata2026 | solution | no-loop
 xdl rauschen2024 | solution | no-loop
+xdl striethkalthoff2024 | solution | no-loop
 xrd-autoanalyzer szymanski2023 | solids | loop
 yadg kraus2024 | devices | no-loop
 zenodo mcdonald2025 | drug | no-loop
@@ -772,7 +780,7 @@ vitrobot | manual | https://assets.thermofisher.com/TFS-Assets/MSD/manuals/vitro
 // The sources that show a closed loop: the results guide the next round of automated experiments. Each was checked at the source
 // for this question, 24 Dec 2026. Only these may carry the mark, and only where the item or example itself was part of the loop.
 export const LOOP_SOURCES = `
-abdelrehim2025 acdclaser2023 agostini2026 alghalayini2026 angello2022 anker2026 attia2020 bai2024 bennett2026 bielawski2026
+striethkalthoff2024 abdelrehim2025 agostini2026 alghalayini2026 angello2022 anker2026 attia2020 bai2024 bennett2026 bielawski2026
 boyall2024 brocklehurst2024 brunnsaker2026 burger2020 chen2026 chen2026b christensen2021 cornell2026 coutant2019
 craig2026 dahms2025 dai2025 dankloff2025 dave2022 deneault2021 desai2013 febba2023 fei2026 fratarcangeli2026
 freiesleben2026 fushimi2025 gao2025 gao2026 gongora2020 grace2025 grizou2020 gutierrez2014 ha2023 halder2025

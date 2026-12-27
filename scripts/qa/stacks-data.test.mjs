@@ -53,7 +53,7 @@ const HTTP_ONLY = ['PASCAL', 'Daken Technology'];
 const BESIDE_LOOP = [
   'battinfo vogler2024', 'autohotkey harris2023', 'hdf5 harris2023', 'jsm-it700hr nishio2025', 'pherastar-fsx smith2026',
   'blackfly-s macleod2020', 'mic-209 macleod2020', 'ihr320 nishio2025', 'uv-2600i nishio2025', 'fp-01 nishio2025', 'pi-max-4 harris2023', 'mso64 harris2023',
-  'pilz-safety dahms2025',
+  'pilz-safety dahms2025', 'mzml striethkalthoff2024',
 ];
 // An equipment card says what a paper reports: never what a lab has, what something costs or who owns a maker.
 const NOT_FOR_EQUIPMENT = /\b(the|this|that|their|its) lab\b|\bowns?\b|\bprice|[€$]|Spectris|KKR|\b(best|leading|popular)\b/i;
@@ -74,7 +74,7 @@ const reviewedTag = (x, u) => [...REVIEWED_USES, ...REVIEWED_TOOL_USES].find((li
 // The sample form of each paper that stands under no option, as the paper itself gives it. A paper on several names them all.
 const FORMS = {
   sawatzki2018: ['living'], yoshikawa2026: ['formulations'], du2026: ['imaging'], chandrasekhar2026: ['catalysts, computed'], takahara2026: ['films'],
-  lim2026: ['microscopy'], gauthier2025: ['solution'], rauschen2024: ['solution'], acdclaser2023: ['solution'], cornell2026: ['metal parts'], intersectreport: ['several sample forms'],
+  lim2026: ['microscopy'], gauthier2025: ['solution'], rauschen2024: ['solution'], striethkalthoff2024: ['solution'], cornell2026: ['metal parts'], intersectreport: ['several sample forms'],
   tamura2026: ['several sample forms', 'formulations', 'solution'], vescovi2023: ['several sample forms', 'living'], zhang2025: ['devices'], yik2023: ['devices'], langner2019: ['films'],
   lei2025: ['films'], sloan2026: ['carbon nanotubes'], unlu2025: ['films'], culka2026: ['living'],
   wang2025b: ['living'], sharma2026: ['living'], bennett2026: ['solution'], mcclymont2025: ['living'],

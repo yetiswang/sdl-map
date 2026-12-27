@@ -1064,7 +1064,7 @@
       "label": "Strieth-Kalthoff et al., Science",
       "url": "https://doi.org/10.1126/science.adk9227",
       "year": 2024,
-      "checked": "2026-12-24",
+      "checked": "2026-12-27",
       "kind": "paper",
       "entries": [
         "matter",
@@ -3266,16 +3266,6 @@
       "year": 2023,
       "checked": "2026-12-24",
       "kind": "paper"
-    },
-    "acdclaser2023": {
-      "label": "Code of the laser molecule campaign, GitHub",
-      "url": "https://github.com/the-matter-lab/acdc_laser",
-      "year": 2023,
-      "checked": "2026-12-27",
-      "kind": "repository",
-      "entries": [
-        "matter"
-      ]
     }
   },
   "lab": {
@@ -9863,6 +9853,12 @@
                   "form": "solution",
                   "loop": true,
                   "text": "ORCA calculated each laser molecule's light emission alongside the robot's experiment; both results guided the next choice."
+                },
+                {
+                  "source": "striethkalthoff2024",
+                  "form": "solution",
+                  "loop": false,
+                  "text": "ORCA calculated the excited states of candidate laser molecules, to train the model that the planner used."
                 }
               ]
             },
@@ -9889,6 +9885,12 @@
                   "form": "solution",
                   "loop": true,
                   "text": "The xtb program optimised molecular geometries while the robot ran its experiments. The calculations helped choose the next molecule."
+                },
+                {
+                  "source": "striethkalthoff2024",
+                  "form": "solution",
+                  "loop": false,
+                  "text": "The xtb program optimised the geometry of candidate laser molecules before the detailed calculations."
                 }
               ]
             },
@@ -9986,6 +9988,12 @@
                   "form": "solution",
                   "loop": false,
                   "text": "CREST picked the most stable conformers before DFT, for the reaction network compared with the robot's experiments."
+                },
+                {
+                  "source": "striethkalthoff2024",
+                  "form": "solution",
+                  "loop": false,
+                  "text": "CREST searched the conformers of candidate laser molecules before the detailed calculations."
                 }
               ]
             }
@@ -12392,14 +12400,14 @@
           "name": "Molar",
           "text": "Open-source database server from Toronto. It held the shared data of a closed loop across laboratories.",
           "short": "Database server used across laboratories",
-          "source": "acdclaser2023",
+          "source": "striethkalthoff2024",
           "form": "organic synthesis",
           "tool": "molar"
         }
       ],
       "runs": [
         {
-          "text": "Five laboratories fed one planner on a cloud server, which kept learning from the incoming data.",
+          "text": "Robots in Toronto and Illinois made molecules that one planner on a cloud server proposed. Each upload of results started a new round of planning.",
           "source": "striethkalthoff2024",
           "form": "organic synthesis"
         },
@@ -12447,7 +12455,7 @@
           "form": "solutions"
         },
         {
-          "text": "One hub kept a ranked list of the next experiments for five labs. People assigned them to the sites.",
+          "text": "One hub kept a ranked list of the next experiments, the status of each and the building blocks in stock at each site. People assigned the experiments to robots in Toronto and Illinois.",
           "source": "striethkalthoff2024",
           "form": "organic synthesis"
         }
@@ -12966,6 +12974,25 @@
       }
     },
     {
+      "id": "mzml",
+      "name": "mzML",
+      "kind": "format",
+      "parts": [
+        "record"
+      ],
+      "what": "Open format for mass spectrometry data.",
+      "official": "https://www.psidev.info/mzML",
+      "uses": [
+        {
+          "domain": "solution",
+          "loop": false,
+          "text": "Kept the raw chromatography and mass spectrometry data, linked from the shared database.",
+          "source": "striethkalthoff2024"
+        }
+      ],
+      "checked": "2026-12-27"
+    },
+    {
       "id": "xdl",
       "name": "χDL",
       "kind": "format",
@@ -12999,9 +13026,15 @@
           "loop": false,
           "text": "Scripted robotic syntheses of kinase inhibitors.",
           "source": "badmos2026"
+        },
+        {
+          "domain": "solution",
+          "loop": false,
+          "text": "Described how to make building blocks, so that several laboratories could follow the same procedures.",
+          "source": "striethkalthoff2024"
         }
       ],
-      "checked": "2026-12-24"
+      "checked": "2026-12-27"
     },
     {
       "id": "autoprotocol",
@@ -13588,13 +13621,38 @@
           "loop": true,
           "text": "Chose the growth medium for bacteria on a robotic line.",
           "source": "fushimi2025"
+        },
+        {
+          "domain": "solution",
+          "loop": true,
+          "text": "Supplied parts of the authors’ own planner, which chose the next laser molecules while earlier ones were still being made.",
+          "source": "striethkalthoff2024"
         }
       ],
-      "checked": "2026-12-24",
+      "checked": "2026-12-27",
       "general": {
         "quote": "BoTorch is a library for Bayesian Optimization built on PyTorch",
         "url": "https://github.com/pytorch/botorch"
       }
+    },
+    {
+      "id": "gpytorch",
+      "name": "GPyTorch",
+      "kind": "software",
+      "parts": [
+        "decide"
+      ],
+      "what": "Library for Gaussian process models, which predict a value and how uncertain it is.",
+      "official": "https://gpytorch.ai/",
+      "uses": [
+        {
+          "domain": "solution",
+          "loop": true,
+          "text": "Let the planner account for experiments that were still running in the two laboratories.",
+          "source": "striethkalthoff2024"
+        }
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "cameo",
@@ -16703,13 +16761,38 @@
           "loop": false,
           "text": "An AutoSuite program set up 1 to 96 reactions from data files.",
           "source": "le2026"
+        },
+        {
+          "domain": "solution",
+          "loop": true,
+          "text": "AutoSuite ran the Chemspeed robot in Toronto, together with open Python software.",
+          "source": "striethkalthoff2024"
         }
       ],
-      "checked": "2026-12-24",
+      "checked": "2026-12-27",
       "claim": {
         "text": "The maker says it is used in life science, materials science and consumer goods.",
         "source": "chemspeed"
       }
+    },
+    {
+      "id": "chemspyd",
+      "name": "ChemsPyd",
+      "kind": "software",
+      "parts": [
+        "connect"
+      ],
+      "what": "Open Python software for controlling Chemspeed robots.",
+      "official": "https://github.com/the-matter-lab/chemspyd",
+      "uses": [
+        {
+          "domain": "solution",
+          "loop": true,
+          "text": "Controlled a synthesis robot that made laser molecules in a closed loop.",
+          "source": "striethkalthoff2024"
+        }
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "trilobot",
@@ -17469,8 +17552,8 @@
         {
           "domain": "solution",
           "loop": true,
-          "text": "Held the experiments, stock and results that laboratories shared in a closed loop for laser molecules.",
-          "source": "acdclaser2023"
+          "text": "Held the experiments, results and stock of building blocks that laboratories shared in a closed loop for laser molecules.",
+          "source": "striethkalthoff2024"
         }
       ],
       "checked": "2026-12-27"
@@ -19064,9 +19147,16 @@
           "place": "inside",
           "text": "Mixed electrolytes and assembled coin cells. People laid out the parts.",
           "source": "svalutoferro2025"
+        },
+        {
+          "domain": "solution",
+          "loop": true,
+          "place": "inside",
+          "text": "Made laser molecules by coupling reactions, one of three robotic platforms in a loop across two laboratories.",
+          "source": "striethkalthoff2024"
         }
       ],
-      "checked": "2026-12-24"
+      "checked": "2026-12-27"
     },
     {
       "id": "bts-4008tn-battery-tester",
@@ -20504,9 +20594,16 @@
           "place": "inside",
           "text": "Ran procedures whose settings an optimiser changed between runs.",
           "source": "leonov2024"
+        },
+        {
+          "domain": "solution",
+          "loop": false,
+          "place": "inside",
+          "text": "Made building blocks for laser molecules in Glasgow and Vancouver.",
+          "source": "striethkalthoff2024"
         }
       ],
-      "checked": "2026-12-24"
+      "checked": "2026-12-27"
     }
   ]
 }
