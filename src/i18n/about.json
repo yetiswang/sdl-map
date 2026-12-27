@@ -15,7 +15,9 @@
     "author": "Curated by Yuyang Wang, research infrastructure manager at the Institute for Complex Molecular Systems, Eindhoven University of Technology.",
     "linkSuggest": "Suggest a lab or a correction",
     "linkData": "Download the dataset",
-    "linkDlnl": "DiscoveryLabNL"
+    "linkDlnl": "DiscoveryLabNL",
+    "visitsHead": "Visits",
+    "visits": "We count visits, opened labs and Stacks options, clicked links and downloads, to see how the map is used. With a visit come the country, the site it came from, the browser and system, the language and the width of the screen. There are no cookies and no profiles. The counting service GoatCounter keeps an IP address in memory for up to eight hours, to recognise a repeated visit, and does not store it. Its servers are in Germany and Finland."
   },
   "zh": {
     "title": "关于",
@@ -33,7 +35,9 @@
     "author": "编制：王昱扬，埃因霍温理工大学复杂分子系统研究所科研基础设施经理。",
     "linkSuggest": "推荐实验室或提交更正",
     "linkData": "下载数据集",
-    "linkDlnl": "DiscoveryLabNL"
+    "linkDlnl": "DiscoveryLabNL",
+    "visitsHead": "访问统计",
+    "visits": "我们统计访问量、打开的实验室和技术栈方案、点击的链接和下载次数，以了解图谱的使用情况。每次访问还会记录国家或地区、来源网站、浏览器与操作系统、语言和屏幕宽度。不使用 Cookie，也不建立用户画像。统计由 GoatCounter 服务完成：为识别重复访问，IP 地址最多在内存中保留八小时，不会存储。服务器位于德国和芬兰。"
   },
   "ja": {
     "title": "このサイトについて",
@@ -51,7 +55,9 @@
     "author": "編纂：王昱揚（アイントホーフェン工科大学 複雑分子システム研究所 研究インフラマネージャー）。",
     "linkSuggest": "ラボの推薦・修正はこちら",
     "linkData": "データセットをダウンロード",
-    "linkDlnl": "DiscoveryLabNL"
+    "linkDlnl": "DiscoveryLabNL",
+    "visitsHead": "アクセス集計",
+    "visits": "マップの利用状況を知るため、アクセス数、開かれたラボとスタックの選択肢、クリックされたリンク、ダウンロード数を集計しています。アクセスごとに、国、参照元サイト、ブラウザーと OS、言語、画面の幅も記録します。Cookie は使わず、利用者のプロファイルも作りません。集計には GoatCounter を利用しています。再訪を見分けるため IP アドレスを最長 8 時間メモリーに置きますが、保存はしません。サーバーはドイツとフィンランドにあります。"
   },
   "ko": {
     "title": "소개",
@@ -69,6 +75,8 @@
     "author": "큐레이션: 왕욱양, 에인트호번 공과대학 복합분자시스템연구소 연구 인프라 매니저.",
     "linkSuggest": "연구소 제안 또는 수정 요청",
     "linkData": "데이터셋 내려받기",
-    "linkDlnl": "DiscoveryLabNL"
+    "linkDlnl": "DiscoveryLabNL",
+    "visitsHead": "방문 집계",
+    "visits": "지도가 어떻게 쓰이는지 알기 위해 방문 수, 열어 본 연구소와 스택 옵션, 클릭한 링크, 다운로드 수를 집계합니다. 방문마다 국가, 유입 사이트, 브라우저와 운영체제, 언어, 화면 너비도 기록합니다. 쿠키를 쓰지 않고 이용자 프로필도 만들지 않습니다. 집계에는 GoatCounter 서비스를 이용합니다. 반복 방문을 구분하기 위해 IP 주소를 최대 8시간 메모리에 두며, 저장하지는 않습니다. 서버는 독일과 핀란드에 있습니다."
   }
 }

@@ -4755,6 +4755,7 @@ function setupBottomSheet(){
   function openSheet(d){
     // v35: card now opens on both desktop and mobile (was mobile-only).
     // CSS handles the layout switch — bottom-sheet on ≤900px, right-side card on >900px.
+    window.dispatchEvent(new CustomEvent('sdl:lab', { detail: { id: d.id, name: d.name } })); // for visits.js
     const CATS = window.SDL_CATEGORIES;
     const tierLabel = CATS.tier.options.find(o => o.id === d.tier)?.label || d.tier;
     const matLabel = CATS.maturity.options.find(o => o.id === d.maturity)?.label || d.maturity;

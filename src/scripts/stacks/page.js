@@ -125,7 +125,11 @@ function go(next, { focus = true } = {}) {
   if (toHash(next, cat) === toHash(state, cat)) return;
   history.pushState(ours(next), '', toHash(next, cat) || location.pathname + location.search);
   const newSection = sectionOf(next) !== sectionOf(state);
+  // Closing the card of a tool opens nothing new.
+  const opens = next.tool ? next.tool !== state.tool : next.option && toHash(next, cat) !== toHash({ ...state, tool: null }, cat);
   show(next);
+  // For a counter of visits, where the site has one: an option or a tool was opened.
+  if (opens) stage.dispatchEvent(new CustomEvent('stacks:went', { bubbles: true, detail: { hash: toHash(next, cat) } }));
   if (newSection && sectionOf(next)) { reveal(); if (focus) panelElement.focus({ preventScroll: true }); }
 }
 

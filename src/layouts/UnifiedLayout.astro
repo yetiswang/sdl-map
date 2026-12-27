@@ -6,6 +6,7 @@ import chinaNames from '../i18n/china-names.json';
 import stacksText from '../i18n/stacks.json';
 import data from '../data/sdl_data.json';
 import { gitDate } from '../utils/dates';
+import { COUNTER } from '../utils/counter.js';
 import SiteMark from '../components/SiteMark.astro';
 import DlnlMark from '../components/DlnlMark.astro';
 
@@ -668,5 +669,6 @@ a{ color:inherit; text-decoration:none; }
   document.addEventListener('click', hide, true);
 })();
 </script>
+{COUNTER && <script is:inline src="/visits.js" data-counter={COUNTER} defer></script>}
 </body>
 </html>

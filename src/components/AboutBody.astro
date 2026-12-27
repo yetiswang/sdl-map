@@ -4,6 +4,7 @@ import uiAll from '../i18n/ui.json';
 import newsAll from '../i18n/whats-new.json';
 import PageHead from './PageHead.astro';
 import DlnlMark from './DlnlMark.astro';
+import { COUNTER } from '../utils/counter.js';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const a = (aboutAll as any)[lang] || (aboutAll as any).en;
@@ -31,6 +32,7 @@ const day = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'nume
   <ul class="news">
     {updates.map((u) => <li><time datetime={u.date}>{day.format(new Date(u.date))}</time><div><span>{u.text}</span>{u.href && <> <a href={u.href}>{u.link}</a></>}</div></li>)}
   </ul>
+  {COUNTER && <><h2 id="visits">{a.visitsHead}</h2><p>{a.visits} <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter ↗</a></p></>}
   <p class="author">{a.author}</p>
   <div class="links">
     <a href="https://github.com/yetiswang/sdl-map/issues/new?template=add-lab.yml" target="_blank" rel="noopener">{a.linkSuggest} ↗</a>

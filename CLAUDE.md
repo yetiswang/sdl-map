@@ -22,6 +22,8 @@ Visual canon: `DESIGN.md`. Read it before any UI change.
   (dev server running; add `--browser webkit` for Safari's engine)
 - What a pin draws at rest and highlighted, measured on the picture: `node scripts/qa/pins.mjs --base http://127.0.0.1:4321`
   (dev server running; add `--browser webkit` for Safari's engine)
+- Counting of visits (`public/visits.js`, GoatCounter, no cookies; the site code stands in `src/utils/counter.js`, empty means off):
+  `npm run build`, then `node scripts/qa/visits.mjs` (add `--browser webkit`); nothing leaves the machine
 - Build: `npm run build` (Astro, then Pagefind over `dist/`)
 - Analytics pack: `npm run analytics` (Python 3.13; writes `public/analytics/`)
 - Brand kit (mark, lockups, favicon set): `python3 scripts/brand/make_logo.py` (macOS: Avenir Next, `hb-shape`,
@@ -107,6 +109,7 @@ In this order, one browser at a time with nothing else running, or the timing ch
 - Chinese name of the site: 全球自主实验室图谱. Use 自主实验室 for "self-driving lab" and 图谱 for "map".
 - Colours, type and surfaces come from tokens in `public/tokens.css`. Never hard-code a colour inline.
 - Fonts are self-hosted (`public/fonts/`). No third-party CDNs: visitor IPs stay off other servers.
+  One exception: the count of a visit goes to GoatCounter, and the About page says so.
 - Entries need a public source; claims about a lab follow its own pages or a review, not press hype.
 - Check UI changes in both Safari and Chrome, on a phone width (390 px) and a desktop width.
 - Generators and one-off scripts that produce site assets are committed under `scripts/`, never left elsewhere.
