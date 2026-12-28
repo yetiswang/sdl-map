@@ -1,5 +1,5 @@
 SDL LANDSCAPE — ANALYTICS PACK
-172 initiatives · 15 countries and the EU · generated 2026-12-24
+173 initiatives · 15 countries and the EU · generated 2026-12-28
 https://sdl-map.discoverylabs.nl · data and charts CC BY 4.0, please cite the map
 
 Charts (each as .svg vector + .png raster):

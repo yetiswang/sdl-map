@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-24T16:53:22.465712</dc:date>
+    <dc:date>2026-12-28T09:17:54.453011</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -95,7 +95,7 @@ z
      <g id="line2d_9">
       <path d="M 21.226563 249.435094 
 L 561.596562 249.435094 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_10">
@@ -106,7 +106,7 @@ L 561.596562 249.435094
      <g id="line2d_11">
       <path d="M 21.226563 225.510808 
 L 561.596562 225.510808 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_11">
@@ -117,7 +117,7 @@ L 561.596562 225.510808
      <g id="line2d_13">
       <path d="M 21.226563 201.586522 
 L 561.596562 201.586522 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_12">
@@ -128,7 +128,7 @@ L 561.596562 201.586522
      <g id="line2d_15">
       <path d="M 21.226563 177.662237 
 L 561.596562 177.662237 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_13">
@@ -139,7 +139,7 @@ L 561.596562 177.662237
      <g id="line2d_17">
       <path d="M 21.226563 153.737951 
 L 561.596562 153.737951 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_14">
@@ -150,7 +150,7 @@ L 561.596562 153.737951
      <g id="line2d_19">
       <path d="M 21.226563 129.813665 
 L 561.596562 129.813665 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_20"/>
      <g id="text_15">
@@ -161,7 +161,7 @@ L 561.596562 129.813665
      <g id="line2d_21">
       <path d="M 21.226563 105.889379 
 L 561.596562 105.889379 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_22"/>
      <g id="text_16">
@@ -172,7 +172,7 @@ L 561.596562 105.889379
      <g id="line2d_23">
       <path d="M 21.226563 81.965094 
 L 561.596562 81.965094 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_24"/>
      <g id="text_17">
@@ -183,7 +183,7 @@ L 561.596562 81.965094
      <g id="line2d_25">
       <path d="M 21.226563 58.040808 
 L 561.596562 58.040808 
-" clip-path="url(#pcb830a8f8b)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pa207abfc13)" style="fill: none; stroke: #e8eaed; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_26"/>
      <g id="text_18">
@@ -197,7 +197,7 @@ L 85.758938 249.435094
 L 85.758938 165.700094 
 L 45.788835 165.700094 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_4">
     <path d="M 110.256743 249.435094 
@@ -205,7 +205,7 @@ L 150.226845 249.435094
 L 150.226845 213.548665 
 L 110.256743 213.548665 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_5">
     <path d="M 174.72465 249.435094 
@@ -213,7 +213,7 @@ L 214.694753 249.435094
 L 214.694753 58.040808 
 L 174.72465 58.040808 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_6">
     <path d="M 239.192557 249.435094 
@@ -221,7 +221,7 @@ L 279.16266 249.435094
 L 279.16266 117.851522 
 L 239.192557 117.851522 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_7">
     <path d="M 303.660465 249.435094 
@@ -229,7 +229,7 @@ L 343.630568 249.435094
 L 343.630568 93.927237 
 L 303.660465 93.927237 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_8">
     <path d="M 368.128372 249.435094 
@@ -237,7 +237,7 @@ L 408.098475 249.435094
 L 408.098475 105.889379 
 L 368.128372 105.889379 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_9">
     <path d="M 432.59628 249.435094 
@@ -245,7 +245,7 @@ L 472.566382 249.435094
 L 472.566382 117.851522 
 L 432.59628 117.851522 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="patch_10">
     <path d="M 497.064187 249.435094 
@@ -253,21 +253,21 @@ L 537.03429 249.435094
 L 537.03429 201.586522 
 L 497.064187 201.586522 
 z
-" clip-path="url(#pcb830a8f8b)" style="fill: #c9cdd3"/>
+" clip-path="url(#pa207abfc13)" style="fill: #c9cdd3"/>
    </g>
    <g id="text_19">
-    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="21.226563" y="42.215745" transform="rotate(-0 21.226563 42.215745)">77 of 172 initiatives report a figure — treat as indicative, not audited</text>
+    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #8a8f96" x="21.226563" y="42.215745" transform="rotate(-0 21.226563 42.215745)">77 of 173 initiatives report a figure — treat as indicative, not audited</text>
    </g>
    <g id="text_20">
     <text style="font-weight: 650; font-size: 15px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #16181d" x="21.226563" y="18.471094" transform="rotate(-0 21.226563 18.471094)">Reported investment</text>
    </g>
   </g>
   <g id="text_21">
-   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a8f96" x="566.636562" y="293.655094" transform="rotate(-0 566.636562 293.655094)">sdl-map.discoverylabs.nl · 172 initiatives · 2026-12-24</text>
+   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #8a8f96" x="566.636562" y="293.655094" transform="rotate(-0 566.636562 293.655094)">sdl-map.discoverylabs.nl · 173 initiatives · 2026-12-28</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pcb830a8f8b">
+  <clipPath id="pa207abfc13">
    <rect x="21.226563" y="48.471094" width="540.37" height="200.964"/>
   </clipPath>
  </defs>

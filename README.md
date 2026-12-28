@@ -122,6 +122,7 @@ Large public-sector or trans-institutional SDL programmes with national or pan-r
 - [gpCAM / CAMERA (Berkeley Lab)](https://gpcam.lbl.gov/) - Open-source software that uses Gaussian processes to choose the next measurement, used to steer X-ray scattering experiments at synchrotrons (Berkeley, USA · LBNL).
 - [CHESS autonomous experiments (MSN-C, SARA)](https://www.chess.cornell.edu/facilities/msn-c) - X-ray beamlines where AI agents choose the next measurement or synthesis step, from the SARA thin-film system to stress mapping in metals (Ithaca, USA · Cornell).
 - [iBioFAB / NSF iBioFoundry](https://ibiofoundry.illinois.edu/) - Automated biofoundry combining robotics, machine learning and synthetic biology, open to outside users; it has run closed-loop enzyme engineering (Urbana, USA · UIUC · $18M NSF / 6 yrs).
+- [Autonomous Laboratories (Livermore)](https://str.llnl.gov/current-issue/str-december-2026/laboratory-future-autonomous) - Livermore's autonomous platforms for materials: MatGym prints, tests and redesigns polymer structures in a closed loop, PolyTron and PolyAge study polymers, and APEX, for alloys, is nearing completion (Livermore, USA · Lawrence Livermore National Laboratory).
 
 ---
 

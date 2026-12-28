@@ -4472,5 +4472,34 @@
       "https://en.wikipedia.org/wiki/Owkin"
     ],
     "start": 2016
+  },
+  {
+    "id": "llnl_autonomous",
+    "name": "Autonomous Laboratories (Livermore)",
+    "org": "Lawrence Livermore National Laboratory",
+    "blurb": "Livermore's autonomous platforms for materials: MatGym prints, tests and redesigns polymer structures in a closed loop, PolyTron and PolyAge study polymers, and APEX, for alloys, is nearing completion.",
+    "city": "Livermore, CA",
+    "country": "USA",
+    "flag": "🇺🇸",
+    "lat": 37.6856,
+    "lon": -121.6994,
+    "tier": "national",
+    "domain": "materials",
+    "maturity": "operational",
+    "charact": "multi-technique",
+    "ai": "strong",
+    "scale": "several platforms",
+    "invest": 0,
+    "investLabel": "—",
+    "url": "https://str.llnl.gov/current-issue/str-december-2026/laboratory-future-autonomous",
+    "sources": [
+      "https://str.llnl.gov/current-issue/str-december-2026/laboratory-future-autonomous",
+      "https://www.llnl.gov/article/53131/self-driving-lab-automate-discovery-novel-alloys",
+      "https://www.llnl.gov/article/54736/how-llnl-using-ai-robotics-automation-accelerate-advanced-manufacturing",
+      "https://doi.org/10.2172/2997410",
+      "https://arxiv.org/abs/2611.11690",
+      "https://www.cmu.edu/news/stories/archives/2026/july/connecting-autonomous-laboratories-to-speed-scientific-advancement"
+    ],
+    "start": 2025
   }
 ]
