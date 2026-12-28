@@ -1,10 +1,10 @@
 SDL LANDSCAPE — SELF-DRIVING LAB INITIATIVES WORLDWIDE
-172 initiatives · 15 countries and the EU · dataset of 2026-12-27
+173 initiatives · 15 countries and the EU · dataset of 2026-12-28
 https://sdl-map.discoverylabs.nl
 CC BY 4.0. Please cite: Wang, Y., Global Self-Driving Lab Landscape, https://sdl-map.discoverylabs.nl
 
 ========================================================================
-NATIONAL / FLAGSHIP PROGRAMMES (44)
+NATIONAL / FLAGSHIP PROGRAMMES (45)
 ========================================================================
 
 Acceleration Consortium — University of Toronto
@@ -270,6 +270,12 @@ iBioFAB / NSF iBioFoundry — University of Illinois Urbana-Champaign
   domain: biology · maturity: operational · ai: strong · since: 2014 · investment: $18M (NSF, 6 yrs)
   Automated biofoundry combining robotics, machine learning and synthetic biology, open to outside users; it has run closed-loop enzyme engineering.
   https://ibiofoundry.illinois.edu/
+
+Autonomous Laboratories (Livermore) — Lawrence Livermore National Laboratory
+  Livermore, CA, USA
+  domain: materials · maturity: operational · ai: strong · since: 2025 · investment: —
+  Livermore's autonomous platforms for materials: MatGym prints, tests and redesigns polymer structures in a closed loop, PolyTron and PolyAge study polymers, and APEX, for alloys, is nearing completion.
+  https://str.llnl.gov/current-issue/str-december-2026/laboratory-future-autonomous
 
 ========================================================================
 ACADEMIC PLATFORMS (56)
